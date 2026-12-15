@@ -2,10 +2,11 @@
 """OpenCode session activity + token snapshot for the Agent Console.
 
 Replaces the Claude transcript readers (agent-console-tokens.ps1/.sh) on
-OpenCode: marks this session active and stores the token totals of the newest
-OpenCode session in Claude/logs/agent-console-tokens.json. Never blocks or
-fails a tool call; reads OpenCode's SQLite database read-only and stores only
-counters, provider and model (no prompt text, no personal paths).
+OpenCode: marks this session active and stores the token totals of the current
+OpenCode session (the root session plus its subagent child sessions) in
+Claude/logs/agent-console-tokens.json. Never blocks or fails a tool call; reads
+OpenCode's SQLite database read-only and stores only counters, provider and
+model (no prompt text, no personal paths).
 """
 import json
 import os
@@ -44,20 +45,63 @@ def db_path():
     return None
 
 
-def read_tokens():
-    path = db_path()
-    out = {"provider": "", "model": "", "input": 0, "output": 0, "cache_read": 0, "cache_creation": 0}
-    if not path:
-        return out
-    conn = None
+def _empty():
+    return {"provider": "", "model": "", "input": 0, "output": 0, "cache_read": 0, "cache_creation": 0}
+
+
+def _read_tokens_v2(conn, out):
+    """OpenCode V2 schema (session_v2): sum the root session and its child subagent sessions.
+    Returns True when a V2 session was found and filled. False falls back to the legacy message table."""
     try:
-        conn = sqlite3.connect("file:%s?mode=ro" % str(path).replace("\\", "/"), uri=True)
+        has = conn.execute("select 1 from sqlite_master where type='table' and name='session_v2'").fetchone()
+    except sqlite3.Error:
+        return False
+    if not has:
+        return False
+    sid = str(os.environ.get("OPENCODE_SESSION_ID") or "").strip()
+    root = None
+    try:
+        if sid and conn.execute("select 1 from session_v2 where id=?", (sid,)).fetchone():
+            root = sid
+        if root is None:
+            norm = project_dir().replace("\\", "/").rstrip("/").lower()
+            rows = conn.execute("select id, directory from session_v2 where parent_id is null or parent_id = '' "
+                                "order by time_updated desc limit 100").fetchall()
+            for rid, directory in rows:
+                if str(directory or "").replace("\\", "/").rstrip("/").lower() == norm:
+                    root = rid
+                    break
+            if root is None and rows:
+                root = rows[0][0]
+        if root is None:
+            return False
+        row = conn.execute(
+            "with recursive t(id) as (select ? union all select s.id from session_v2 s join t on s.parent_id = t.id) "
+            "select coalesce(sum(tokens_input),0), coalesce(sum(tokens_output),0), "
+            "coalesce(sum(tokens_cache_read),0), coalesce(sum(tokens_cache_write),0) "
+            "from session_v2 where id in (select id from t)", (root,)).fetchone()
+        if not row:
+            return False
+        out["input"], out["output"], out["cache_read"], out["cache_creation"] = [int(x or 0) for x in row]
+        mrow = conn.execute("select model from session_v2 where id=?", (root,)).fetchone()
+        if mrow and mrow[0]:
+            try:
+                md = json.loads(mrow[0]) if isinstance(mrow[0], str) else mrow[0]
+                if isinstance(md, dict):
+                    out["provider"] = str(md.get("providerID") or md.get("provider") or out["provider"])
+                    out["model"] = str(md.get("id") or md.get("modelID") or out["model"])
+            except (TypeError, ValueError):
+                pass
+        return True
+    except sqlite3.Error:
+        return False
+
+
+def _read_tokens_legacy(conn, out):
+    try:
         rows = conn.execute("select data from message order by time_created desc").fetchall()
-    except (OSError, sqlite3.Error):
+    except sqlite3.Error:
         return out
-    finally:
-        if conn is not None:
-            conn.close()
     current = None
     seen = set()
     for (raw,) in rows:
@@ -75,7 +119,6 @@ def read_tokens():
         if not out["provider"] and d.get("providerID") and d.get("modelID"):
             out["provider"] = str(d["providerID"])
             out["model"] = str(d["modelID"])
-        # count each assistant message once
         mid = str(d.get("id") or d.get("messageID") or "")
         if mid and mid in seen:
             continue
@@ -90,6 +133,24 @@ def read_tokens():
             except (TypeError, ValueError):
                 pass
     return out
+
+
+def read_tokens():
+    out = _empty()
+    path = db_path()
+    if not path:
+        return out
+    conn = None
+    try:
+        conn = sqlite3.connect("file:%s?mode=ro" % str(path).replace("\\", "/"), uri=True)
+        if _read_tokens_v2(conn, out):
+            return out
+        return _read_tokens_legacy(conn, out)
+    except (OSError, sqlite3.Error):
+        return out
+    finally:
+        if conn is not None:
+            conn.close()
 
 
 def main():

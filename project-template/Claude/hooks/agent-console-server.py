@@ -819,10 +819,12 @@ SLOW_STEP_S = 600
 
 
 def _guardian_mod():
-    """pipeline_guardian.py (pid_alive, lock_state): the project's tools/, or the kit repo's tools/. None when missing."""
+    """pipeline_guardian.py (pid_alive, lock_state): the project's tools/, the kit repo's tools/, or the OpenCode profile's hooks/tools. None when missing."""
     env = os.environ.get("PIPELINE_GUARDIAN")
+    home = os.path.expanduser("~")
     cands = [os.path.dirname(env)] if env else []
-    cands += [os.path.join(PROJECT_DIR, "tools"), os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "tools")]
+    cands += [os.path.join(PROJECT_DIR, "tools"), os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(ROOT))), "tools"),
+              os.path.join(home, ".config", "opencode", "hooks"), os.path.join(home, ".config", "opencode", "tools")]
     for d in cands:
         if d and os.path.isfile(os.path.join(d, "pipeline_guardian.py")):
             if d not in sys.path:
