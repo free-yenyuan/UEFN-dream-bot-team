@@ -8,85 +8,85 @@ status: current
 ---
 # 2026 Epic AI MegaJam
 
-How the kit helps in [the 2026 Epic AI MegaJam](https://itch.io/jam/2026-epic-ai-megajam), what we added for it in version 1.108, and what Epic's official rules ask of you. Epic's announcement is on [unrealengine.com](https://www.unrealengine.com/news/2026-epic-ai-megajam). This chapter summarises the Official Rules published on 22 October 2026; the rules themselves always win, so read them before you start.
+工具包如何助力[2026 Epic AI MegaJam](https://itch.io/jam/2026-epic-ai-megajam)，我们在 1.108 版本为此增加的内容，以及 Epic 官方规则对你的要求。Epic 公告见 [unrealengine.com](https://www.unrealengine.com/news/2026-epic-ai-megajam)。本章总结 2026 年 10 月 22 日发布的官方规则；规则原文始终优先，开始前请阅读。
 
-## The dates, in your local time
+## 日期（按你的本地时间）
 
-The contest runs from 12:00 AM Eastern Time on 12 November 2026 to 8:59 PM Eastern Time on 15 November 2026. In Rome that is 12 November at 6:00 to 16 November at 2:59. The theme is announced at the start, on Epic's livestream and on X. The **What's new** page of the console has a live countdown in your own local time: first to the start, then to the deadline. The dates are one line (`JAM`) at the top of that page's script.
+比赛从 2026 年 11 月 12 日东部时间 00:00 到 11 月 15 日东部时间 20:59。在罗马是 11 月 12 日 6:00 到 11 月 16 日 2:59。主题在开始时于 Epic 直播和 X 上公布。控制台**更新**页有按本地时间的实时倒计时：先到开始，再到截止。日期写在页面脚本顶部 `JAM` 一行。
 
-## What the rules say about AI, and where the kit fits
+## 规则对 AI 的要求，以及工具包的定位
 
-AI is allowed, both to build the game and inside it. The important line is about timing:
+AI 被允许用于构建游戏和游戏内。重要的一条是时间：
 
-- **Allowed before the jam:** AI tools, agent configurations, MCP settings, prompt libraries and scripts. This is exactly what the kit is: install it, learn it and try it on a test map before 12 November.
-- **Must be made during the jam:** all game content, meaning gameplay, levels and art (sourced assets, which you declare, are the exception). Epic may ask for your prepared AI materials or your version history to check this.
-- **A person submits.** The entry must be sent by an entrant, not by an AI agent.
-- **AI use does not change the score.** How much AI you used is read for context only.
+- **Jam 开始前允许：** AI 工具、智能体配置、MCP 设置、提示词库和脚本。这正是工具包：在 11 月 12 日前安装、学习并在测试地图上试用。
+- **必须在 Jam 期间制作：** 所有游戏内容，即玩法、关卡和美术（你声明来源的素材是例外）。Epic 可能要求查看你准备好的 AI 材料或版本历史来检查。
+- **由人提交。** 参赛作品必须由参赛者提交，不能由 AI 智能体提交。
+- **AI 使用量不改变评分。** 使用多少 AI 只作为背景参考。
 
-So: start the game when the jam starts. Do not bring an existing map or its gameplay.
+所以：Jam 开始时再开始做游戏，不要带入已有地图或其玩法。
 
-## What the kit helps with
+## 工具包如何帮助
 
-- **A team of agents** that plan first, write Verse, and pass two reviews before a change counts as done. See *Your team*.
-- **The UEFN MCP, mapped and proven**, with a guard against calls that save or delete too much. See *The UEFN MCP engine*.
-- **`/verse-check`** compiles the project and reports clean, errors, or not analysed.
-- **Memory between sessions** in `Claude/docs/`, and `/handoff` for a fresh session.
-- **Skills** for Verse, devices, UI, Niagara, materials and retention. See *Skill catalog*.
+- **智能体团队**先计划、再写 Verse，改动需通过两次评审才算完成。见*你的团队*。
+- **已映射并验证的 UEFN MCP**，守卫防止保存或删除过多内容。见*UEFN MCP 引擎*。
+- **`/verse-check`** 编译项目并报告 clean、errors 或 not analysed。
+- **跨会话记忆**保存在 `Claude/docs/`，`/handoff` 用于新会话。
+- **技能**覆盖 Verse、设备、UI、Niagara、材质和留存。见*技能目录*。
 
-## What we added for the jam (version 1.108)
+## 我们为 Jam 增加的内容（1.108）
 
-| What | What it does for you |
+| 内容 | 对你的作用 |
 |---|---|
-| New project question | A new project asks: map or Fab product? A map gets the kit in a few clicks. See *A UEFN map project* and *A Fab product project*. |
-| Verse headers without history | Each header keeps an up-to-date English summary, the real date and the version. Changes go to a log. |
-| `verse-changes.jsonl` | One line per change: file, summary, reason, outcome. It feeds the dev log and is a record of how the game grew during the jam. |
-| `/concept-card` | Scores an idea with Epic's seven judging criteria plus feasibility and scope. See below. |
-| `/devlog` | Builds the dev log from the logs. It is what the Glass Box prize asks for. |
-| `/jam-check` | Checks Verse headers, asset names, path length, dev log and concept card, then lists what only you can confirm, taken from the rules. |
-| Jam countdown | On the What's new page, in your local time, with a link to the jam page. |
+| 新项目询问 | 新项目会问：地图还是 Fab 产品？地图几次点击即可获得工具包。见*UEFN 地图项目*和*Fab 产品项目*。 |
+| 不含历史的 Verse 头注释 | 每个头注释保持最新英文摘要、真实日期和版本。改动写入日志。 |
+| `verse-changes.jsonl` | 每次改动一行：文件、摘要、原因、结果。它支撑开发日志，也是 Jam 期间游戏成长的记录。 |
+| `/concept-card` | 用 Epic 七项评审标准加可行性与范围给创意评分。见下文。 |
+| `/devlog` | 根据日志编写开发日志，正是 Glass Box 奖需要的。 |
+| `/jam-check` | 检查 Verse 头注释、资源名、路径长度、开发日志和概念卡，然后列出规则中只有你能确认的事项。 |
+| Jam 倒计时 | 更新页按本地时间显示，并链接 Jam 页面。 |
 
-## How the judges score, and how `/concept-card` follows it
+## 评委如何评分，`/concept-card` 如何对应
 
-Qualified entries are scored on seven criteria, up to 5 points each: Ambition and Innovation, Use of Contest Theme, Fun Factor, Gameplay, Visuals, Level Design and Audio. Ambition and Innovation is judged on the entry itself, and the amount of AI you disclosed does not raise or lower it. In a tie, the tied entries are scored again with Fun Factor counting double.
+合格作品按七项标准评分，每项最高 5 分：雄心与创新、主题运用、趣味性、玩法、视觉、关卡设计、音频。雄心与创新根据作品本身评判，披露的 AI 使用量不会提高或降低它。平局时重新评分，趣味性计双倍。
 
-`/concept-card` uses the same seven, each scored 1 to 5, as **70 of its 100 points**. Score what the idea can realistically reach, not a dream. The theme is announced on 12 November, so before that you leave it out: the card scales the other six and says the theme is not scored yet. A theme score of 1 means the idea ignores the theme, which the rules do not allow, so the verdict is "pick another idea".
+`/concept-card` 使用同样七项，每项 1 到 5 分，占其 **100 分中的 70 分**。按创意现实能达到的程度评分，而不是梦想。主题在 11 月 12 日公布，之前留空：卡片按比例换算其余六项并说明主题尚未评分。主题得 1 分表示创意忽略主题，规则不允许，因此结论为“换一个创意”。
 
-The other **30 points are our own two checks**, 15 each: **feasibility** (can UEFN and Verse really do it) and **scope** (5 means small, easy to finish in the days left). The judges do not score these, but an idea that cannot be finished scores nothing. A 1 in either never gives a plain "build it". Verdict: 75 or more, build it; 55 to 74, build it only with a smaller scope; below 55, pick another idea.
+另外 **30 分是我们的两项检查**，各 15 分：**可行性**（UEFN 和 Verse 是否真能做到）和**范围**（5 表示小、剩余几天容易完成）。评委不计这些，但无法完成的创意为零分。任一项为 1 绝不会给出单纯的“可以做”。结论：75 或以上，可以做；55 到 74，只能缩小范围后做；低于 55，换创意。
 
-## Prizes you can aim at
+## 可以争取的奖项
 
-Per category, one main prize and one modifier prize per entry. UEFN main prizes are $7,500, $5,000 and $2,500 for the first three places. Modifier prizes of $2,500 each (Best Team $5,000) include **Solo Driver** (best game by one developer), **Best Team** (two or more), **Render Royalty** (best visuals), **Pocket Powerhouse** (best mobile game), **Glass Box** (best dev log, submitted with the entry) and **Walkie-Talkie** (best narrative UEFN game with LLM-powered characters made with the UEFN conversations feature). Development continuation grants of up to $50,000 may be offered afterwards at Epic's discretion and are not contest prizes. Winners are notified around 29 January 2027.
+每个类别有一项主奖，每个参赛作品有修改奖。UEFN 主奖前三名分别为 $7,500、$5,000、$2,500。每项 $2,500 的修改奖（最佳团队 $5,000）包括 **Solo Driver**（单人开发者最佳游戏）、**Best Team**（两人及以上）、**Render Royalty**（最佳视觉）、**Pocket Powerhouse**（最佳移动游戏）、**Glass Box**（最佳开发日志，随作品提交）和 **Walkie-Talkie**（使用 UEFN 对话功能制作 LLM 角色的最佳叙事 UEFN 游戏）。之后可能由 Epic 酌情提供最高 $50,000 的开发延续资助，不属于比赛奖品。获奖者约在 2027 年 1 月 29 日收到通知。
 
-## What to hand in, from the rules
+## 根据规则需要提交什么
 
-- A **private version code** of your island, created during the contest period: the final build you want judged. Live island codes and playtest codes are not accepted, and later updates are not judged.
-- A **video** of 30 to 60 seconds of recorded gameplay, 1920x1080 or higher.
-- Everything in **English**: in-game text, audio, the video and the entry information.
-- A game that **uses the theme**, suitable for players aged 13 and over (Teen), with no trademarks or logos except the Developed in Fortnite logo.
-- A **team of 1 to 5**, with names and emails and one team owner, and one entry per team. Entrants must be 18 or older, with an Epic account, living in an eligible country.
-- **Sourced (non-original) assets** noted in the submission, with licences you cleared yourself. They are not scored, and AI-generated content does not count as sourced.
+- 岛屿的**私有版本代码**，在比赛期间创建：你希望被评判的最终构建。实时岛屿代码和试玩代码不被接受，后续更新不参与评判。
+- 30 到 60 秒的**实机录像**，1920x1080 或更高。
+- 所有内容使用**英文**：游戏内文字、音频、视频和参赛信息。
+- 游戏**使用主题**，适合 13 岁及以上玩家（Teen），除 Developed in Fortnite 标志外不含商标或标识。
+- **1 到 5 人的团队**，包含姓名、邮箱和一名团队负责人，每队一个参赛作品。参赛者必须年满 18 岁，拥有 Epic 账号并居住在符合条件的国家。
+- **来源（非原创）素材** 在提交中注明，并自行清理许可证。它们不参与评分，AI 生成内容不算来源素材。
 
-## Your first hours on theme day
+## 主题日的最初几小时
 
-The steps are the ones in *A working day*, section "Starting a new game: from the idea", with the jam's own rules on top.
+步骤与*日常工作*“开始新游戏：从想法出发”相同，再加上 Jam 规则：
 
-1. **Before 12 November**: install the kit and try it on a throwaway test map. If you create the empty project you will use for the jam, keep it empty: no gameplay, level or art, because all game content must be made during the contest. If you are unsure, read the rules.
-2. **When the theme is announced**, open the empty project from its `Content` folder, answer **map** and let the setup finish.
-3. **Get ideas** and give Claude the theme with them: either your own ("a rhythm game inside a living museum") or "give me 5 ideas that use the theme '...', small enough for a team of two in three days". Ask for variations until two or three feel right.
-4. **Score them** with `/concept-card`. Now the theme counts. Pick one that scores 75 or more, or shrink the best one until it does.
-5. **Make the plan**: ask for **project-bootstrap**, answer its questions in a few lines, then read `ROADMAP.md` and keep only what the first playable version needs. Put the extras under "out of scope".
-6. **Build**, with `/verse-check` often. Spend one hour at most on steps 3 to 5: the days you have are for the game.
+1. **11 月 12 日前**：安装工具包并在一次性测试地图上试用。如果创建 Jam 用的空项目，保持为空：不要有玩法、关卡或美术，因为所有游戏内容必须在比赛期间制作。不确定请阅读规则。
+2. **主题公布时**，从空项目的 `Content` 文件夹打开，回答**地图**并等待设置完成。
+3. **获取想法**并把主题一起给 Claude：你自己的（“一座活博物馆里的节奏游戏”）或“给我 5 个使用主题‘...’且在三天内两人团队能完成的创意”。要求变化直到两三个合适。
+4. **评分**：用 `/concept-card`。现在主题计入。选择 75 分或以上，或把最好的缩减到达到。
+5. **制定计划**：请求 **project-bootstrap**，用几行回答其问题，然后阅读 `ROADMAP.md`，只保留第一个可玩版本需要的内容。把额外内容放到“out of scope”。
+6. **构建**，经常运行 `/verse-check`。步骤 3 到 5 最多花一小时：剩下的日子是留给游戏的。
 
-## A suggested path through the jam
+## 建议的 Jam 路径
 
-1. **Before the theme** (now to 11 November). Install the kit, run `/kit-doctor`, try it on a throwaway test map so you know how the agents and the console behave. Do not start the game.
-2. **Theme day.** Run `/concept-card` on two or three ideas, now with the theme scored, and pick one that scores 75 or more.
-3. **Building days.** Plan in `ROADMAP`, build, run `/verse-check` often. Every change lands in the log without extra work.
-4. **Before you submit.** Run `/devlog`, then `/jam-check`, and go through the list it prints yourself.
+1. **主题之前**（现在到 11 月 11 日）。安装工具包，运行 `/kit-doctor`，在一次性测试地图上试用，了解智能体和控制台的行为。不要开始游戏。
+2. **主题日。** 对两三个创意运行 `/concept-card`（现在计入主题），选择一个 75 分或以上的。
+3. **构建日。** 在 `ROADMAP` 计划、构建、经常运行 `/verse-check`。每个改动自动进入日志。
+4. **提交前。** 运行 `/devlog`，然后 `/jam-check`，自己逐项检查它打印的列表。
 
-## What only you can confirm
+## 只有你能确认的事项
 
-The kit checks what it can see in your files. It cannot know the private version code, the video, the licences or whether your idea honours the theme, so `/jam-check` lists them from the rules for you to tick. The "How AI was used" part of the dev log is your own account of what you decided: the kit proposes a draft and you correct it.
+工具包检查文件中能看到的内容，无法知道私有版本代码、视频、许可证或你的创意是否真正符合主题，因此 `/jam-check` 从规则中列出让你自己勾选。开发日志中的“如何使用 AI”部分是你对自己决策的说明：工具包提出草稿，由你修正。
 
 ## Sources
 - The kit manual, chapter "2026 Epic AI MegaJam" (docs/manual/epic-ai-megajam.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

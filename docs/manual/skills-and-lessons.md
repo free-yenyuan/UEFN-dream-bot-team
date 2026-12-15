@@ -1,84 +1,83 @@
-# Skills and lessons
+# 技能与经验
 
-Every map you work on teaches the kit something. You approve what it keeps.
+你处理的每一张地图都会教工具包一些东西。由你批准它保留什么。
 
-A **genre skill** is the kit's memory about one kind of game: survival, party games, roguelike and so on, using Epic's own Discover genres. It holds patterns that worked, and the coder reads them before writing code. Skills used to stay empty until you wrote lessons by hand. Now they fill from your real maps.
+**类型技能**是工具包对某一类游戏的记忆：生存、派对游戏、roguelike 等，使用 Epic 自己的 Discover 类型。它保存有效模式，编码智能体在写代码前会阅读。过去技能一直为空直到你手写经验，现在它们会从你的真实地图中填充。
 
-## What it reads
+## 它读取什么
 
-At the first message of a session, before answering it, the kit reads three things, and only what changed since last time:
+会话的第一条消息中，在回答前，工具包读取三样东西，并且只读上次之后发生变化的部分：
 
-1. Your **Verse code**, through a map of the project built by a script with no AI cost.
-2. Your **project documents**, compared with the code. Where they disagree, the kit corrects the document, with a backup, never silently.
-3. The **devices placed in the level**, their wiring and settings, and the island configuration, through the UEFN connection. This needs UEFN open; otherwise it waits for next time.
+1. 你的 **Verse 代码**，通过无 AI 成本的脚本构建的项目地图。
+2. 你的**项目文档**，并与代码对比。不一致时工具包会在备份的前提下修正文档，绝不静默修改。
+3. **关卡中放置的设备**、连线和设置以及岛屿配置，通过 UEFN 连接读取。需要打开 UEFN，否则等下次。
 
-It never interviews you about your map. If a session stops halfway, the next one continues where it stopped. The learning runs in slices (1.122): `/learn-map` only coordinates and a fresh `learn-slicer` agent does each slice (genre, one batch of code, one batch of documents, the devices, the blueprint), so a big map no longer makes one agent re-read its whole history at every resume; the progress is in the files, not in anybody's memory. You can force it with `/learn-map`, and rebuild only the Verse map with `/verse-map`.
+它从不采访你关于地图的事。如果会话中途停止，下一次会从停止处继续。学习按切片运行（1.122）：`/learn-map` 只负责协调，每个切片（类型、一批代码、一批文档、设备、蓝图）由全新的 `learn-slicer` 智能体完成，因此大项目不再让一个智能体每次恢复都重读全部历史；进度保存在文件中，而不是任何人的记忆里。你可以用 `/learn-map` 强制运行，或用 `/verse-map` 只重建 Verse 地图。
 
-## Checking that the code builds
+## 检查代码是否能构建
 
-`/verse-check` asks your open UEFN to build the whole Verse project, the same build as "Build Verse Code" in Visual Studio Code, and answers with one of three states: **clean** (built, no errors), **errors** (with the build log: file, line, message) or **not analyzed** (UEFN is not reachable, so nothing was checked). The coder runs it before calling a task Done and the release gate runs it before a verdict; "not analyzed" is never reported as "compiles". It changes nothing in your project.
+`/verse-check` 请求当前打开的 UEFN 构建整个 Verse 项目（与 Visual Studio Code 中的 "Build Verse Code" 相同），返回三种状态之一：**clean**（构建通过，无错误）、**errors**（带构建日志：文件、行、消息）或 **not analyzed**（UEFN 不可达，因此什么都没检查）。编码智能体在把任务标记 Done 前运行它，发布门禁在给结论前运行它；"not analyzed" 绝不会报告为 "compiles"。它不会改动项目中的任何内容。
 
-When a build ends with errors, the kit notes it in `Claude/logs/verse-errors.jsonl` (time, error codes, a short excerpt without file paths). If the same error shows up in two different builds, the coder tells you in one line what it was and what fixed it, and asks whether to add it to the Verse lessons. It writes the lesson only after you say yes. Changes to Verse files are logged the same way in `Claude/logs/verse-changes.jsonl` (file, time, summary, reason, outcome) instead of in the file header; `python Claude/hooks/verse_changes.py list` shows the latest ones.
+构建以错误结束时，工具包记录到 `Claude/logs/verse-errors.jsonl`（时间、错误码、不含路径的短摘要）。如果同一个错误在两个不同构建中出现，编码智能体会用一行说明是什么错误以及如何修复，并询问是否加入 Verse 经验。只有你说同意后才写入经验。Verse 文件修改同样记录在 `Claude/logs/verse-changes.jsonl`（文件、时间、摘要、原因、结果），而不是写在文件头注释里；`python Claude/hooks/verse_changes.py list` 显示最近记录。
 
-## Building screens with Epic's Verse UI Kit
+## 使用 Epic 的 Verse UI Kit 构建界面
 
-Epic's Verse UI Kit is a free Fab download with ready-made widgets (buttons, switches, sliders, tabs, toasts, dialogs, menus) and the Verse code that drives them. It comes in two parts: the kit itself, which goes into every project that uses it, and a separate download on the same Fab page, an `AGENTS.md` guide for AI assistants. The guide is kept once on your computer for all projects, in `.opencode\skills\verse-ui-kit\references\epic\` inside your user folder, so you do not copy it into each project (`py -3 Claude/hooks/ui_kit_check.py --store <the downloaded file>` puts it there).
+Epic 的 Verse UI Kit 是免费 Fab 下载，包含现成控件（按钮、开关、滑块、标签页、提示、对话框、菜单）以及驱动它们的 Verse 代码。它分两部分：工具包本身（进入每个使用它的项目）和同一 Fab 页面上的单独下载——给 AI 助手的 `AGENTS.md` 指南。指南在电脑上只保存一次供所有项目共用，位置在用户文件夹内 `.opencode\skills\verse-ui-kit\references\epic\`，无需复制到每个项目（`py -3 Claude/hooks/ui_kit_check.py --store <the downloaded file>` 会放进去）。
 
-`/ui-kit-check` tells you where you stand, in one line: **ok**, **package missing** (the kit is optional; the coder builds the screen without it and mentions that the free kit can save time), **guide missing** (download the `AGENTS.md` from the Fab page and store it once) or **guide changed** (Epic updated it). The coder runs it before any UI work and follows the `verse-ui-kit` skill, which holds the rules for focus, gamepad, Back and click wiring, plus short code snippets.
+`/ui-kit-check` 用一行告诉你状态：**ok**、**package missing**（工具包可选；编码智能体不用它也能构建界面，并会提醒免费工具包可以节省时间）、**guide missing**（从 Fab 页面下载 `AGENTS.md` 并保存一次）或 **guide changed**（Epic 更新了指南）。编码智能体在做任何 UI 工作前运行它，并遵循 `verse-ui-kit` 技能中的焦点、手柄、返回和点击连线规则及简短代码片段。
 
-The kit never contains Epic's guide: the Fab licence does not allow handing it on, so only a fingerprint of the version it was written against is kept. When Epic changes the guide, the kit tells you and offers to analyze what changed; nothing in the skill changes until you say yes. The snippets are marked "not compiled" until `/verse-check` has built them in a project with the kit.
+工具包从不包含 Epic 的指南：Fab 许可证不允许转发，因此只保留编写时对应版本的指纹。Epic 更改指南时，工具包会告诉你并提出分析变化；只有你同意后技能才会改变。代码片段在 `/verse-check` 于带该工具包的项目中构建之前会标记为“未编译”。
 
-`/mcp-snapshot` maps every tool UEFN's MCP server offers and, on later runs, shows what is new. It needs UEFN open. See [The MCP engine](ch:mcp-engine).
+`/mcp-snapshot` 映射 UEFN MCP 服务器提供的每个工具，并在后续运行中显示新增内容。需要打开 UEFN。参见 [The MCP engine](ch:mcp-engine)。
 
-## Checking publication texts
+## 检查发布文本
 
-`/text-scan` looks through the texts you are about to publish (island title, description, tags, update notes, social posts) for emoji, fake-bold letters, arrows and box symbols, and invisible characters such as zero-width spaces. It reads the folder `Claude/docs/publish/` by default, or the files you name. The title and description skill and the update writer save their texts there and run it. It works offline, only reports, and never edits your text. Normal accents, curly quotes and dashes are fine.
+`/text-scan` 检查即将发布的文本（岛屿标题、描述、标签、更新说明、社交帖子）中的表情符号、伪粗体字母、箭头和方框符号，以及零宽空格等不可见字符。默认读取 `Claude/docs/publish/` 文件夹，或你指定的文件。标题与描述技能和更新撰写者会把文本保存到那里并运行它。它离线工作，只报告，绝不修改文本。正常重音符号、弯引号和破折号没有问题。
 
-## You confirm the genre and the map type
+## 你确认类型和地图变体
 
-The kit only **proposes** the genre and the map type (a free name such as pillars, red-vs-blue or checkpoint-race). Until you confirm them on the Knowledge page, nothing is written to your skills. Confirming saves the waiting blueprint and lessons by itself.
+工具包只**提出**类型和地图变体（自由名称，如 pillars、red-vs-blue、checkpoint-race）。在你于知识页确认前，不会向技能写入任何内容。确认会自行保存等待中的蓝图和经验。
 
-> **Note** A map that is the same base game dressed for another franchise is a type of the same genre. The kit reads the franchise from your documents; the shared base is type `base`.
+> **注意** 同一基础游戏套上另一个 IP 的地图仍属于同一类型下的变体。工具包从你的文档读取 IP；共同基础是变体 `base`。
 
-## The blueprint
+## 蓝图
 
-What it learned becomes a blueprint inside the genre skill: the layout with counts, the game loop, the devices and how they are wired, the rules with the numbers observed, and the build order. It is marked out of date when code, documents or devices change, and rewritten at the next opportunity. What it could not read stays marked `unknown` and is retried, never invented.
+学到的内容会成为类型技能中的蓝图：带数量的布局、游戏循环、设备及连线、带观察数值的规则和构建顺序。代码、文档或设备变化时标记为过期，并在下次机会重写。读不到的内容保持 `unknown` 并重试，绝不编造。
 
-## Lessons and how much to trust them
+## 经验及其可信程度
 
-Each analysed map also queues three to five general lessons. You approve, edit or reject them on the Knowledge page, or use **Approve all**. A lesson earns trust as more of your maps back it:
+每张分析过的地图还会排队三到五条通用经验。你在知识页批准、编辑或拒绝它们，或使用**全部批准**。支持地图越多，经验可信度越高：
 
-| Level | Meaning |
+| 级别 | 含义 |
 |---|---|
-| Hypothesis | One map. Only a suggestion; the coder is told it is unproven. |
-| Confirmed | Two maps. |
-| Proven | Three or more maps, or two plus a retention metric. A rule to follow. |
-| Reference | Written guidance that ships with the kit (Epic's documentation, the kit's own design guides, and the edge cases and bugs of the mechanics catalog, ten lessons for each of nine genres). Not yet proven in your maps: it is the starting point, and your own lessons outrank it. |
-| Contested | Something contradicts it. |
+| 假设 | 一张地图。只是建议；编码智能体会被告知它未经验证。 |
+| 已确认 | 两张地图。 |
+| 已验证 | 三张或更多地图，或两张加一个留存指标。是要遵循的规则。 |
+| 参考 | 随工具包附带的书目指导（Epic 文档、工具包自身设计指南、机制目录的边界情况和缺陷，九种类型各十条经验）。尚未在你的地图中验证：这是起点，你自己的经验优先。 |
+| 有争议 | 有其他内容与它矛盾。 |
 
-## Design guides that ship with the kit
+## 随工具包附带的设计指南
 
-Besides what you learn, the kit carries starting guides so a new genre is not empty. They appear on the Knowledge page as one proposal for each genre, and nothing changes until you approve.
+除了你学到的内容，工具包还附带入门指南，让新类型不会为空。它们在知识页上每个类型显示为一条提案，你批准前不会生效。
 
-- **Genre guides**: Strategy (tower and wave defense), Shooter, Deathrun & Platformer, Adventure & RPG (quests and escape rooms), Simulation & Tycoon, plus extra items for Survival and Roguelike. Each one gives the loop, the systems the genre needs, the numbers to tune and the mistakes that show up in play.
-- **Mechanic recipes** in the `mechanics` skill: weighted loot box, wave director, currency and shop, persistent levels, hunger and needs, ordered objectives, course checkpoints. Each comes with the steps, the devices and the Verse. A recipe that has not yet been built in an editor says so, and `BuildAll` must be clean before you rely on it.
-- **Design rules** for feel, level layout, camera and sound, and enemies, found through the `uefn-disciplines` index.
+- **类型指南**：策略（塔防与波次防御）、射击、跑酷与平台、冒险与 RPG（任务与密室逃脱）、模拟与经营，以及生存和 roguelike 的额外条目。每条都给出核心循环、该类型需要的系统、需要调优的数值以及游玩中常见错误。
+- **机制配方**（`mechanics` 技能）：加权战利品箱、波次导演、货币与商店、持久化关卡、饥饿与需求、有序目标、赛道检查点。每个都带步骤、设备和 Verse。尚未在编辑器中构建过的配方会注明，依赖它之前 `BuildAll` 必须干净。
+- **设计规则**：手感、关卡布局、镜头与声音、敌人，可通过 `uefn-disciplines` 索引查找。
 
-## What stays on your computer
+## 哪些保留在你的电脑上
 
-Your map names, task ids, notes and evidence stay in a private layer called `local/` and never leave. Only generalized patterns can be shared, after a privacy check, and only if you choose. See [Community](ch:community).
+地图名称、任务 ID、笔记和证据保存在名为 `local/` 的私密层中，绝不离开。只有泛化模式可以在经过隐私检查并由你选择后分享。参见[社区](ch:community)。
 
-## Where to find it
+## 在哪里找到它
 
-On the **Skills** page of the [console](ch:the-console). The Knowledge tab of every console page shows a counter while lessons or pack updates wait for your yes, or a genre confirmation waits for you.
+在[控制台](ch:the-console)的**技能**页面。每个控制台页的知识库标签在有经验或包更新等待你同意、或等待确认类型时显示计数。
 
 ![The Knowledge page (demo data)](shot-skills.png)
 
-### How the page is organised
+### 页面如何组织
 
-At the top, four cards: what **waits for you** (two lines you can click), the **lessons**, the **recipes** and the **projects** the kit learns from, each with a ring that says how much is reliable, decided or learned. Under them the **LEARN** block, the same for a map and for a Fab product: one button asks the agent to read the project and propose lessons, and the bar shows how much of the learning is done.
+顶部四张卡片：**等待你处理**（两行可点击内容）、**经验**、**配方**和工具包学习的**项目**，各带圆环表示可靠、已决定或已学习比例。下方是**学习**块，地图和 Fab 产品相同：一个按钮请求智能体读取项目并提出经验，进度条显示学习完成度。
 
-Then the tabs, in groups. **Queues**: *To approve* (lessons from your work, lesson packs and recipes that came back from the community, Fab lessons; one list, five per page, with *Approve all*, which includes the lesson packs without a conflict and asks once; a pack with a conflict is reviewed by hand) and *To share* (every lesson, recipe and the UEFN MCP proof, with its state). **Knowledge**: *Lessons*, *Recipes* and *Skills*. Every list has the same *State* column and the same buttons: an item is *Collected* (learned, waiting for something, the reason is shown), *Ready*, *Shared* (sent to the community, or released with the kit) or *Private*. **Keep private** takes an item out and **Make shareable** brings it back; **Promote all** and **Keep all private** act on the list on screen, and the filters are the states. Nobody chooses a section or decides recipe by recipe: a recipe goes out unless you keep it private. **Sources**: *Maps & products* (every project the kit learns from, with a bar) and *This map* or *This product*. **Engine**: *UEFN MCP*. **Settings**: *Community*. An item that you approve or send leaves its queue, and the numbers on the tabs always match the lists.
+然后是分组的标签页。**队列**：*待批准*（来自你工作的经验、来自社区的经验包和配方、Fab 经验；一个列表，每页五条，带*全部批准*，包含无冲突的经验包并询问一次；有冲突的包需要人工审核）和*待分享*（每条经验、配方和 UEFN MCP 证明及状态）。**知识**：*经验*、*配方*、*技能*。每个列表有相同*状态*列和按钮：条目处于*已收集*（已学习、等待某条件，显示原因）、*就绪*、*已分享*（发送到社区或随工具包发布）或*私密*。**保持私密**移出条目，**设为可分享**带回；**全部公开**和**全部私密**作用于当前屏幕列表，过滤条件就是状态。不需要逐节选择或逐配方决定：除非你保持私密，否则配方会发布。**来源**：*地图与产品*（学习的每个项目及进度条）和*本地图*或*此产品*。**引擎**：*UEFN MCP*。**设置**：*社区*。批准或发送的条目离开队列，标签页数字始终与列表一致。
 
-A **lesson** is a short rule. A **recipe** is how to rebuild something, step by step, with its Verse code. They are different things and have different tabs.
-
+**经验**是一条短规则。**配方**是逐步重建某物的方法，包含 Verse 代码。两者不同，标签页也不同。

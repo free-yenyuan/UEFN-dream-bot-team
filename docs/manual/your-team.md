@@ -1,109 +1,109 @@
-# Your team
+# 你的团队
 
-Twenty-two agents, each with one narrow job, so that the one who writes is never the one who approves.
+35 个智能体，每个负责一项狭窄工作，确保写代码的智能体永不批准自己的代码。
 
-You do not need to remember all of them. In day-to-day work you talk to OpenCode, and it calls the right agent. You can also ask for one by name.
+你不需要记住全部。日常工作中你和 OpenCode 交流，它会调用正确的智能体。你也可以按名称点名。
 
-## How to call an agent
+## 如何调用智能体
 
-- In plain words: *use the coder agent to add the respawn checkpoint*.
-- By name, which guarantees the hand-off: ask for the `coder` subagent with the task.
-- Or just describe the task. OpenCode can pick the agent from each one's description.
+- 用平实语言：*用 coder 智能体添加重生检查点*。
+- 按名称点名，确保交接：请求带任务的 `coder` 子智能体。
+- 或直接描述任务，OpenCode 会根据每个智能体的描述选择。
 
-## The path of one task
+## 一个任务的路径
 
-Every change follows the same five stages, shown live on the console:
+每个改动都遵循相同的五个阶段，并在控制台实时显示：
 
-1. **planner-docs** opens a task in the roadmap with its acceptance criteria.
-2. **intent-gate** checks that the task is concrete enough to build without guessing.
-3. **coder** writes the code and compiles it.
-4. **intent-reviewer** checks that the result matches the acceptance criteria, line by line.
-5. **compliance-reviewer** checks the kit's mechanical rules: logging, naming, multiplayer authority and so on. Only then does **planner-docs** mark the task Done.
+1. **planner-docs** 在路线图中开启任务并写明验收标准。
+2. **intent-gate** 检查任务是否足够具体，能否不靠猜测开始实现。
+3. **coder** 编写代码并编译。
+4. **intent-reviewer** 逐条检查结果是否符合验收标准。
+5. **compliance-reviewer** 检查工具包的机械规则：日志、命名、多人权威等。只有这时 **planner-docs** 才把任务标记为 Done。
 
-> **Note** The coder never closes its own task. Two independent reviewers must pass it first.
+> **注意** 编码智能体永不关闭自己的任务。必须先通过两个独立评审。
 
-## The agents and their models
+## 智能体与它们使用的模型
 
-Every agent runs on DeepSeek through OpenCode's built-in provider (default `deepseek/deepseek-chat`, which supports tool calling). You can point an agent or a light task at another model from `opencode models deepseek` by editing its `model:` line.
+每个智能体都通过 OpenCode 内置提供方使用 DeepSeek（默认 `deepseek/deepseek-chat`，支持工具调用）。你可以编辑 `model:` 行，把某个智能体或轻量任务指向 `opencode models deepseek` 中的其他模型。
 
-| Agent | Model | What it does |
+| 智能体 | 模型 | 作用 |
 |---|---|---|
-| project-bootstrap | DeepSeek | Use once, at the start of a project: maps existing code or asks the questions for a new one. |
-| planner-docs | DeepSeek | Owns the roadmap and the status. Opens and closes tasks. |
-| intent-gate | DeepSeek | Checks the task is clear before any code is written. |
-| coder | DeepSeek | Writes and fixes code, in a compile and fix loop. |
-| coder-prep | DeepSeek | Internal helper: writes one independent area of code in parallel. |
-| intent-reviewer | DeepSeek | First review gate: does it do what the task asked? |
-| compliance-reviewer | DeepSeek | Second review gate: does it follow the kit's rules? |
-| qa-regression | DeepSeek | Finds regressions and unseen bugs after changes and playtests. |
-| release-gate | DeepSeek | Go or no-go before a release, from the project's own documents. |
-| codebase-auditor | DeepSeek | Independent audit of the whole codebase, on demand. |
-| skill-reflector | DeepSeek | Proposes lessons for your genre after a real playtest. |
-| piece-orchestrator | DeepSeek | Cuts a big task into small pieces and runs each in a fresh short session (`/pieces`); a failed piece is cut again (up to 3 levels), then tried on the DeepSeek models in `UEFN_PIECE_MODELS` (default `deepseek/deepseek-chat`), then skipped: the run never stops on a failure. |
-| learn-slicer | DeepSeek | Internal: runs ONE slice of the map learning (a batch of code, a batch of documents, the devices, the blueprint) with a fresh context; started only by `/learn-map`. |
-| growth-manager | DeepSeek | Everything about getting the map found and played: titles, thumbnails, trailers, launch plans. |
-| materials-expert | DeepSeek | Audits and reuses materials in the project. |
-| template-reader | DeepSeek | Reads an Epic template, read only. |
-| second-brain-librarian | DeepSeek | Optional: keeps a shared Obsidian vault of reusable mechanics. |
-| second-brain-trainer | DeepSeek | Optional: a deliberate sweep of the project to fill that vault. |
-| Explore | DeepSeek | Read-only search and reading: finds files, reads logs, lists what a folder holds, summarizes long documents. Use it instead of a general-purpose agent. It never edits or decides. |
-| second-brain-scout | DeepSeek | Internal helper of the trainer: analyses one area, read only. |
+| project-bootstrap | DeepSeek | 每个项目开始时用一次：梳理已有代码，或为新项目提问。 |
+| planner-docs | DeepSeek | 负责路线图和状态，开启和关闭任务。 |
+| intent-gate | DeepSeek | 在写任何代码前检查任务是否清晰。 |
+| coder | DeepSeek | 在编译—修复循环中编写和修复代码。 |
+| coder-prep | DeepSeek | 内部辅助：并行编写一个独立的代码区域。 |
+| intent-reviewer | DeepSeek | 第一道评审门禁：它是否完成任务的验收要求？ |
+| compliance-reviewer | DeepSeek | 第二道评审门禁：它是否遵循工具包规则？ |
+| qa-regression | DeepSeek | 在改动和试玩后查找回归与未发现的缺陷。 |
+| release-gate | DeepSeek | 根据项目自身文档决定发布通过或不通过。 |
+| codebase-auditor | DeepSeek | 按需对整个代码库做独立审计。 |
+| skill-reflector | DeepSeek | 在真实试玩后为你的游戏类型提出经验建议。 |
+| piece-orchestrator | DeepSeek | 把大任务切成小块并在全新短会话中运行每块（`/pieces`）；失败块会再次切分（最多 3 层），然后在 `UEFN_PIECE_MODELS` 中的 DeepSeek 模型上重试（默认 `deepseek/deepseek-chat`），最后跳过：运行不会因失败停止。 |
+| learn-slicer | DeepSeek | 内部：用全新上下文执行地图学习的一个切片（一批代码、一批文档、设备或蓝图）；仅由 `/learn-map` 启动。 |
+| growth-manager | DeepSeek | 负责让地图被发现和游玩：标题、缩略图、预告片、发布计划。 |
+| materials-expert | DeepSeek | 审计并复用项目中的材质。 |
+| template-reader | DeepSeek | 只读地分析 Epic 模板。 |
+| second-brain-librarian | DeepSeek | 可选：维护保存可复用机制的共享 Obsidian 知识库。 |
+| second-brain-trainer | DeepSeek | 可选：有意扫描整个项目以填充知识库。 |
+| Explore | DeepSeek | 只读搜索与阅读：查找文件、读取日志、列出文件夹内容、总结长文档。应使用它而不是通用智能体，它绝不编辑或做决定。 |
+| second-brain-scout | DeepSeek | 训练师的内部辅助：只读分析一个区域。 |
 
-The kit defaults every agent to `deepseek/deepseek-chat`. If your account has a cheaper DeepSeek model that supports tool calling, use it for bookkeeping/review agents by changing their `model:` line.
+工具包默认所有智能体使用 `deepseek/deepseek-chat`。如果你的账号有更便宜且支持工具调用的 DeepSeek 模型，可通过修改 `model:` 行供记账/评审类智能体使用。
 
-> **Tip** Agents that only check keep their reports short on purpose: their report lands in your main session, the most expensive place to spend words.
+> **提示** 只做检查的智能体会有意保持报告简短：报告会进入你的主会话，而主会话是文字成本最高的地方。
 
-## The five MCP sub-agents
+## 五个 MCP 子智能体
 
-Five of the thirty-five are sub-agents that do the hands-on work through UEFN's MCP. You do not call them yourself: the `coder` calls them, one narrow task each (about 15 MCP calls, a reply of 10 lines at most), and assembles the result. Only one of them writes at a time, because the editor is a single shared instance.
+35 个智能体中有五个通过 UEFN MCP 做实际操作。你不需要自己调用它们：`coder` 调用它们，每个只做一个窄任务（约 15 次 MCP 调用，回复最多 10 行），然后整合结果。同一时间只有一个会写入，因为编辑器是单一共享实例。
 
-| Sub-agent | Model | Job |
+| 子智能体 | 模型 | 职责 |
 |---|---|---|
-| mcp-build | DeepSeek | Exploration lab: Verse writes, `BuildAll`, scripting batches, in a disposable lab project. Not used to build your game. |
-| mcp-session | DeepSeek | Play-in-editor smoke test and the log verdict. |
-| mcp-level | DeepSeek | Exploration lab: actors, devices, event bindings, entities, meshes, physics assets, in a disposable lab project. Not used to build your game. |
-| mcp-ui-assets | DeepSeek | Widget Blueprints, assets and data tables. |
-| mcp-material-vfx | DeepSeek | Exploration lab: materials, material instances and Niagara, in a disposable lab project. Not used to build your game. |
+| mcp-build | DeepSeek | 探索实验室：Verse 写入、`BuildAll`、脚本批处理，在一次性实验室项目中使用。不用于构建你的游戏。 |
+| mcp-session | DeepSeek | 编辑器内游玩冒烟测试及日志结论。 |
+| mcp-level | DeepSeek | 探索实验室：Actor、设备、事件绑定、实体、网格、物理资源，在一次性实验室项目中。不用于构建你的游戏。 |
+| mcp-ui-assets | DeepSeek | 控件蓝图、资源和数据表。 |
+| mcp-material-vfx | DeepSeek | 探索实验室：材质、材质实例和 Niagara，在一次性实验室项目中。不用于构建你的游戏。 |
 
-## The ten area agents
+## 十个区域智能体
 
-For your own game, ten more agents each own one area of UEFN's tools. The main session (or OpenCode as coordinator) hands one step to the right one; each reads back what it changed and answers in ten lines. The kit's guard refuses a tool that belongs to another agent and says who owns it, so two agents never fight over the editor. Reads of the editor core are open to all.
+对于你自己的游戏，另外十个智能体各自负责 UEFN 工具的一个区域。主会话（或作为协调者的 OpenCode）把步骤交给正确的智能体；每个智能体读回自己改了什么，并用十行回答。工具包守卫会拒绝属于其他智能体的工具并说明归属，避免两个智能体争抢编辑器。对编辑器核心的读取对所有智能体开放。
 
-| Agent | Model | Owns |
+| 智能体 | 模型 | 负责范围 |
 |---|---|---|
-| scene-scout | DeepSeek | Reads of the scene and assets; scene capture. Never changes anything. |
-| env-builder | DeepSeek | Actors, components, folders, data layers, camera, PCG, geometry, physics assets. |
-| asset-builder | DeepSeek | Materials, textures, data tables, collections, meshes, imports. |
-| device-builder | DeepSeek | Place devices, properties, event bindings, gameplay tags. |
-| entity-builder | DeepSeek | Scene Graph entities, components, prefabs. |
-| verse-dev | DeepSeek | Verse build, push, sessions, logs. |
-| ui-builder | DeepSeek | Widgets, view models, widget animations. |
-| fx-audio | DeepSeek | Niagara and MetaSound. |
-| perf-profiler | DeepSeek | Spatial Profiler and Insights measurements. |
-| cinematics | DeepSeek | Sequencer sequences, tracks, keys. |
+| scene-scout | DeepSeek | 读取场景和资源；场景捕获。绝不改动任何东西。 |
+| env-builder | DeepSeek | Actor、组件、文件夹、数据层、相机、PCG、几何体、物理资源。 |
+| asset-builder | DeepSeek | 材质、贴图、数据表、集合、网格、导入。 |
+| device-builder | DeepSeek | 放置设备、属性、事件绑定、玩法标签。 |
+| entity-builder | DeepSeek | Scene Graph 实体、组件、预制体。 |
+| verse-dev | DeepSeek | Verse 构建、推送、会话、日志。 |
+| ui-builder | DeepSeek | 控件、视图模型、控件动画。 |
+| fx-audio | DeepSeek | Niagara 与 MetaSound。 |
+| perf-profiler | DeepSeek | Spatial Profiler 和 Insights 测量。 |
+| cinematics | DeepSeek | Sequencer 序列、轨道、关键帧。 |
 
-## What reports tell you
+## 报告会告诉你什么
 
-The audit agents (`qa-regression`, `release-gate`, `codebase-auditor`) end every report with two lines: what they **verified** and what they did **not** verify. A pass is never silent about what it did not check.
+审计类智能体（`qa-regression`、`release-gate`、`codebase-auditor`）每份报告结尾都有两行：它们**验证过**什么，以及**没有验证**什么。通过结论绝不会隐瞒它没有检查的部分。
 
-## Overriding an agent for one project
+## 为单个项目覆盖智能体
 
-Create an agent with the same name in that project's `.opencode/agents/` folder. It wins there and only there.
+在该项目的 `.opencode/agents/` 文件夹创建同名智能体。它只在该项目中生效并覆盖全局版本。
 
-## Spending fewer tokens
+## 减少 Token 消耗
 
-The session that writes stays on one model (`deepseek/deepseek-chat` by default) and stays the only one that writes in the editor. The savings come from who does the reading and how big each context is, not from a bigger model.
+负责写作的会话保持在一个模型上（默认 `deepseek/deepseek-chat`），而且是唯一在编辑器中写入的会话。节省主要来自谁负责读取以及每个上下文的大小，而不是靠更大的模型。
 
-- **Reading goes to the `explore` subagent.** Finding files, reading logs, listing a folder or the level, summarizing long documents: ask for `explore`, not for a general-purpose agent.
-- **Learning runs in slices** (`/learn-map`): one fresh `learn-slicer` per slice. The old single agent, resumed again and again, re-read 136k to 425k tokens at every resume and was the largest single cost in the measured project.
-- **Keep the first message of a task short and exact**, with file names, so no agent has to scan the project.
+- **读取交给 `explore` 子智能体。** 查找文件、读取日志、列出文件夹或关卡、总结长文档：请求 `explore`，而不是通用智能体。
+- **学习分片运行**（`/learn-map`）：每个切片使用全新的 `learn-slicer`。过去单个智能体反复恢复会话，每次恢复都重读 136k 到 425k Token，是测量项目中最大的单项成本。
+- **任务的第一条消息保持简短准确**，带上文件名，避免任何智能体扫描整个项目。
 
-### Measuring during a real job
+### 在真实工作中测量
 
-Before changing anything else, take measures on real work (a game jam is a good one). For each finished task, add one line to `Claude/logs/token-notes.md`: date, task ID, model and effort of the session, which sub-agents ran (type and model), and the numbers from `/usage` (and `/context` at the start of the session). Compare tasks of the same size only.
+在改动其他东西前，先测量真实工作（Game Jam 是很好的场景）。每完成一个任务，在 `Claude/logs/token-notes.md` 加一行：日期、任务 ID、会话模型和投入级别、运行了哪些子智能体（类型和模型），以及 `/usage` 的数字（会话开始时的 `/context`）。只比较同样大小的任务。
 
-What to test afterwards, one change at a time, against those lines:
-1. Tasks with an automatic check (`/verse-check`, the tests, the Fab checklist): run at low effort and repeat at high effort only if the check fails.
-2. `learn-slicer` on a cheaper DeepSeek model (if available): keep it only if the proposals it queues stay as good.
-4. Moving the situational parts of the two `AGENTS.md` files into references read on demand, after `/context` shows how large the fixed part really is.
-A coordinator that starts writer agents is adopted only if it costs the same or less per finished task than the single writer, with the same final check.
+之后每次只改一项，与这些记录对比：
+1. 有自动检查的任务（`/verse-check`、测试、Fab 检查清单）：低投入运行，只有检查失败时才用高投入重试。
+2. 在更便宜的 DeepSeek 模型（如果有）上运行 `learn-slicer`：只有它排队的提案质量不下降才保留。
+3. 把两个 `AGENTS.md` 中情境相关部分移到按需读取的参考文件，先用 `/context` 看固定部分到底多大。
+只有在每个完成任务成本不高于单个写作者、最终检查相同的情况下，才采用会启动写作智能体的协调者。

@@ -45,12 +45,12 @@ md = lambda n: rd(os.path.join(srcdir, n + ".md"))
 agents = sorted(f[:-3] for f in os.listdir(os.path.join(root, "user-level-agents")) if f.endswith(".md"))
 team = md("your-team")
 ok(all("`%s`" % a in team or "**%s**" % a in team or a in team for a in agents), "every agent is described in Your team (%d agents)" % len(agents))
-ok(len(agents) == 35 and len([a for a in agents if a.startswith("mcp-")]) == 5 and "35 agents" in md("quick-start") and "35 agents" in rd(os.path.join(srcdir, "manual.json")), "the manual says 35 agents (5 of them MCP sub-agents, 10 area agents), and there are %d files" % len(agents))
+ok(len(agents) == 35 and len([a for a in agents if a.startswith("mcp-")]) == 5 and "35 个智能体" in md("quick-start") and "35 个智能体" in rd(os.path.join(srcdir, "manual.json")), "the manual says 35 agents (5 of them MCP sub-agents, 10 area agents), and there are %d files" % len(agents))
 skills = sorted(d for d in os.listdir(os.path.join(root, "user-level-skills")) if os.path.isdir(os.path.join(root, "user-level-skills", d)))
 cat = md("skill-catalog") + md("skills-and-lessons")
 ok(all(sk in cat for sk in skills), "every user-level skill is in the Skills catalog")
 con = md("the-console")
-ok(all(("## " + n) in con for n in ("Console", "Stats", "Docs", "Flow", "Skills", "What's new")), "every console page has a section in The console")
+ok(all(("## " + n) in con for n in ("控制台", "统计", "文档", "流程", "技能", "更新", "评分")), "every console page has a section in The console")
 for f in sorted(os.listdir(srcdir)):
     if f.endswith(".md"):
         for img in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", md(f[:-3])):
@@ -59,7 +59,7 @@ for f in os.listdir(os.path.join(srcdir, "images")):
     ok(os.path.getsize(os.path.join(srcdir, "images", f)) < 400 * 1024, "images/%s stays under 400 KB (it ships to every project)" % f)
 
 pg = rd(os.path.join(root, ".github", "workflows", "pages.yml"))
-ok("deploy-pages" in pg and "build_manual.py --check" in pg and "Back to the console" in pg, "the GitHub Pages workflow checks the build and publishes the manual without the local-console link")
+ok("deploy-pages" in pg and "build_manual.py --check" in pg and "返回控制台" in pg, "the GitHub Pages workflow checks the build and publishes the manual without the local-console link")
 sg = rd(os.path.join(root, "SETUP-GUIDE.md"))
 ok(len(sg.splitlines()) < 40 and "github.io/UEFN-dream-bot-team" in sg, "SETUP-GUIDE.md stays a short pointer to the manual")
 
@@ -78,7 +78,7 @@ try:
         except urllib.error.HTTPError as e:
             return e.code, "", b""
     s, ct, body = get("/manual/")
-    ok(s == 200 and "text/html" in ct and b"the manual" in body, "GET /manual/ serves the index")
+    ok(s == 200 and "text/html" in ct and "使用手册".encode("utf-8") in body, "GET /manual/ serves the index")
     s, ct, _ = get("/manual/manual.css"); ok(s == 200 and "text/css" in ct, "GET /manual/manual.css serves the stylesheet")
     ok(get("/manual/your-team.html")[0] == 200, "GET a chapter works")
     s, ct, body = get("/manual/shot-console.png"); ok(s == 200 and ct == "image/png" and body[:4] == b"\x89PNG", "GET a screenshot serves a PNG")

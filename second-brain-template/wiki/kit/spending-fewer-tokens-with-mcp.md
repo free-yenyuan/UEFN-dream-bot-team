@@ -6,39 +6,39 @@ sources: [docs/manual/spending-fewer-tokens-with-mcp.md]
 type: kit
 status: current
 ---
-# Spending fewer tokens with MCP
+# 使用 MCP 减少 Token 消耗
 
-UEFN's MCP answers can be huge. One unfiltered tag list is 2.87 million characters, about 718,000 tokens, in a single reply. This chapter says how the kit keeps the answers small and what that saved when it was measured on a live editor (release R16).
+UEFN 的 MCP 回复可能非常巨大。一个未过滤的标签列表有 287 万字符，约 71.8 万 Token，只是一次回复。本章说明工具包如何缩小回复，以及在真实编辑器上测量时节省了多少（R16 版本）。
 
-## What the kit does
+## 工具包做了什么
 
-| Change | What it does for you |
+| 改动 | 对你的作用 |
 |---|---|
-| **Safe set** | 30 read-only calls proven live are frozen in `data/mcp-golden.json`; `tools/mcp_golden.py` replays them, so a change can always be compared with the same yardstick. |
-| **Recipe search** | `tools/mcp_recipe.py find`, `show` and `schema` give names first (10 lines at most) so an agent never loads the whole recipe file. |
-| **Script library** | `Claude/mcp-scripts/` holds 5 scripts (actor summary, Verse file list, device inventory, widget class info, assets exist). One call replaces many and returns compact JSON. `tools/mcp_script.py NAME --arg ...` prints one ready for `execute_tool_script`. |
-| **Filter rule** | Agents never print a list longer than 20 rows: they filter in the script, or ask with a filter such as a parent tag, and return counts. Three or more identical calls in a row become one script. |
-| **Pre-flight and retry brake** | Before an MCP call the hook checks the required arguments and refuses locally with one short correction line, and blocks the same call after a rejection. |
+| **安全集合** | 30 个在真实环境中验证过的只读调用冻结在 `data/mcp-golden.json`；`tools/mcp_golden.py` 重放它们，确保改动始终能与同一基准比较。 |
+| **配方搜索** | `tools/mcp_recipe.py find`、`show`、`schema` 先给名称（最多 10 行），智能体不必加载整个配方文件。 |
+| **脚本库** | `Claude/mcp-scripts/` 保存 5 个脚本（Actor 摘要、Verse 文件列表、设备清单、控件类信息、资源是否存在）。一次调用替代多次，返回紧凑 JSON。`tools/mcp_script.py NAME --arg ...` 打印可直接交给 `execute_tool_script` 的脚本。 |
+| **过滤规则** | 智能体不打印超过 20 行的列表：在脚本中过滤，或用父标签等条件查询并返回计数。连续三次以上相同调用合并为一个脚本。 |
+| **预检与重试刹车** | MCP 调用前钩子检查必需参数，在本地用一行短纠正拒绝；被拒后阻止同一调用。 |
 
-## What was measured (live editor, project root_ai_lab, 2026-11-25 and 26)
+## 测量结果（真实编辑器，项目 root_ai_lab，2026-11-25 和 26）
 
-| Measure | Before | After | Change |
+| 指标 | 之前 | 之后 | 变化 |
 |---|---|---|---|
-| Golden set, answer characters | 3,070,008 | 33,574 | -98.9% |
-| Golden set, calls | 30 | 27 | 3 fewer |
-| Five scripts against the same questions: calls | 52 | 5 | 47 fewer |
-| Five scripts, characters (answers plus script text sent) | 185,086 | 9,658 | -94.8% |
-| Summarise 15 actors (real task), calls | 46 | 1 | 45 fewer |
-| Summarise 15 actors, characters | 96,062 | 4,095 | -95.7% |
-| One tag list, filtered by parent tag | 2,871,529 | 8,056 | -99.7% |
+| 安全集合，回复字符数 | 3,070,008 | 33,574 | -98.9% |
+| 安全集合，调用次数 | 30 | 27 | 少 3 次 |
+| 五个脚本对比相同问题：调用次数 | 52 | 5 | 少 47 次 |
+| 五个脚本，字符数（回复加发送的脚本文本） | 185,086 | 9,658 | -94.8% |
+| 总结 15 个 Actor（真实任务），调用次数 | 46 | 1 | 少 45 次 |
+| 总结 15 个 Actor，字符数 | 96,062 | 4,095 | -95.7% |
+| 一个标签列表，按父标签过滤 | 2,871,529 | 8,056 | -99.7% |
 
-Tokens are characters divided by 4, an estimate: the token console counts every session of the PC, so its delta (934,210 for the baseline run) is shared and is not used for the per-set figure. The pre-flight hook and the agent rules were not measured: they were merged after the live run, so their own saving is **not measured**.
+Token 按字符数除以 4 估算：Token 控制台统计整台电脑的所有会话，因此它的增量（基线运行 934,210）是共享的，不用于单项统计。预检钩子和智能体规则没有测量：它们是在真实运行之后合并的，所以其节省量**未测量**。
 
-## Keep or drop
+## 保留或放弃
 
-The rule was: keep a change only if tokens fall by at least 30% and every answered call still passes. Scripts and the filter rule pass (-94.8% and -98.9%, 0 rejected in the comparison). Recipe search and the safe set are kept, they cost no calls. Pre-flight and the retry brake are kept for now, their number is **not measured**; the 10 calls of the golden set that the server still rejects need fixture assets in the lab.
+规则是：只有 Token 下降至少 30% 且所有已响应调用仍通过时才保留。脚本和过滤规则通过（-94.8% 和 -98.9%，对比中 0 个被拒）。配方搜索和安全集合保留，它们不增加调用。预检和重试刹车暂时保留，数字**未测量**；服务器仍拒绝的安全集合 10 个调用需要实验室中的测试资源。
 
-The full report with every number and its source is `docs/R16-MCP-TOKENS-REPORT.md`.
+每个数字及其来源的完整报告见 `docs/R16-MCP-TOKENS-REPORT.md`。
 
 ## Sources
-- The kit manual, chapter "Spending fewer tokens with MCP" (docs/manual/spending-fewer-tokens-with-mcp.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "使用 MCP 减少 Token 消耗" (docs/manual/spending-fewer-tokens-with-mcp.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

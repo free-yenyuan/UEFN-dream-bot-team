@@ -1,173 +1,173 @@
-# The console
+# 控制台
 
-A local web page that shows what your team is doing, what the kit has learned, and what changed.
+一个本地网页，展示你的团队正在做什么、工具包学到了什么，以及有哪些变化。
 
-The console runs on your own computer. It starts by itself when you open a session in a project, at `http://127.0.0.1:8765/`. Nothing in it is sent anywhere. Seven pages share one menu at the top.
+控制台运行在你自己的电脑上。在项目中打开会话时，它会自动启动于 `http://127.0.0.1:8765/`。其中任何内容都不会发送到别处。控制台页面共用一个顶部菜单，所有界面已中文化。
 
-> **Tip** Open it as that web address, not as a file from your disk, and reload the page after a kit update.
+> **提示** 请通过上面的网址打开，而不是直接打开磁盘文件；工具包更新后请刷新页面。
 
-## Console
+## 控制台 {#console}
 
-The live view, drawn like a small solar system. The chief of staff, which is your main Claude session, is the sun. Six **planets** orbit it, one per group: BUILD (coder), CONTROL (intent-reviewer), RELEASE (release-gate), MEMORY (the Obsidian Vault), UEFN MCP (the MCP server) and UEFN AREAS (the ten agents that each own one area of the editor's tools, see [Your team](ch:your-team)). The other agents are the **moons** of their planet: they turn around it in the opposite direction and more slowly. An agent lights up while it works, and a pulse travels from one to another on a hand-off. You are the small red card near the sun. The MCP server pulses on every call to the editor, whether it comes from a session or from a script that goes through the lab wrapper (the pulse carries the name of the caller: the chief of staff, `cod`, or an area agent), and the lines between the working agent, its planet and the sun move while it works. An agent that waits for you has a yellow badge.
+实时视图，像一个小型太阳系。幕僚长（你的主 Claude 会话）是太阳。六个**行星**围绕它，每组一个：构建（编码）、控制（意图审查）、发布（发布把关）、记忆（Obsidian 知识库）、UEFN MCP（MCP 服务器）和 UEFN 领域（各自负责编辑器工具一部分的十个智能体，见[你的团队](ch:your-team)）。其他智能体是其行星的**卫星**：反向且更慢地绕行。智能体工作时点亮，交接时脉冲从一个传到另一个。你是太阳附近的小红卡。每次调用编辑器的 MCP 请求都会让服务器脉冲，无论来自会话还是通过实验室封装脚本（脉冲携带调用者名称：主会话、`cod` 或区域智能体），工作智能体、其行星和太阳之间的连线会随工作移动。等待你的智能体会带黄色徽章。
 
-- **Session running for** and **tokens this session** in one compact row at the top, so the whole system stays visible without scrolling. The token count is an approximation, summed from the session transcript; its details (in, out, cache) sit beside the total. When a model provider does not send cache counts, the cache detail says "not reported by this provider" instead of showing a misleading zero.
-- **Summary line** (1.114): one line under the menu says where the work stands (tasks done, what Claude is building, what is built and waits for your playtest, open bugs) and, when only you can move on, the amber sentence "Your turn: play one round and tell Claude what you saw". It is read from the project's roadmap and bug list, never typed.
-- **Look and screen size.** The default look is deep indigo with a violet accent; the Aura cubes still offer the other five colours. Every page fits a phone (390px) and a tablet (820px): the header wraps, the tab bar scrolls inside itself and tables scroll inside their own box.
-- **The kit's numbers** (1.114): in the card next to the tokens, badges for **AI agents**, **skills**, **genre lessons** and **proven recipes**, with the state of the agents (idle, working, broken, waiting) under them. Below the cards a strip of badges shows the **UEFN MCP tools mapped** and the kit's public badges (licence, release, downloads, stars, UEFN, Verse, OpenCode, Fortnite maps). The numbers are read from the kit, not typed by hand: if the strip is missing, reload the page after restarting the console server. A badge with a brain icon shows the [second brain](ch:the-second-brain): `off` in grey, or its number of wiki pages, in amber with how many raw sources still wait to be ingested.
-- The **five-stage rail** follows the current task from intent-gate to planner-docs.
-- The **activity log** on the right lists what each agent started and finished.
-- A coloured arc around the whole system, one per group, as long as the tokens that group used (last 30 days). The numbers on the arcs are those tokens.
-- A small light on each card: grey when idle, green while working, yellow while waiting for a helper, red when it has run suspiciously long.
+- 顶部一行紧凑显示**本次会话已运行**和**本次会话 Token**，无需滚动就能看到整个系统。Token 数是根据会话记录估算的总和；详情（输入、输出、缓存）在总数旁。当模型提供方不返回缓存计数时，缓存详情显示“提供方未报告”而不是误导性的零。
+- **摘要行**（1.114）：菜单下的一行说明当前进度（已完成任务、Claude 正在构建什么、哪些已构建并等待试玩、未解决缺陷），当只有你能推进时显示琥珀色句子“轮到你：试玩一局并告诉 Claude 你看到了什么”。它读取项目的路线图和缺陷列表，从不手写。
+- **外观与屏幕尺寸。** 默认外观为深靛蓝配紫罗兰强调色；Aura 方块仍提供其他五种颜色。每个页面适配手机（390px）和平板（820px）：页头换行，标签栏内部滚动，表格在自己的盒子内滚动。
+- **工具包数字**（1.114）：Token 旁的卡片显示 **AI 智能体**、**技能**、**类型经验**和**已验证配方**，下方是智能体状态（空闲、工作中、异常、等待中）。卡片下方一条徽章带显示**已映射 UEFN MCP 工具**和工具包公开徽章（许可证、版本、下载量、星标、UEFN、Verse、OpenCode、Fortnite 地图）。数字从工具包读取，不是手写：如果徽章条缺失，重启控制台服务器后刷新页面。带大脑图标的徽章显示[第二大脑](ch:the-second-brain)：灰色 `关闭`，或 wiki 页数的琥珀色数字，以及还有多少原始资料等待摄入。
+- **五阶段轨道**跟踪当前任务从 intent-gate 到 planner-docs。
+- 右侧的**活动日志**列出每个智能体开始和完成的内容。
+- 围绕整个系统的彩色弧线每组一条，长度表示该组近 30 天使用的 Token，弧线上的数字就是该数量。
+- 每张卡片上的小灯：空闲灰色、工作中绿色、等待辅助黄色、运行异常长红色。
 
-Below the cards, **Tokens per agent (last 30 days)** opens a table with, for each agent, how many times it ran and how many tokens it used (input, output, cache read, cache write, total) and on which model. It is read from the transcripts OpenCode keeps for each helper, so it shows only what exists on this computer: if nothing is found, it says "not available" instead of zero. It counts tokens, not money, because prices change, and it leaves out your main session, which the box above already shows. The first opening can take a few seconds while older runs are read.
+卡片下方，**各智能体 Token（近 30 天）**打开一张表，显示每个智能体运行次数和 Token 使用（输入、输出、缓存读取、缓存写入、总计）以及使用的模型。它读取 OpenCode 为每个辅助保留的会话记录，所以只显示本机存在的数据：找不到时显示“不可用”而不是零。它统计 Token 而不是金额，因为价格会变化，并排除主会话（上方盒子已显示）。首次打开可能需要几秒读取旧运行记录。
 
-Under the map there is a row of six round switches. Each one shows or hides one thing, and the choice is remembered in this browser:
+地图下方有六个圆形开关，每个显示或隐藏一项功能，选择保存在当前浏览器：
 
-- **Token**: the coloured arcs around the system.
-- **Queue**: a red `⏳ n` label on a group when some of its agents are waiting for a helper.
-- **Chain**: numbers 1, 2, 3 on the lines of the agents that are working, in the order they started.
-- **Detail**: click any card to see what it is doing, how often it ran this session and its tokens, in a card under the map.
-- **Pins**: press Pin in that card and the agent stays in a row of small cards under the map.
-- **Needs you**: a red line under the map when an agent is waiting for your approval.
+- **Token**：围绕系统的彩色弧线。
+- **队列**：某组有智能体等待辅助时显示红色 `⏳ n` 标签。
+- **链路**：在工作智能体连线上按启动顺序显示 1、2、3。
+- **详情**：点击任意卡片，在地图下方卡片中查看它正在做什么、本次会话运行次数和 Token。
+- **固定**：在该卡片按“固定”，智能体会保留在地图下方的小卡片行中。
+- **需要你**：有智能体等待你批准时在地图下方显示红线。
 
-The long explanation of every animation is folded under **How to read this page**.
+所有动画的详细说明折叠在**如何阅读本页**下。
 
-**Why it is there.** To answer one question without reading a log: is my team working, on what, and is something stuck? The ring shows who is busy, the rail shows how far the task has come, and the red light warns about an agent that has been running for suspiciously long.
+**为什么需要它。** 不用读日志就能回答一个问题：我的团队是否在工作、做什么、有没有卡住？圆环显示谁在忙，轨道显示任务进展，红灯警告运行异常久的智能体。
 
 ![The Console page while a task runs (demo data)](shot-console.png)
-- **Queue depth** (1.124.60): the OpenCode and OpenCode cards each show how many commands wait, how many run, how many are ready to start and how many finished today. When commands wait and nothing runs, the card also says since when, so a stuck queue is visible at a glance.
-- **Backlog in the summary line** (1.124.60): when the summary counts the whole plan, tasks already finished that sit in the Backlog are counted as `+N in Backlog` instead of being lost from the total.
+- **队列深度**（1.124.60）：Cod 和 OpenCode 卡片分别显示多少命令在等待、运行、就绪可开始以及今天完成了多少。有命令等待但无人运行时，卡片还会显示从何时开始，一眼看出队列卡住。
+- **摘要行中的积压**（1.124.60）：当摘要统计整个计划时，已完成但仍在 Backlog 中的任务会显示为 `+N in Backlog`，而不是从总数里消失。
 
-## Stats
+## 统计 {#stats}
 
-Real numbers from Epic's public data about your island: plays, unique players, minutes played, minutes per player, favorites, recommends, peak players and day-1 and day-7 retention, over the last 7 days. Each tile has a small chip with the change since the day before (`+26.3%`, green for up, red for down). Click a tile to see its chart: one thick gradient bar per day, the best day lighter. A day without data from Epic is a dot, never an invented bar.
+来自 Epic 公开数据的真实岛屿数据：游玩次数、独立玩家、游玩分钟数、人均分钟、收藏、推荐、峰值玩家以及第 1 天和第 7 天留存，覆盖近 7 天。每个卡片都有相对前一天变化的小标签（`+26.3%`，上涨绿色，下降红色）。点击卡片查看图表：每天一条粗渐变柱，最佳日期更亮。没有 Epic 数据的一天显示一个点，绝不编造柱子。
 
-Epic usually shows numbers only after the map is published and has had visitors, so a new map shows one message instead of empty tiles. The page needs the island code saved in the project.
+Epic 通常只在地图发布并有访客后显示数据，因此新地图会显示一条提示而不是空卡片。页面需要项目中保存岛屿代码。
 
-**Why it is there.** Epic's numbers tell you whether people come, stay and come back. Day-1 and day-7 retention are the ones to watch: they show whether the first minutes work and whether the map is worth returning to. The analytics coach works from the same numbers when it proposes changes.
+**为什么需要它。** Epic 数字告诉你玩家是否来、是否留下、是否回来。第 1 天和第 7 天留存尤其值得关注：它们反映最初几分钟是否好玩以及地图是否值得再回来。分析教练也会基于同样数字提出改进建议。
 
 ![The Stats page (demo data)](shot-stats.png)
 
-## Docs
+## 文档 {#docs}
 
-The project's own documents, read from `Claude/docs/`: the game idea, spec and plan, the roadmap, bugs, status and release readiness. It is a read-only view of what the agents keep up to date. The full path of a game is in the chapter *From an idea to a playable game*.
+项目自己的文档，从 `Claude/docs/` 读取：游戏创意、规格和计划、路线图、缺陷、状态和发布准备度。它是智能体持续更新内容的只读视图。完整游戏路径见章节*从想法到可玩的游戏*。
 
-**What you see**
+**你会看到**
 
-- Three progress bars at the top: **Roadmap progress**, **Bug fixing progress** and **Release status**.
-- **Next action** (1.114): the card has a fixed order: **Found** (where we are), **Advice** (what Claude does), **Then**, and last, in an amber box, the **Question for you**. It has a **Copy text** button: nothing runs by itself, you paste the text in OpenCode and every change still waits for your approval. A task that is built and only waits for your playtest is shown as "Your turn", never as "Claude is building". The project name shows next to it and in the connection line (for a UEFN project the name of the folder above `Content`).
-- **The loop bar** (1.117): under steps Tasks to Play and confirm, a bar shows the tasks of the release in progress (for example `P1-R1: 6/11 tasks`). Those steps repeat for every release, so they have their own colour. When you confirm the release in *Play and confirm*, the bar moves to the next release of the Release column of `ROADMAP.md`; *Later* is the backlog and is not counted. The same step shows a counter of tasks done.
-- **Fix this and Fix all, a queue** (1.121): in the Tasks, Bugs, Audit and Performance tables and in the Build step every open task has a **Fix this** button, and a table has **Fix all**. A press writes one command for OpenCode (you see the text first and confirm); it shows **Scheduled** (waiting for OpenCode's next poll), then **In progress**, then **Done**, in the banner and in the status column of the task. Presses queue up: only a task already in a waiting or running fix is locked. The Audit tab shows, for every finding, the task and the release that carry it (the Source column of `ROADMAP.md`: `AUDIT #4`). If no OpenCode session is polling the mailbox the banner says **Nobody is listening**; since 1.121.6 a new session starts `/relay` by itself (switch it off with an empty file `Claude/relay/NO-AUTOSTART`).
-- **The Roadmap tab** (1.122): the releases in progress or queued sit in a grid of at most four per row, the finished ones are one thin line each under it: no horizontal scrollbar. Every piece of work is a task with a *Kind* (feature, bug, audit, perf) and a *Source* (`B-033`, `AUDIT #7`, `PERF #2`).
-- **Audit and Performance tabs** (1.117): in the second row of tabs, next to Bugs, Status and Documents, *Audit* shows the last audit (bugs by severity, what was verified and what was not) and *Performance* shows `PERFORMANCE.md` (metrics against the budget, memory in MB, the worst areas). The second row has the same look as the top menu.
-- **The workflow as arrows** (1.114): Idea, Spec, Plan, Tasks, Environment, Build, Audit, Delivery. The arrow of the step in progress is lit and pulses; a finished step turns fully green; the ones not started are grey. When a step finishes, the page opens the next one by itself, so while OpenCode works you do not have to click: Build shows each task row light up as it changes, Environment each scenery row. After Delivery comes a ninth step, **Your turn**: everything that is left for you (tasks blocked on you, audit findings, what Claude cannot do). A task blocked on something only you can do turns the Build arrow red and the flow stops there until you act. Bugs, Status and Documents are the small tabs below. Every step shows its page even before there is any data (greyed, with the command that fills it), so you can see what is coming.
-- **Your turn and Play and confirm** (1.115): two steps where only you act. Step 8 "Your turn" lists what the build waits for (a device field the tools cannot fill, a choice), each with a **Done** button; the agent waits and goes on by itself when all are done. The last step lists the main things the player does (from the game loop); you play, and press **Gameplay works: confirm** only if you saw it work. What the agent checked by itself during the build is shown in the Build panel, not asked of you again.
-- **Ideas** (Idea step): one tab per idea, up to 5, each with its score, verdict, weak points and score history, and a **Compare** tab. With `/spec --improve N` you rework an idea to raise its score; `/spec --new-idea` adds another. If you have your own material (notes, a half-written spec) give it to `/spec`: it is the starting point; with nothing, OpenCode proposes three ideas and works with you.
-- **A new map** shows something else on purpose: the three top cards become the journey (0 of 8 steps), bugs 0 and the release not started, and the Status tab offers only two ways in: your own game (`/spec`) or the demo (`/demo`, `/demo --auto`), each with a copy button.
-- **The demo clock** is a box always visible next to the next action: hours, minutes and seconds in tiles, at 00:00:00 until a demo starts. While it runs it shows the running phase; when it has finished it says "Last demo finished in ..." with the date, so an old run is never mistaken for a current one.
-- **The same header on every page**: the island strip (with a note while the map is not published), then the detail of the page. The session, tokens and project cards stay on the Console page only, so the other pages keep their room for data. Under the strip a line shows the commands useful on that page, and the footer of every page links to **All commands**, the list of every command of the kit (`/commands` chapter, written from the command files, so it is always the real one).
-- **Pilot demo** (Documents tab): the two buttons **Copy /demo** (interactive) and **Copy /demo --auto** (no questions) run the complete Chicken Roundup example into a test project; the **Demo timer** shows the total time on top and, smaller below, the running phase with its own time; it stops when everything is ready.
-- **Files parked for cleaning** (What's new page): the kit never deletes your files; replaced or old ones wait in the `_to_delete` folder of the project. **Open the folder to inspect** shows it in the file manager; **Delete everything** or **Delete this one** (one parked folder at a time, with a second click to confirm) cleans it when you decide. Old projects are migrated automatically on `/kit-update`: the old demo copy folder is moved there.
-- **Roadmap, open tasks by release**: what is still to do, grouped by the release it belongs to.
-- **Open bugs, sorted by severity**: the worst first, with status.
-- **Recent status**: the priorities and the actions that wait for you, taken from `STATUS.md`.
-- **Documentation**: one card per document (`GAME-SPEC`, `CONSTITUTION`, `PLAN`, `STATUS`, `ROADMAP`, `SPEC`, `BUGS`, `RETENTION-NOTES`, `RELEASE-READINESS`; the first three carry a NEW badge). Click one to read it, rendered or as raw text. A document that does not exist yet says "not created yet" instead of failing to open.
-- **Live, who is working now**: the agents active at this moment.
+- 顶部三条进度条：**路线图进度**、**缺陷修复进度**和**发布状态**。
+- **下一步**（1.114）：卡片按固定顺序显示**发现**（当前进度）、**建议**（Claude 做什么）、**然后**，最后是琥珀色框中的**待回答的问题**。带**复制文本**按钮：不会自动运行，你把文本粘贴到 OpenCode，每次改动仍等待你批准。已构建只等试玩的显示为“轮到你”，绝不显示“Claude 正在构建”。旁边和连接行显示项目名称（UEFN 项目为 `Content` 上一级文件夹名）。
+- **循环条**（1.117）：在“任务”到“试玩并确认”步骤下方显示当前发布的任务（例如 `P1-R1: 6/11 tasks`）。这些步骤会为每次发布重复，因此使用独立颜色。在*试玩并确认*确认发布后，循环条移动到 `ROADMAP.md` 中 Release 列的下一发布；*Later* 是积压，不计入。该步骤还显示已完成任务计数。
+- **修复此项与全部修复，队列**（1.121）：在任务、缺陷、审计和性能表以及构建步骤中，每个未完成任务都有**修复此项**按钮，表格有**全部修复**。按下会为 OpenCode 写一条命令（你先看到文本并确认）；横幅和任务状态列会依次显示**已排期**（等待 OpenCode 下次轮询）、**进行中**、**已完成**。多次按下会排队：只有已经在等待或运行修复的任务被锁定。审计标签页为每个发现显示对应任务和发布（`ROADMAP.md` 的 Source 列：`AUDIT #4`）。没有 OpenCode 会话轮询邮箱时，横幅显示**无人在监听**；从 1.121.6 起新会话会自动启动 `/relay`（用空文件 `Claude/relay/NO-AUTOSTART` 关闭）。
+- **路线图标签页**（1.122）：进行中或排队的发布用每行最多四个的网格显示，已完成的在下面各占一条细线：无横向滚动条。每项工作都是带*类型*（feature、bug、audit、perf）和*来源*（`B-033`、`AUDIT #7`、`PERF #2`）的任务。
+- **审计与性能标签页**（1.117）：第二行标签页中，缺陷、状态和文档旁边，*审计*显示最近审计（按严重程度的缺陷、验证过和未验证内容），*性能*显示 `PERFORMANCE.md`（预算指标、MB 内存、最差区域）。第二行与顶部菜单外观一致。
+- **箭头工作流**（1.114）：创意、规格、计划、任务、环境、构建、审计、交付。进行中步骤箭头点亮并脉冲，完成步骤完全变绿，未开始为灰色。步骤完成后页面自动打开下一步，因此 OpenCode 工作时无需点击：构建显示每个任务行随变化点亮，环境显示每个场景行。交付之后是第九步**轮到你**：所有留给你的内容（被你阻塞的任务、审计发现、Claude 做不到的事）。因只有你能做的事而阻塞时，构建箭头变红，流程停在那里直到你操作。缺陷、状态和文档在下方小标签页。每个步骤即使没有数据也显示页面（灰色，附填充它的命令），让你知道接下来是什么。
+- **轮到你与试玩并确认**（1.115）：只有你操作的两个步骤。第 8 步“轮到你”列出构建等待的内容（工具无法填写的设备字段、选择），每项都有**完成**按钮；智能体等待，全部完成后自动继续。最后一步列出玩家要做的主要事情（来自核心循环）；你试玩，只有看到它工作后才按**玩法正常：确认**。构建期间智能体已自行检查的内容显示在构建面板，不会再次问你。
+- **创意**（创意步骤）：每个创意一个标签页，最多 5 个，显示评分、结论、弱点和评分历史，另有**对比**标签页。用 `/spec --improve N` 改进创意提高评分；`/spec --new-idea` 添加新创意。如果你有素材（笔记、半成品规格），交给 `/spec`：作为起点；什么都没有时 OpenCode 提出三个创意并与你合作。
+- **新地图**故意显示不同内容：顶部三张卡片变成旅程（8 步中的 0 步）、缺陷 0、发布未开始，状态标签页只提供两条路：自己的游戏（`/spec`）或演示（`/demo`、`/demo --auto`），各有复制按钮。
+- **演示计时器**始终显示在下一步旁边：小时、分钟、秒的方块，演示开始前显示 00:00:00。运行时显示当前阶段；结束后显示“上次演示完成于 ...”，附日期，避免把旧运行当成当前运行。
+- **每页相同页头**：岛屿条（地图未发布时有提示），然后是页面详情。会话、Token 和项目卡片只在控制台页保留，其他页面把空间留给数据。岛屿条下方一行显示该页有用的命令，每页页脚链接到**全部命令**，即工具包所有命令列表（`/commands` 章节，由命令文件生成，始终真实）。
+- **试点演示**（文档标签页）：**复制 /demo**（交互）和**复制 /demo --auto**（不提问）两个按钮会在测试项目中运行完整 Chicken Roundup 示例；**演示计时器**上方显示总时间，下方小字显示运行中阶段及耗时；全部就绪时停止。
+- **暂存待清理文件**（更新页）：工具包从不删除你的文件；被替换或旧文件会停在项目 `_to_delete` 文件夹。**打开文件夹查看**会在文件管理器中打开；**删除全部**或**删除此项**（一次一个暂存文件夹，再次点击确认）由你决定清理。旧项目在 `/kit-update` 时自动迁移：旧演示副本文件夹会被移到那里。
+- **路线图：按发布列出未完成任务**：还剩下什么，按所属发布分组。
+- **未解决缺陷，按严重程度排序**：最严重在前，带状态。
+- **最近状态**：来自 `STATUS.md` 的优先级和等待你处理的事项。
+- **文档**：每个文档一张卡（`GAME-SPEC`、`CONSTITUTION`、`PLAN`、`STATUS`、`ROADMAP`、`SPEC`、`BUGS`、`RETENTION-NOTES`、`RELEASE-READINESS`；前三张带 NEW 徽章）。点击可阅读渲染版或原始文本。尚不存在的文档显示“尚未创建”而不是打不开。
+- **实时：谁正在工作**：此刻活跃的智能体。
 
-The page follows the files: when an agent saves a document, the page redraws within about five seconds, so you can keep the tab open.
+页面跟随文件：智能体保存文档后，页面约五秒内重绘，所以可以保持标签页打开。
 
-**Why it is there.** So you can see where the project stands without opening files, and check what the agents wrote. `planner-docs` is the only one that edits the roadmap and the status; you read, and approve what asks for your decision.
+**为什么需要它。** 不用打开文件就能看到项目进度，并检查智能体写了什么。`planner-docs` 是唯一编辑路线图和状态的智能体；你负责阅读并批准需要你决定的事项。
 
 ![The Docs page, Roadmap tab (demo data)](shot-docs-road.png)
 
 ![The Docs page, Idea tab](shot-docs-idea.png)
 
-## Flow
+## 流程 {#flow}
 
-The pipeline as a U-shaped board: every station a task passes through, in order. Intake runs down the left side, build and gate along the bottom, ship up the right side.
+以 U 形看板展示流水线：任务经过的每个站点按顺序排列。录入沿左侧向下，构建和门禁沿底部，发布沿右侧向上。
 
-**What you see**
+**你会看到**
 
-- **Twelve stations**, each with a card: its number, its name, its state (done, working, waiting or idle), the agent that runs it, two figures and two bars. The agent's own icon sits on the track at its station, so you see who is where. The station that is working carries a tag with the task ID.
-- **The two figures** are the agent's tokens and, while it works, how long it has been at it; when it is not working, its last verdict. The bars show the agent's share of all sub-agent tokens (**tok**) and the share of its verdicts that passed (**pass**).
-- **Four bars at the top**, one per zone (intake, build, gate, ship), fill as stations are done.
-- **In the middle**, the **Control Tower** (the chief of staff and the token gauge, the same count as the Console page) with the **gate outcomes** (pass, reject, halted and asked you), and under it the **Pipeline pulse**: six rings for gate pass rate, session tokens, times the team asked you, the model tier used most, agent runs and decisions.
-- **Below the board**: the decision log, the model tiers, the cost of asking you, the agent list and the recent activity.
+- **十二个站点**，每个有卡片：编号、名称、状态（完成、工作中、等待或空闲）、运行它的智能体、两个数字和两条进度条。智能体图标位于其站点轨道上，让你看到谁在哪里。工作中的站点带任务 ID 标签。
+- **两个数字**是智能体 Token 数，以及工作时已运行多久；不工作时显示上次结论。进度条显示该智能体占全部子智能体 Token 的比例（**tok**）和通过结论比例（**pass**）。
+- **顶部四条进度条**按区域（录入、构建、门禁、发布）随着站点完成填充。
+- **中间**的**控制塔**（主会话和 Token 仪表，与控制台页计数相同）以及**门禁结果**（通过、拒绝、中止、询问你），下方是**流水线脉冲**：六个圆环分别表示门禁通过率、会话 Token、团队询问你的次数、最常用的模型等级、智能体运行次数和决策数。
+- **看板下方**：决策日志、模型等级、询问你的成本、智能体列表和最近活动。
 
-Some steps (task intake, read context, skill match, pre-check, MCP place, sealed) are not agents and write no events. They show "done" only when a later station is working, and they carry no numbers. A figure the kit cannot read is shown as a dash, never invented.
+某些步骤（任务录入、读取上下文、技能匹配、预检、MCP 放置、封存）不是智能体，也不写事件。它们只在后续站点工作时显示“done”，不带数字。工具包读不到的数字显示为破折号，绝不编造。
 
-**Why it is there.** To see where a task is, what it costs and why it waits. If the tokens pile up at one station, that is where the cost is. A reject at a gate explains why a task goes back to the coder. The "asked you" ring counts how often the team had to stop and wait for you, which is the number to bring down.
+**为什么需要它。** 看到任务在哪里、消耗多少以及为什么等待。Token 堆在某个站点，成本就在那里。门禁拒绝会解释为什么任务回到编码。 “询问你”圆环统计团队不得不停下来等你的次数，这是需要降低的数字。
 
 ![The Flow page (demo data)](shot-flow.png)
 
-## Skills
+## 技能 {#skills}
 
-What the kit has learned, and what waits for you. At the top, four cards (what waits for you, lessons, recipes, the projects the kit learns from), each with a ring, and a **LEARN** block with one button: *Learn from this map* or *Learn from this product*. Under them, the tabs:
+工具包学到了什么，以及等待你处理什么。顶部四张卡片（等待你处理、经验、配方、工具包学习的项目），每张有圆环；还有一个**学习**块，只有一个按钮：*从本地图学习*或*从此产品学习*。下方标签页：
 
-- **To approve**: lessons from your work, lesson packs and recipes that came back from the community, and the lessons of a Fab product. One list, five per page, with *Approve all*. What you approve leaves the list.
-- **To share**: everything that can leave your computer (lessons, recipes, the UEFN MCP proof) in one list, with its state (collected, ready, shared, private) and a **Keep private** button. On the maintainer's computer ready items go out with the next release; the Community tab has a *View* switch (Maintainer / Contributor) to see what a user sees.
-- **Lessons**, **Recipes**, **Skills**: everything the kit knows, with filters and a search.
-- **Maps & products**: every project the kit learns from, with a bar for how much is learned.
-- **This map** (or **This product** in a Fab product): the genre and type, the steps of the learning, the blueprint and the recipes of the project you are in.
-- **Editor tools** (before 43.00: UEFN MCP): the whole toolset in the same four states, for tools and for recipes: **proven** (the exact call worked while doing real work), **answered** (the tool replied once), **not tried** and **to replay** (a call that failed, or a tool Epic changed, renamed its arguments or removed). Each area has a bar with the same four colours, in two or three columns. Beside it, *Autodiscovery* shows what was found by itself (new, renamed, reworded, removed tools; first-seen dates; Epic's skills) and a compact *Not in the kit yet* list. The numbers follow the lab: every answered call in its ledger moves a tool to *answered*. It fills by itself, see [The MCP engine](ch:mcp-engine).
-- **Community**: the switch to share, covered in [Community](ch:community).
+- **待批准**：来自你工作的经验、来自社区的经验包和配方、Fab 产品的经验。一个列表，每页五条，带*全部批准*。批准后离开列表。
+- **待分享**：所有可能离开电脑的内容（经验、配方、UEFN MCP 证明）在一个列表中，显示状态（已收集、就绪、已分享、私密）和**保持私密**按钮。在维护者电脑上，就绪内容随下次发布发出；社区标签页有*查看*开关（维护者 / 贡献者）查看普通用户所见。
+- **经验**、**配方**、**技能**：工具包知道的全部内容，带过滤和搜索。
+- **地图与产品**：工具包学习的每个项目，带学习完成度进度条。
+- **本地图**（Fab 产品中为**此产品**）：当前项目的类型与变体、学习步骤、蓝图和配方。
+- **编辑器工具**（43.00 之前为 UEFN MCP）：整个工具集使用相同四种状态，适用于工具和配方：**已验证**（真实工作中精确调用成功）、**已响应**（工具回复过一次）、**未尝试**和**待重放**（调用失败，或 Epic 更改、重命名参数或移除的工具）。每个区域有一条同样四色的进度条，分两到三列。旁边的*自动发现*显示自行发现的内容（新增、改名、改写、移除的工具；首次发现日期；Epic 技能）和精简的*尚未收入工具包*列表。数字跟随实验室：账本中每次已响应调用都会把工具移到*已响应*。它会自动填充，见[The MCP engine](ch:mcp-engine)。
+- **社区**：分享开关，详见[社区](ch:community)。
 
-In a Fab product the console also has a **Checklist** tab (see [A Fab product project](ch:fab-product-project)).
+Fab 产品的控制台还显示**检查清单**标签页（见 [Fab 产品项目](ch:fab-product-project)）。
 
-The tabs carry small counters with real numbers, hidden at zero: **Skills** shows the lessons or pack updates waiting for your yes (plus a genre to confirm), **Docs** shows the tasks that wait for you (your playtest or your decision). The current tab is a filled pill with a soft gradient. More in [Skills and lessons](ch:skills-and-lessons).
+标签页带真实数字的小计数，零时隐藏：**技能**显示等待你同意的经验或包更新（加上待确认类型），**文档**显示等待你的任务（试玩或决定）。当前标签页是带柔和渐变的实心胶囊。更多见[技能与经验](ch:skills-and-lessons)。
 
-**Why it is there.** The kit learns from your maps, and you decide what it keeps. This page is where you approve or reject a lesson, see how much of UEFN's toolset the kit really uses, and choose whether to share anything with the community.
+**为什么需要它。** 工具包从你的地图中学习，由你决定保留什么。这里是你批准或拒绝经验、查看工具包真正使用了多少 UEFN 工具集，以及选择是否与社区分享的地方。
 
 ![The Knowledge page (demo data)](shot-skills.png)
 
-## What's new
+## 更新 {#what-s-new}
 
-The last release in plain words, the skills that improved, the top contributors, the thanks, and a link to submit an issue on GitHub. Right under the numbers a small card asks you to put a star on the repo and follow for updates on X. It also shows your own part: whether sharing is on, how many lessons you shared, and whether your map is published.
+最近一次发布的通俗说明、改进的技能、贡献榜、致谢，以及提交 GitHub Issue 的链接。数字下方小卡片邀请你给仓库点星并在 X 上关注更新。它还显示你的参与：分享是否开启、你分享了多少经验、地图是否发布。
 
-**Why it is there.** After an update, to know what changed and whether it concerns you, and to see the community's part in it.
+**为什么需要它。** 更新后知道改了什么、是否与你有关，并看到社区的贡献。
 
 ![The What's new page (demo data)](shot-news.png)
 
-## Score
+## 评分 {#score}
 
-How far the project is against its own plan, release by release. A chart shows the plan, what is built and what is proven, with a forecast at the current pace. Under it, every criterion has a traffic light (red act now, yellow watch, green fine) and a number saying where to work first. The primary criteria are the quality criteria of the contest or genre (70 points); the additional ones are ours (feasibility, scope, retention, publishing readiness, documentation; 30 points); a bonus track is shown but not counted.
+项目按自己的计划逐次发布完成到什么程度。图表显示计划、已构建和已验证，并按当前速度预测。下方每个标准有交通灯（红：立即处理，黄：关注，绿：良好）和数字说明先做什么。主要标准是比赛或类型的质量评分（70 分）；附加标准是我们的（可行性、范围、留存、发布准备度、文档；30 分）；加分轨道显示但不计入。
 
-Nothing is typed by hand. The page reads ROADMAP, BUGS and the release-readiness verdict of the project, so closing a task or a bug in the docs moves the score by itself. Tasks the page cannot link to a criterion are listed, and the team classifies them. New criteria are proposed on the Knowledge page and need your approval.
+没有任何内容靠手写。页面读取项目的 ROADMAP、BUGS 和发布准备结论，因此在文档中关闭任务或缺陷会自动改变评分。页面无法关联标准的任务会列出，由团队分类。新标准在知识页提出，需要你批准。
 
-**Readiness** (1.114): under the four tiles, one honest number out of 100. Only proven work counts (open bugs already lower it); a criterion fed by a single task counts half, because a small sample proves little; a task marked Done with no written proof after the word counts half, and the page names it. The **Scope** criterion compares the plan with the number of tasks when work started: while the plan is still being written it does not count as scope creep.
+**准备度**（1.114）：四张卡片下方是满分 100 的一个诚实数字。只有已验证工作才计入（未解决缺陷会降低它）；仅靠一个任务支撑的标准计一半，因为小样本证明力有限；标记 Done 但后面没有书面证明的任务计一半，页面会点名。**范围**标准在工作开始时对比计划和任务数：计划仍在编写时不算范围蔓延。
 
-**Why it is there.** To see at a glance what is missing in an advanced project, and to compare one release with the previous one.
+**为什么需要它。** 一眼看出成熟项目还缺什么，并对比前后两次发布。
 
 ![The Score page (demo data)](shot-score.png)
 
-## The header, on every page
+## 每页顶栏
 
-Logo, title and version, the menu, then a row under the title: **Aura** (six small cubes that change the accent colour), **Drift** (the colour fades by itself from one to the next) and **Motion** (always show the movement, even when your system has animation effects off). Then **♪ Music** and a small volume slider: background music while you work (see below). Under the menu, the island strip: the project, the island code (`0000-0000-0000` until the map is published, so the strip does not move) and the genre chip.
+Logo、标题和版本、菜单，然后是标题下方一行：**Aura**（六个改变强调色的小方块）、**Drift**（颜色自行淡入下一个）和 **动效**（即使系统关闭动画效果也始终显示运动）。接着是**♪ 音乐**和小音量滑块：工作时播放背景音乐（见下文）。菜单下方是岛屿条：项目、岛屿代码（发布前为 `0000-0000-0000`，避免条移动）和类型徽章。
 
-## Background music
+## 背景音乐
 
-**♪ Music** in the header plays the audio files of `Claude/music` in your project one after the other, in a loop (mp3, m4a, mp4, ogg, wav; alphabetical order, so start names with `01 `, `02 `... to choose it). The slider next to it sets the volume. The switch, the volume, the track and the position are kept by your browser, so another console page continues the music; after a page change a browser may want one click: the button then says **Resume**. The kit ships one track, `Nocturnal Focus.mp3`, once: delete it or add your own, a kit update never touches that folder again. Instructions are also in `Claude/music/README.md`.
+页头的**♪ 音乐**依次循环播放项目 `Claude/music` 中的音频文件（mp3、m4a、mp4、ogg、wav；按字母顺序，可用 `01 `、`02 `... 开头控制顺序）。旁边滑块调节音量。开关、音量、曲目和位置保存在浏览器中，所以另一个控制台页面会继续播放；切换页面后浏览器可能要求点一下：按钮会显示**继续播放**。工具包只自带一首 `Nocturnal Focus.mp3`，删除或加入自己的文件，工具包更新绝不会再碰该文件夹。说明也写在 `Claude/music/README.md`。
 
-## Update banner
+## 更新横幅
 
-## How the pages look and move (1.114)
+## 页面的外观与动效（1.114）
 
-Every page is built from the same pieces, so you learn one page and know them all.
+所有页面由相同部件组成，学会一页就懂全部。
 
-- **Colour means status**: green is done and proven, amber is your turn, red is blocked, cyan is running now, grey is not started. A dot shape or a word always goes with the colour.
-- **Motion shows life, and costs almost nothing**: a ring around what is running, a slow breath on what waits, a light moving across the step in progress. Nothing moves when nothing runs. If your system asks for reduced motion, every animation stops.
-- **Numbers line up** in tables and counters, and text lines stay short enough to read.
-- **The panels breathe**, each at its own rhythm (3 to 6 seconds), the one card a page is about a little stronger. A thin light crosses the top of the page every few seconds, the "live" dots pulse, and a number that changes gives a small tick.
-- **Pixel wave**: when the data inside a panel really changes, a short wave of small translucent cubes passes over it, fast or slow, in a random direction. At most one wave per panel every 8 seconds. To turn it off, run `localStorage.setItem("kit-pixel-wave","off")` in the browser console of the page.
-- **Aura**: six small cubes under the title (Cyan, Blue, Violet, Magenta, Teal, Ice) change the accent colour of the glow, the pixel wave and the title. The status colours (green, amber, red) are never themed. The cubes pulse one after the other, each at its own speed. Your choice is kept in this browser.
-- **Aura Auto**: the `Drift` button next to the cubes lets the aura drift by itself, fading the gradient from one colour to the next (3 to 8 seconds), then resting for an irregular time (a second or two, or up to 15). Click a cube to take control again.
-- **Bars and rings**: a progress bar eases to its new width (and grows from zero the first time), a light runs along the full bars, the rings fill with a soft curve and the percentages count up.
-- **Motion**: the button next to Drift. Off follows your system; on (lit) always shows the movement, even when Windows has "Animation effects" off.
-- **Hover**: every box lifts a little when the mouse passes over it and starts its own animation: a wave of cubes, bars growing again from zero, rings filling again and percentages counting up. It works the same on every page, including Skills.
-- **Reduced motion**: if Windows has "Animation effects" off, the page stops everything that moves (the light on top, the tick, the lift on hover); the breathing and the dots, which only change brightness, stay.
-- **The selected tab has an underline**, not a coloured bar on its side.
-- **Keyboard**: every button and field shows a clear outline when you reach it with the Tab key.
+- **颜色表示状态**：绿色完成并验证，琥珀色轮到你，红色阻塞，青色正在运行，灰色未开始。颜色总配有点形状或文字。
+- **动效显示生命且几乎不花成本**：运行中的圆环、等待中的缓慢呼吸、进行中步骤上的流光。没有运行时不动。系统要求减少动效时所有动画停止。
+- **数字对齐**在表格和计数器中，文本行短而易读。
+- **面板呼吸**，各自节奏不同（3 到 6 秒），页面主要卡片稍强。每几秒一条细光划过页面顶部，“实时”圆点脉冲，数字变化时轻微跳动。
+- **像素波**：面板内数据真正变化时，一小波半透明方块快速或缓慢随机扫过。每个面板最多每 8 秒一次。关闭方法：在页面浏览器控制台运行 `localStorage.setItem("kit-pixel-wave","off")`。
+- **Aura**：标题下六个小方块（青、蓝、紫、品红、蓝绿、冰蓝）改变光晕、像素波和标题强调色。状态颜色（绿、琥珀、红）不随主题改变。方块依次脉冲，各自速度不同。选择保存在浏览器。
+- **Aura 自动**：方块旁的 `Drift` 按钮让光晕自行漂移，在颜色间渐变（3 到 8 秒），然后不规则休息（一两秒到 15 秒）。点击方块可重新掌控。
+- **进度条和圆环**：进度条平滑过渡到新宽度（首次从零增长），满条上有流光，圆环柔和填充，百分比数字递增。
+- **动效**：Drift 旁的按钮。关闭跟随系统；开启（点亮）时即使 Windows 关闭“动画效果”也始终显示运动。
+- **悬停**：鼠标经过时每个盒子略微抬起并启动自身动画：方块波、进度条从零重新增长、圆环重新填充、百分比递增。包括技能页在内所有页面一致。
+- **减少动效**：Windows 关闭“动画效果”时，页面停止所有运动（顶部流光、跳动、悬停抬起）；呼吸和圆点只改变亮度，会保留。
+- **选中标签页有下划线**，而不是侧边色条。
+- **键盘**：每个按钮和输入框用 Tab 聚焦时显示清晰轮廓。
 
-The rules and the reasons are in [the console design](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/console/DESIGN.md) and what each page is for in [the console product notes](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/console/PRODUCT.md). If you add or change a page, run `python Claude/hooks/ui_lint.py`: it must print `ui_lint: ok`.
+规则与原因见[控制台设计](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/console/DESIGN.md)，各页面用途见[控制台产品说明](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/console/PRODUCT.md)。增加或修改页面后运行 `python Claude/hooks/ui_lint.py`，必须输出 `ui_lint: ok`。
 
-When your computer holds a newer kit version than the project you are in, the console says so. Run `/kit-update`, open a new session, and reload the page.
+当电脑上的工具包版本比当前项目新时，控制台会提示。运行 `/kit-update`，打开新会话，并刷新页面。

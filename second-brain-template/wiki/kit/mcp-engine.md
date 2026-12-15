@@ -6,168 +6,168 @@ sources: [docs/manual/mcp-engine.md]
 type: kit
 status: current
 ---
-# The MCP engine
+# MCP 引擎
 
-UEFN's MCP server is how the agents read and change what is inside UEFN: devices in the level, widgets, Verse files, assets, even a running session. It is the engine under almost everything the kit does, and it grows quickly.
+UEFN 的 MCP 服务器是智能体读取和修改 UEFN 内部内容的通道：关卡中的设备、控件、Verse 文件、资源，甚至运行中的会话。它是工具包几乎所有功能下面的引擎，而且增长很快。
 
-## Why the kit maps it
+## 为什么工具包要映射它
 
-Epic adds tools to the MCP faster than it announces them. A tool nobody knows about is a tool nobody uses. On the first full map, made on UEFN 42.40, the server offered **28 toolsets and 388 tools**, while the kit's own tool contracts documented **6**. That is under 2%.
+Epic 往 MCP 添加工具的速度比公布更快。没人知道的工具就没人使用。在第一次完整地图中（UEFN 42.40），服务器提供 **28 个工具集和 388 个工具**，而工具包自己的工具契约只记录了 **6 个**，不到 2%。
 
-So the kit does two things: it takes one complete map of the MCP, and from then on it tells you what changed.
+因此工具包做两件事：获取一份完整的 MCP 地图，然后持续告诉你哪些变了。
 
-## What is in it today
+## 今天其中有什么
 
-These families were seen in the first map. Read-only use is always fine; anything that writes, saves, builds or starts a session asks you first.
+第一次地图中看到了这些家族。只读使用总是安全；任何写入、保存、构建或启动会话的操作都会先询问你。
 
-| Family | What it can do |
+| 家族 | 能做什么 |
 |---|---|
-| Devices | Read and set device properties, wiring and events; place devices. |
-| Widgets (UMG, Verse fields, view bindings, animations) | Read widget trees and fields, create and edit widget blueprints. |
-| Verse | List and write Verse files, build the project. |
-| Sessions | Start a session, push changes, read client logs. |
-| Scene graph | Entities and their components. |
-| Editor | Capture the viewport, read logs, run batches of calls. |
-| Assets | Materials, Niagara, physics, data and curve tables, textures, meshes. |
+| 设备 | 读取和设置设备属性、连线与事件；放置设备。 |
+| 控件（UMG、Verse 字段、视图绑定、动画） | 读取控件树和字段，创建和编辑控件蓝图。 |
+| Verse | 列出和写入 Verse 文件，构建项目。 |
+| 会话 | 启动会话、推送更改、读取客户端日志。 |
+| Scene Graph | 实体及其组件。 |
+| 编辑器 | 捕获视口、读取日志、批量运行调用。 |
+| 资源 | 材质、Niagara、物理、数据表与曲线表、贴图、网格。 |
 
-Most of this is **not yet used by the kit**. Reading widget trees worked on the first test; writing is exposed but still to be tried. Starting a session, reading client logs and capturing the viewport look like the road to automatic playtests and screenshots, but that is a guess from the tool names, not something proven.
+其中大部分**尚未被工具包使用**。读取控件树在首次测试中有效；写入已暴露但仍待尝试。启动会话、读取客户端日志和捕获视口看起来通向自动试玩和截图，但这是根据工具名称做的猜测，尚未证明。
 
-## The kit maps it by itself
+## 工具包自行映射
 
-You do nothing. At every session start the kit looks, in a fraction of a second, whether UEFN's MCP is answering. If it is, and the last full map is older than six hours, it maps the whole MCP in the background and tests the safe tools. Between full maps it makes a cheaper look (only the list of tools, at most every ten minutes) and compares a fingerprint of the whole catalog with the saved one: if Epic changed anything without a release or a version number, the full map runs at once. It costs no AI tokens and never delays the session. If UEFN is closed it stays silent and tries again next time.
+你不需要做任何事。每次会话开始时，工具包用极短时间检查 UEFN MCP 是否响应。如果响应且上次完整地图超过六小时，它会在后台映射整个 MCP 并测试安全工具。完整地图之间会做更便宜的检查（只读工具列表，最多每十分钟），将整个目录指纹与保存的对比：如果 Epic 在没有发布或版本号的情况下改了任何东西，立即运行完整地图。不消耗 AI Token，也不会延迟会话。UEFN 关闭时保持静默，下次再试。
 
-**What the Knowledge page shows (Editor tools).** An Autodiscovery box counts what was found since the first map: just discovered (7 and 30 days), reworded, and the latest new tools with the day they were first seen. A tool that only changed its name is not new: it is matched to the old one (same description, same arguments, or the shipped 43.00 name table) and keeps its first-seen day.
+**知识页显示什么（编辑器工具）。** 自动发现框统计首次地图以来发现的内容：刚发现（7 天和 30 天）、改写，以及带首次发现日期的最新工具。只改名的工具不算新工具：会匹配到旧工具（相同描述、相同参数，或随附的 43.00 名称表）并保留首次发现日期。
 
-**Are renamed tools still valid?** A renamed tool with the same description and the same arguments is the same tool: its recipes stay valid and are not sent to replay. The kit does not retest the whole battery at each release: the safe read-only tools are called again at every full map (cheap), tools that were reworded or whose arguments changed are marked to replay before they are trusted, new tools start as never tried, and writing tools are never called in bulk; they become proven when real work calls them.
+**改名的工具还有效吗？** 描述和参数相同的改名工具是同一个工具：配方保持有效，不会被送去重放。工具包不在每次发布重测整个电池：安全只读工具在每次完整地图时重调（成本低），被改写或参数变化的工具标记待重放，新工具从未尝试开始，写入工具绝不批量调用；真实工作调用它们时才成为已验证。
 
-The kit saves:
+工具包保存：
 
-- the **map**, a readable catalog grouped by toolset, with a read or write guess for each tool, whether it was tested, and a mark on the ones the kit already uses;
-- the **news**: the tools added, removed or changed since the last map, with a line on what each new tool does;
-- the **history**: the previous map, and a line in a change log for every change, with the date and the UEFN version.
+- **地图**：按工具集分组的可读目录，猜测每个工具是读还是写、是否测试过，并标记工具包已使用的工具；
+- **新闻**：自上次地图以来新增、移除或改变的工具，并说明每个新工具做什么；
+- **历史**：上一份地图，以及变更日志中每次变化的记录，带日期和 UEFN 版本。
 
-This works on its own, whether or not a new kit release is published: it reads your UEFN, not the kit repository.
+这自行工作，无论是否有新的工具包发布：它读取你的 UEFN，而不是工具包仓库。
 
-The MCP belongs to UEFN, not to a project, so there is **one map for all your projects**. It lives in `.opencode\skills\mcp-tool-contracts\references\map\` in your user folder. The descriptions in it are Epic's text, so this folder stays on your computer and is never published or copied into a project.
+MCP 属于 UEFN 而不是某个项目，所以**所有项目共用一份地图**。它位于用户文件夹 `.opencode\skills\mcp-tool-contracts\references\map\`。其中描述是 Epic 的文本，因此该文件夹留在你的电脑上，绝不发布或复制到项目中。
 
-## The tests
+## 测试
 
-The kit also tests the MCP, safely. It only calls tools that are read-only (the server says so, or the name starts with get, list, find, describe, query, search, count, is or has) and that need no arguments. Writing tools are never called. Each result is recorded, and a tool that worked last time and fails now is reported as **stopped working**: that is how you notice an UEFN update that broke something before it breaks your session.
+工具包也会安全地测试 MCP。只调用只读工具（服务器注明，或名称以 get、list、find、describe、query、search、count、is、has 开头）且不需要参数的工具。写入工具绝不调用。每个结果都记录，如果上次有效现在失败，会报告为**停止工作**：这样 UEFN 更新在破坏你的会话前就会先被发现。
 
-You can see the numbers on the **Skills** page of the console, in the UEFN MCP section: how many tools have a recipe out of the total, and how many of those are proven (recomputed at every map, so you see it grow as recipes are added), what the tests found, and the latest news.
+你可以在控制台**技能**页的 UEFN MCP 区域看到数字：总工具中有多少有配方，其中多少已验证（每次地图重新计算，随着添加配方增长），测试发现了什么以及最新新闻。
 
-## How the agents use it
+## 智能体如何使用它
 
-The coder, the QA agent and the bootstrap agent are told: before doing something through UEFN, search the map (`mcp_map.py --find` followed by a few words) and prefer a purpose-built tool to a workaround. They never guess a tool name. When the map finds news at the start of a session, the agent tells you in two lines what is new and what it could do for your maps, and only proposes.
+编码、QA 和项目初始化智能体会被告知：通过 UEFN 做事前先搜索地图（`mcp_map.py --find` 后跟几个词），优先使用专用工具而不是绕过方案。它们从不猜测工具名称。地图在会话开始时发现新闻时，智能体用两行告诉你新内容及其对你地图的潜在用途，只提出建议。
 
-## Noticing what changed
+## 发现变化
 
-The map refreshes itself, so the news arrive the next time you open a session after UEFN was open. `/mcp-snapshot` does the same right away if you do not want to wait. `/kit-doctor` adds a note when there is no map yet, or when UEFN has not been open for a month. It is a note, never a problem.
+地图自行刷新，所以新闻会在 UEFN 打开后下一次会话到达。如果不想等，`/mcp-snapshot` 立即执行同样操作。还没有地图或 UEFN 一个月没打开时，`/kit-doctor` 会添加一条提示。它只是提示，绝不是问题。
 
-## Recipes after a new UEFN
+## 新 UEFN 之后的配方
 
-When UEFN changes a tool, the recipes that use it are no longer proven. `python Claude/hooks/recipes_status.py --stale` lists the recipes whose tool changed or was removed since the last retest, from the saved map history. Replay them with the lab guard, then run `--retested` to stamp today: from then on only newer changes are listed.
+UEFN 改变工具时，使用它的配方不再已验证。`python Claude/hooks/recipes_status.py --stale` 从保存的地图历史中列出上次重测后工具改变或被移除的配方。用实验室守卫重放它们，然后运行 `--retested` 盖上今天日期：之后只列出更新的变化。
 
-## What happens with the news
+## 新闻发生什么
 
-1. The agent tells you what is new and what it could be used for. Nothing changes because of it without your yes.
-2. When a tool proves useful, it goes into the kit's tool contracts, so every agent uses the same one and the same way.
-3. Tools the kit relies on are listed in `Claude/reference/mcp-known-tools.json`; that is what the "kit uses" count is based on.
+1. 智能体告诉你新内容及用途。没有你的同意不会因此改变任何东西。
+2. 工具被证明有用后进入工具包的公开契约，所有智能体使用同一个工具和同样方式。
+3. 工具包依赖的工具列在 `Claude/reference/mcp-known-tools.json`；“工具包使用”计数基于它。
 
-> **Warning** Writing tools change your project. Save only the paths you changed: an empty list saves every unsaved asset in the project, including work you did not mean to save. The agents are told this, and it is worth knowing yourself.
+> **警告** 写入工具会修改项目。只保存你改过的路径：空列表会保存项目中所有未保存资源，包括你本不想保存的工作。智能体会被告知这一点，你自己也值得知道。
 
-> **Note** If UEFN is closed or the MCP is not reachable, the map is not made and nothing is guessed. An old map is better than an invented one.
+> **注意** 如果 UEFN 关闭或 MCP 不可达，不会生成地图，也不会猜测。旧地图好于编造的地图。
 
-## The exploration lab
+## 探索实验室
 
-To learn what a tool really does, the kit has a lab module (`Claude/hooks/mcp_lab.py`). An agent uses it to call any MCP tool; every call is written to `Claude/logs/explore-ledger.jsonl`, and the safety rules live in the code, not in a request.
+为了解工具真正作用，工具包有实验室模块（`Claude/hooks/mcp_lab.py`）。智能体用它调用任何 MCP 工具；每次调用写入 `Claude/logs/explore-ledger.jsonl`，安全规则写在代码中而不是请求中。
 
-- **In a real project** the lab only writes inside a `KitTest` folder, needs a switch for level and play-session tools, and never deletes.
-- **In a laboratory project** (a clean project you can throw away) you set `LAB_AGGRESSIVE=1` and `LAB_ROOT=/<project name>` and create the file `Claude/LAB-PROJECT.txt`. The lab starts only if that file exists and the open level is really inside that project. Then it can delete, place devices, run game sessions, edit Verse and run Python. It never quits or restarts the editor and never touches a disk path outside the project.
+- **真实项目中**，实验室只在 `KitTest` 文件夹内写入，关卡和游玩会话工具需要开关，并且从不删除。
+- **实验室项目中**（可丢弃的干净项目），设置 `LAB_AGGRESSIVE=1` 和 `LAB_ROOT=/<project name>`，并创建 `Claude/LAB-PROJECT.txt`。只有文件存在且打开关卡确实在该项目内时实验室才启动，然后可以删除、放置设备、运行游戏会话、编辑 Verse 和运行 Python。它绝不退出或重启编辑器，也绝不触碰项目外磁盘路径。
 
-What an exploration finds is written once, per area, in the kit (`mcp-tool-contracts/references/areas/`), so nobody repeats the work. The mission to give to the explorer is in `mcp-tool-contracts/references/exploration-mission.md`.
+探索结果按区域写入工具包一次（`mcp-tool-contracts/references/areas/`），避免重复工作。给探索者的任务见 `mcp-tool-contracts/references/exploration-mission.md`。
 
-## Calls the kit refuses
+## 工具包拒绝的调用
 
-Two reads are known to be huge: `find_assets` with no filter (about 120 MB, the connection to the editor closes) and `GetLogEntries` with `maxEntries` 0 and no pattern (about 2.4 MB). A hook (`mcp_heavy_guard.py`) refuses them before they reach the editor and says what to pass instead: a `folder_path` plus a `name`, an `asset_type` or `tags`, or a `pattern`. It costs nothing and cannot be talked out of it; the owner can switch it off with `UEFN_KIT_GUARD=0`.
+两个读取已知非常巨大：不带过滤的 `find_assets`（约 120 MB，编辑器连接会断开）和 `maxEntries` 为 0 且无 pattern 的 `GetLogEntries`（约 2.4 MB）。钩子（`mcp_heavy_guard.py`）会在到达编辑器前拒绝，并说明应传什么：`folder_path` 加 `name`、`asset_type` 或 `tags`，或 `pattern`。它没有成本，也无法被说服绕过；负责人可用 `UEFN_KIT_GUARD=0` 关闭。
 
-## Long batteries
+## 长电池测试
 
-In a laboratory project the kit can test the whole toolset without anyone writing a test per tool. `Claude/hooks/mcp_cover.py` reads each tool's input and output schema, notices which tools produce which kind of object (a tool that returns a widget blueprint can make the fixture another tool needs), builds those fixtures, and calls every tool, in several passes. Destructive tools run last, and listing tools are limited to a test folder so they cannot return the whole engine. The result is `Claude/docs/mcp/COVERAGE.md`: how many tools answered, how many are alive but still need a recipe, and which kinds of object we cannot make yet.
+在实验室项目中，工具包可以测试整个工具集，无需为每个工具手写测试。`Claude/hooks/mcp_cover.py` 读取每个工具的输入输出 schema，识别哪些工具产生哪种对象（返回控件蓝图的工具可以制作另一个工具需要的夹具），构建夹具并在多轮中调用每个工具。破坏性工具最后运行，列表工具限制在测试文件夹内以免返回整个引擎。结果是 `Claude/docs/mcp/COVERAGE.md`：多少工具响应、多少仍缺配方、哪些对象类型尚无法创建。
 
-Three more suites repeat things to find what a single call hides: `soak` repeats create, edit, compile, save and delete many times and warns if the editor gets slower; `session` runs the game-session loop several times with timings and always stops the session; `mapcheck` confirms the saved map still matches the server.
+另外三套测试重复操作以发现单次调用掩盖的问题：`soak` 重复创建、编辑、编译、保存和删除多次，编辑器变慢时警告；`session` 多次运行游戏会话循环并记录时间，总是停止会话；`mapcheck` 确认保存的地图仍与服务器一致。
 
-`Claude/hooks/mcp_queue.py` runs them one after the other. Start it in a second terminal and it waits, spending no tokens, until the exploration is finished, then runs the four suites and writes `QUEUE-REPORT.md`.
+`Claude/hooks/mcp_queue.py` 依次运行它们。在第二个终端启动，它会不消耗 Token 地等待探索完成，然后运行四套测试并写 `QUEUE-REPORT.md`。
 
-## How sure is a recipe?
+## 配方有多确定？
 
-Each recipe in `recipes.json` has one of three states. **Not verified** means nobody has called it. **Tool answered** (`tool-ok`) means the tool replied once, but that exact call has not been repeated while working. **Proven** means that exact kind of call (same tool, same argument names, same on/off switches; the text and numbers do not matter) worked while someone was really working. Only calls made during real work count (the hook marks them `work`). Calls made by exploring in the lab or by the long batteries never count as proof.
+`recipes.json` 中每个配方有三种状态。**未验证**表示没人调用过。**工具已响应**（`tool-ok`）表示工具回复过一次，但该精确调用未在工作时重复。**已验证**表示这种精确调用（相同工具、相同参数名、相同开关；文本和数字不重要）在真实工作时成功。只有真实工作调用才算（钩子标记为 `work`）。实验室探索和长电池的调用绝不算证明。
 
-You do not have to do anything. Every call your agents make to UEFN during real work is noted by a small hook (`Claude/hooks/mcp_work_log.py`) in `Claude/logs/explore-ledger.jsonl`, on your computer only, and the proof builds up by itself. The proof is also kept in your profile (`~/.config/opencode/mcp-evidence.json`, only the names of the argument fields), so deleting a project from the disk does not lose it. To see where you stand, run `python Claude/hooks/recipes_status.py --report`: it only reads and prints, it writes nothing. The Knowledge tab shows the same count in the UEFN MCP tools card: four rings with the percentage of recipes (proven, tool answered, not verified, failed), one bar per area to see where proof is missing, and a small line with the proven recipes of the last weeks.
+你不需要做什么。真实工作中智能体对 UEFN 的每次调用都会由小钩子（`Claude/hooks/mcp_work_log.py`）记录在 `Claude/logs/explore-ledger.jsonl`，只在你的电脑上，证明自行积累。证明也保存在 profile（`~/.config/opencode/mcp-evidence.json`，只保存参数字段名），删除磁盘项目不会丢失。要查看状态，运行 `python Claude/hooks/recipes_status.py --report`：只读打印，不写任何东西。知识页的 UEFN MCP 工具卡显示同样计数：四个圆环表示配方比例（已验证、工具已响应、未验证、失败），每个区域一条进度条看缺少证明之处，还有一行最近几周的已验证配方。
 
-To share what you proved, open the Knowledge tab (Contribute to the community is on by default) and press **Contribute** next to *UEFN MCP evidence* in *To share*. In the *UEFN MCP* tab the box *Not in the kit yet* lists the recipes your work proved with their state and the same **Keep private** / **Promote all** buttons. You see the exact JSON, then finish on GitHub with your own account; nothing is sent by the kit. (From a terminal, `recipes_status.py --export out.json` makes the same file.) The file holds only a count per recipe (how many times it worked, how many failed, the last short error). It has no arguments, no paths and no project names, so it cannot reveal your islands. The maintainer merges the counts from many people and, with `--apply --write`, marks the recipes as proven in the next release. The next battery skips recipes that are already proven, and a recipe it replays with its own arguments and that works becomes proven too.
+要分享你证明的内容，打开知识页（*为社区做贡献*默认开启），在*待分享*的 *UEFN MCP 证据*旁按**贡献**。在 *UEFN MCP* 标签页，*尚未在工具包中*框列出你的工作证明的配方、状态以及同样的**保持私密** / **全部公开**按钮。你会看到确切 JSON，然后用自己的账号在 GitHub 完成；工具包不发送任何东西。（终端中 `recipes_status.py --export out.json` 生成同样文件。）文件只含每个配方的计数（成功次数、失败次数、最后短错误），不含参数、路径或项目名，不会泄露岛屿。维护者合并多人计数并用 `--apply --write` 在下一版本标记配方为已验证。下一轮电池跳过已验证配方；重放且成功的配方也变为已验证。
 
-You can also skip the long batteries completely: if enough people share what they proved, the recipes become `proven` release after release. The batteries only make it faster.
+你也可以完全跳过长电池：如果足够多的人分享证明，配方会逐个版本变为 `proven`。电池只是加快速度。
 
-## When UEFN closes or crashes
+## UEFN 关闭或崩溃时
 
-`Claude/hooks/uefn_session.py` tells what UEFN is doing and, only after a crash, can start it again. It follows an open-source editor bridge idea; the licence credit is in the kit's third-party notices.
+`Claude/hooks/uefn_session.py` 说明 UEFN 正在做什么，并且只在崩溃后可以重新启动它。它参考一个开源编辑器桥接思路，许可证声明在工具包第三方声明中。
 
-- `python Claude/hooks/uefn_session.py status` only looks, never changes anything. It reads the editor log, the running programs and the two ports, and answers one of: not running, starting, hub (the start screen), opening, project open, closing, another project open, open failed, crash dialog.
-- `python Claude/hooks/uefn_session.py recover` starts the project again. It refuses unless all of this is true: no editor is running, the last run ended in a crash, you switched it on (`auto-recover: yes` in `Claude/LAB-PROJECT.txt`, or `UEFN_AUTO_RECOVER=1`; it is off by default), it is the same project, and it has not already tried twice in the last 30 minutes. `--wait 180` waits until the project is open again (about a minute in practice).
-- A normal close is not a crash. A killed editor is a crash. The crash window from Epic's reporter next to a healthy editor is not a crash either.
-- **A running editor is never closed or killed by an agent.** If UEFN stops on the start screen, the agent tells you and you open the project. To avoid that, set UEFN to open the last project on start: `python Claude/hooks/uefn_session.py set-load-on-startup LastProject` (only while UEFN is closed; it keeps a backup).
+- `python Claude/hooks/uefn_session.py status` 只查看，不改任何东西。读取编辑器日志、运行程序和两个端口，返回：未运行、启动中、hub（启动屏）、打开中、项目已打开、关闭中、另一个项目打开、打开失败、崩溃对话框。
+- `python Claude/hooks/uefn_session.py recover` 重新启动项目。除非全部条件成立否则拒绝：没有编辑器在运行、上次运行以崩溃结束、你开启了它（`Claude/LAB-PROJECT.txt` 中 `auto-recover: yes`，或 `UEFN_AUTO_RECOVER=1`；默认关闭）、是同一个项目、且最近 30 分钟未尝试两次。`--wait 180` 等待项目重新打开（实际约一分钟）。
+- 正常关闭不是崩溃。被杀的编辑器是崩溃。健康编辑器旁 Epic 报告器的崩溃窗口也不是崩溃。
+- **运行中的编辑器绝不被智能体关闭或杀死。** 如果 UEFN 停在启动屏，智能体会告诉你并由你打开项目。要避免这种情况，设置 UEFN 启动时打开上次项目：`python Claude/hooks/uefn_session.py set-load-on-startup LastProject`（仅 UEFN 关闭时；会保留备份）。
 
-## UEFN 43.00: 807 tools, named one by one
+## UEFN 43.00：807 个工具，逐一命名
 
-On 43.00 the server offers **807 tools in 24 toolsets**. Each tool has its own name for OpenCode (`mcp__unreal-mcp__<Toolset>_<Tool>`) instead of one generic `call_tool`; scripts are asynchronous (`async def run()` with `await execute_tool(...)`); argument names are camelCase and the filter of `FindAssets` is nested. The kit's guards, the console and the recipes read both the old and the new shape, and a shipped table (`mcp-names-43.json`) joins the old tool names to the new ones, so a recipe or a proof is not lost when a tool is only renamed. UEFN is also the container of other Unreal Editor tools (MetaSound, Niagara, PCG, Sequencer, MetaHuman and more): they appear as toolsets of the same server and are covered like the rest.
+43.00 上服务器提供 **24 个工具集中的 807 个工具**。每个工具有自己的 OpenCode 名称（`mcp__unreal-mcp__<Toolset>_<Tool>`），而不是一个通用 `call_tool`；脚本是异步的（`async def run()` 加 `await execute_tool(...)`）；参数名是 camelCase，`FindAssets` 过滤器嵌套。工具包守卫、控制台和配方同时读取旧格式和新格式，随附名称表（`mcp-names-43.json`）把旧工具名连接到新名，工具只改名时不会丢失配方或证明。UEFN 还是其他 Unreal Editor 工具（MetaSound、Niagara、PCG、Sequencer、MetaHuman 等）的容器：它们作为同一服务器的工具集出现并被同样覆盖。
 
-**A silent update is noticed.** The 43.00 server reports no version at all, so the kit compares a fingerprint of the whole catalog and finds renames (same description, or the same name with other case or underscores), new tools with their first-seen date, reworded tools and removed tools, even between two UEFN releases. A cheap look at the list of tools runs at most every ten minutes; the full map and tests only when the fingerprint changed.
+**静默更新会被发现。** 43.00 服务器不报告任何版本，因此工具包对比整个目录指纹，发现改名（相同描述，或同名不同大小写/下划线）、带首次发现日期的新工具、改写和移除的工具，即使在两次 UEFN 发布之间。工具的廉价检查最多每十分钟一次；只有指纹变化时才运行完整地图和测试。
 
-**Do I test everything again after a rename?** No. A tool that was only renamed, with the same description and the same argument names, keeps its proof. A recipe goes back to *to replay* only when its tool changed, lost an argument name it sends, or disappeared. Only new and failed tools are tried again; the lab keeps a list of what is already validated.
+**改名后要重测全部吗？** 不用。只改名且描述和参数名相同的工具保留证明。只有当工具变化、缺少它发送的参数名或消失时，配方才回到*待重放*。只有新工具和失败工具再次尝试；实验室保存已通过验证的列表。
 
-**Tools that stop the editor.** A tool that closed the connection or crashed the editor goes on an avoid list (`mcp-avoid.json`, plus a list the map learns on your computer). The guard refuses it, the safe tests skip it, and only you can remove it after trying it in a throwaway project. Tools that wait for you to act in the viewport (like the PCG spline drawing) are on the list too.
+**会让编辑器停止的工具。** 关闭连接或让编辑器崩溃的工具进入禁用列表（`mcp-avoid.json`，加上地图在电脑上学到的列表）。守卫拒绝它，安全测试跳过它，只有你能在一次性项目中尝试后移除。等待你在视口操作的工具（如 PCG 样条绘制）也在列表中。
 
-**One agent per area.** Ten agents each own a slice of the toolset (reads of the editor, the level and PCG, assets, devices, Scene Graph entities, Verse and sessions, UI, effects and audio, profiling, Sequencer), so two of them do not write to the editor at the same time. `python Claude/hooks/mcp_owner.py Toolset/Tool` says who owns a tool; a tool Epic adds tomorrow belongs to the main session until a rule names its owner.
+**每个领域一个智能体。** 十个智能体各拥有工具集的一部分（编辑器读取、关卡与 PCG、资源、设备、Scene Graph 实体、Verse 与会话、UI、特效与音频、性能分析、Sequencer），避免两个同时写入编辑器。`python Claude/hooks/mcp_owner.py Toolset/Tool` 说明工具归属；Epic 明天新增的工具在规则指定前属于主会话。
 
-**Epic's own skills.** The server lists about thirty skills of its own. The kit does not copy them: `uefn-epic-skills` says when to read one first and what the kit adds (what to decide and prove).
+**Epic 自己的技能。** 服务器列出约三十个自己的技能。工具包不复制它们：`uefn-epic-skills` 说明何时先读哪一个以及工具包补充什么（要决定和证明什么）。
 
-## Known traps of UEFN 43.00
+## UEFN 43.00 已知陷阱
 
-- A level sequence made through the MCP is not saved by itself; an editor restart loses it. Save it, or rebuild it.
-- Some tools stop the editor when called with made-up arguments, and the sample arguments of a map are made up. Call a tool with real ones, from a reading, or on a fixture made for it.
-- Positions are shown in LUF but tools take engine XYZ.
-- The project's class filter refuses some classes (a plain static mesh actor, for example); use a plain actor with a component.
-- A preset or builder that reads an asset outside the project is refused by the lab guard: copy the asset into the lab first.
-- Experimental features (the health and damage pipeline, the model NPCs, `timer`, `playable`, Gaussian splat) make an island that cannot be published.
+- 通过 MCP 创建的关卡序列不会自动保存；编辑器重启会丢失。请保存或重新构建。
+- 有些工具用编造的参数调用会让编辑器停止，而地图中的示例参数是编造的。请用真实参数、从读取得到的参数，或专门制作的夹具调用。
+- 位置以 LUF 显示，但工具接受引擎 XYZ。
+- 项目的类过滤器拒绝某些类（如普通静态网格 Actor）；使用带组件的普通 Actor。
+- 读取项目外资源的预设或构建器会被实验室守卫拒绝：先把资源复制进实验室。
+- 实验性功能（生命与伤害管线、模型 NPC、`timer`、`playable`、Gaussian splat）会让岛屿无法发布。
 
-## Known traps of UEFN 42.20
+## UEFN 42.20 已知陷阱
 
-These are written in the skills too, so the agents avoid them.
+这些也写在技能中，智能体会避开。
 
-- **Static mesh readers that crash the editor:** `get_lod_count`, `get_number_verts`, `get_num_triangles`, `get_num_sections` and `agg_geom.export_text()`. Do not call them.
-- **Dynamic input schema:** `GetDynamicInputSchema` crashed the editor once on an input that was not dynamic. Use it only on a verified dynamic input.
-- **UI components:** `AddUIComponent` accepts only the classes the project permits; any other class answers "is not permitted in this project".
-- **"Overwrite Existing Object":** creating an asset with a name that already exists opens a window that waits for a click and blocks the MCP. Pick a new name, or check first that it does not exist.
-- **Tools marked `[experimental]`:** ask the owner before using them; the map shows them as "ask the owner first".
-- **Editor in the background:** some calls wait until the UEFN window is in front. If a call hangs, say so instead of retrying in a loop.
-- **Revision Control disconnected:** `StartSession` fails with "Validation failed" and the MCP can hang. Reconnect it first.
-- **A call that changes something and times out:** it may have worked. The agent reads the editor state before any retry, so it does not create a second device, entity, file or session.
-- **`save_assets` with no list of assets** would save every unsaved asset of the project. The kit's guard refuses it; the agent names the assets it changed.
-- **Mesh numbers without the crash:** read the asset-registry tag `Triangles`, `static_materials`, the bounding box or the Nanite settings instead of the crashing readers.
-- **More calls that crash the editor:** the console command `EDIT COPY` with no world context, and opening an asset editor from Python.
-- **Calls that need a panel:** a call such as `SelectAssets` can time out when the panel it needs (the Content Browser) is not open or not ready. Other tools blame the 'Use Less CPU when in Background' setting; in our test the call answered in 1.4 s with another app on top, so check the panel first.
-- **Rotations:** pass a rotator by name (roll, pitch, yaw), never by position; the order (roll, pitch, yaw) turns an actor the wrong way.
-- **UEFN 42.40 asks two new questions** that block the editor until you answer: a trust prompt when a project opens and a notice to enable Python Editor Scripting.
+- **会让编辑器崩溃的静态网格读取器：** `get_lod_count`、`get_number_verts`、`get_num_triangles`、`get_num_sections` 和 `agg_geom.export_text()`。不要调用。
+- **动态输入 schema：** `GetDynamicInputSchema` 曾在非动态输入上让编辑器崩溃一次。只用于已验证的动态输入。
+- **UI 组件：** `AddUIComponent` 只接受项目允许的类，其他类回答 "is not permitted in this project"。
+- **"覆盖现有对象"：** 用已存在名称创建资源会打开等待点击的窗口并阻塞 MCP。换新名称，或先检查不存在。
+- **标记 `[experimental]` 的工具：** 使用前询问负责人；地图显示为“先问负责人”。
+- **编辑器在后台：** 有些调用会等待 UEFN 窗口在前台。调用挂起时直接说明，不要在循环中重试。
+- **版本控制断开：** `StartSession` 会因 "Validation failed" 失败，MCP 可能挂起。先重连。
+- **修改后超时的调用：** 可能已经生效。智能体重试前先读取编辑器状态，避免创建重复设备、实体、文件或会话。
+- **`save_assets` 不带资源列表** 会保存项目所有未保存资源。工具包守卫拒绝；智能体明确列出改过的资源。
+- **不崩溃地读取网格数字：** 读取资源注册标签 `Triangles`、`static_materials`、包围盒或 Nanite 设置，而不是崩溃的读取器。
+- **更多会崩溃编辑器的调用：** 无世界上下文的控制台命令 `EDIT COPY`，以及从 Python 打开资源编辑器。
+- **需要面板的调用：** `SelectAssets` 等调用可能在所需面板（内容浏览器）未打开或未就绪时超时。其他工具归咎于 'Use Less CPU when in Background' 设置；测试中另一应用在顶层时调用 1.4 秒响应，所以先检查面板。
+- **旋转：** 按名称传 rotator（roll、pitch、yaw），绝不按位置；顺序 (roll, pitch, yaw) 会把 Actor 转错方向。
+- **UEFN 42.40 会问两个新问题** 并阻塞编辑器直到回答：打开项目时的信任提示，以及启用 Python Editor Scripting 的通知。
 
-## Discovery and the test battery (R17)
+## 发现与测试电池（R17）
 
-The kit does not only map the tools; it tries them. The first full map of the live server held **807 tools in 24 toolsets**, and a second map later found the same 807 tools, so nothing needed repair that day.
+工具包不只映射工具，还会尝试它们。实时服务器的首次完整地图包含 **24 个工具集中的 807 个工具**，后续地图发现同样 807 个工具，因此当天无需修复。
 
-- **Read-only battery.** All 358 read-only tools were called once with empty arguments: 69 answered, 253 asked for arguments, 10 failed without an open sequence or a session, 20 were skipped on purpose and 6 were not in the live list. The check that runs the kit's standard 30 calls gave the same result before and after (21 of 30 pass).
-- **Scripts save reading.** The same work done as 5 scripts instead of 52 direct calls returned 9,658 characters instead of 185,086 (-94.8%).
-- **Recipes repair themselves.** When a tool changes an argument name, the repair tool maps the old recipe to the new name, queues one live re-check, and marks a recipe that cannot be saved as not working so it is never sent again. On real recipes this has not run yet: not measured.
-- **Not yet tested.** The 411 write tools (they need a scratch level and test assets) and the 253 tools that need real arguments. The 38 dangerous tools stay untouched. The list with the reason for each is in `docs/R17-REPORT.md` and `docs/MCP-OPEN-TESTS.md`.
+- **只读电池。** 全部 358 个只读工具用空参数调用一次：69 个响应、253 个要求参数、10 个因缺少打开的序列或会话失败、20 个故意跳过、6 个不在实时列表。运行工具包标准 30 个调用的检查前后结果相同（30 个中 21 个通过）。
+- **脚本节省阅读。** 同样工作用 5 个脚本代替 52 次直接调用，返回 9,658 字符而不是 185,086（-94.8%）。
+- **配方自行修复。** 工具改变参数名时，修复工具把旧配方映射到新名，排队一次实时复核，并把无法保存的配方标记为不工作，避免再次发送。真实配方上还未运行：未测量。
+- **尚未测试。** 411 个写入工具（需要临时关卡和测试资源）和 253 个需要真实参数的工具。38 个危险工具保持不碰。带原因的列表在 `docs/R17-REPORT.md` 和 `docs/MCP-OPEN-TESTS.md`。
 
 ## Sources
-- The kit manual, chapter "The MCP engine" (docs/manual/mcp-engine.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "MCP 引擎" (docs/manual/mcp-engine.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

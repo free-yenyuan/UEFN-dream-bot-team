@@ -1,53 +1,53 @@
-# Questions and answers
+# 常见问题
 
-## Does the kit change my map?
+## 工具包会改动我的地图吗？
 
-Only when you ask the coder for a change, and only through the editor's own tools. The kit also writes its own files: documents in `Claude/docs/`, logs in `Claude/logs/`, and the files it manages in `Claude/hooks/`.
+只有当你请求编码修改时才会，而且只通过编辑器自己的工具。工具包还会写自己的文件：`Claude/docs/` 中的文档、`Claude/logs/` 中的日志，以及 `Claude/hooks/` 中它管理的文件。
 
-## Does it cost money?
+## 需要花钱吗？
 
-The kit is free (MIT license). You pay for Claude itself, as you normally would. The kit tries to keep that low: cheaper models for checks and helpers, task sizes, and history trimming. The [team chapter](ch:your-team) lists which model each agent runs on.
+工具包是免费的（MIT 许可证）。OpenCode 和 DeepSeek 的费用按正常使用支付。工具包会尽量压低成本：轻量检查和辅助使用更便宜的模型、任务分级、历史裁剪。[团队章节](ch:your-team)列出了每个智能体使用的模型。
 
-## Do I need Obsidian, an API key or a Discord account?
+## 我需要 Obsidian、API Key 或 Discord 账号吗？
 
-No to all three. The second brain is optional, the community curator's classifier needs an optional API key and the kit works without it, and Discord is only where questions are answered.
+都不需要。第二大脑是可选的；社区策展分类器需要可选的 API Key，工具包没有它也能工作；Discord 只是提问交流的地方。
 
-## Can I use it on several maps?
+## 可以同时用于多张地图吗？
 
-Yes, that is what it was built for. Do Phase 1 once and Phase 2 for each project. What the kit learns about genres is shared across your maps; each map's private notes stay inside that map.
+可以，这正是它的设计目标。阶段 1 做一次，每个项目做阶段 2。工具包学到的类型经验会在你的地图间共享；每张地图的私密笔记保留在该地图内。
 
-## What leaves my computer?
+## 什么内容会离开我的电脑？
 
-Nothing, unless you switch on community sharing and press Contribute on a lesson, after seeing the exact text. Map names, code, blueprints and notes never leave. See [Community](ch:community).
+什么都不离开，除非你开启社区分享并在查看确切文本后按下某条经验的“贡献”。地图名称、代码、蓝图和笔记绝不会离开。参见[社区](ch:community)。
 
-## Does it work on macOS or Linux?
+## 支持 macOS 或 Linux 吗？
 
-The commands in this manual are given for Windows first because that is where UEFN runs. The kit's scripts are Python and shell, and the console server exists in both Python and PowerShell.
+本手册中的命令优先给出 Windows 版本，因为 UEFN 运行在 Windows 上。工具包脚本使用 Python 和 shell，控制台服务器有 Python 和 PowerShell 两种版本，`.sh` 钩子可在 macOS/Linux 使用。
 
-## Claude says it cannot see my project in UEFN.
+## OpenCode 说看不到我在 UEFN 里的项目。
 
-The MCP server serves the project that is open in UEFN. Open the right project first, then check [Claude loses UEFN](ch:troubleshooting#claude-loses-uefn).
+MCP 服务器服务 UEFN 中当前打开的项目。请先打开正确项目，然后查看[Claude 找不到 UEFN](ch:troubleshooting#claude-loses-uefn)。
 
-## The console is empty.
+## 控制台是空的。
 
-Open it as `http://127.0.0.1:8765/`, not as a file. If the dot at the top is red, see [The console shows a red status](ch:troubleshooting#the-console-shows-a-red-status).
+请通过 `http://127.0.0.1:8765/` 打开，而不是打开文件。如果顶部圆点是红色，参见[控制台显示红色状态](ch:troubleshooting#the-console-shows-a-red-status)。
 
-## What's new is empty.
+## 更新页是空的。
 
-See [The What's new page is empty](ch:troubleshooting#the-what-s-new-page-is-empty).
+参见[更新页为空](ch:troubleshooting#the-what-s-new-page-is-empty)。
 
-## How do I update?
+## 如何更新？
 
-Run `/kit-update --fetch` in a session, then open a new session. See [Troubleshooting](ch:troubleshooting).
+在会话中运行 `/kit-update --fetch`，然后打开新会话。参见[故障排查](ch:troubleshooting)。
 
-## Can I change an agent?
+## 可以修改智能体吗？
 
-Yes. Put an agent with the same name in the project's `.opencode/agents/` folder. It overrides the user-level one in that project only.
+可以。把同名智能体放到项目的 `.opencode/agents/` 文件夹中，它只会在该项目覆盖用户级智能体。
 
-## Where do I report a mistake or ask for a feature?
+## 在哪里报告错误或提出功能请求？
 
-Open an issue on [GitHub](https://github.com/mimmo-the-root/UEFN-dream-bot-team/issues/new/choose), or ask on [Discord](https://discord.gg/WXF9UgzvRX).
+在 [GitHub](https://github.com/mimmo-the-root/UEFN-dream-bot-team/issues/new/choose) 提交 Issue，或在 [Discord](https://discord.gg/WXF9UgzvRX) 提问。
 
-## Is this official?
+## 这是官方产品吗？
 
-No. The kit is not affiliated with Epic Games. Fortnite and UEFN are trademarks of Epic Games.
+不是。本工具包与 Epic Games 无关联。Fortnite 和 UEFN 是 Epic Games 的商标。

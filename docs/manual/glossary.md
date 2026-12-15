@@ -1,105 +1,105 @@
-# Glossary
+# 术语表
 
-Short definitions of the words this manual uses.
+本手册使用术语的简短定义。
 
 ## ***anonymized***
-The word the kit writes in place of a personal identifier (a Windows user name, an email, a home path) in reports, documents and logs, following the GDPR (Regulation (EU) 2016/679) principle of data minimisation. In binary assets the name is overwritten with asterisks of the same length. It applies only to your own files, never to assets created by Epic.
+工具包在报告、文档和日志中代替个人标识（Windows 用户名、邮箱、主目录路径）的词，遵循 GDPR（欧盟法规 2016/679）的数据最小化原则。二进制资源中名称会被同长度星号覆盖。仅适用于你自己的文件，绝不触碰 Epic 创建的资源。
 
-## Agent
-A helper with one narrow job and its own instructions, for example the coder or the QA agent. Agents are files in `~/.config/opencode/agents/`. See [Your team](ch:your-team).
+## 智能体
+只有一个窄职责并拥有自己指令的辅助，例如 coder 或 QA 智能体。智能体是 `~/.config/opencode/agents/` 中的文件。见[你的团队](ch:your-team)。
 
 ## Aura
-The accent colour of the console (six choices, picked with small cubes under the title). Status colours are never part of it.
+控制台的强调色（六种选择，用标题下的小方块选择）。状态颜色永不受它影响。
 
-## Blueprint
-What the kit learned about how a map of your kind is built: layout, game loop, devices and their wiring, rules with observed numbers, build order. Kept inside the genre skill and rewritten when your map changes.
+## 蓝图
+工具包学到的某类地图构建方式：布局、游戏循环、设备及其连线、带观察数值的规则、构建顺序。保存在类型技能中，地图变化时重写。
 
-## Console
-The local web page, at `http://127.0.0.1:8765/`, that shows the agents working. See [The console](ch:the-console).
+## 控制台
+本地网页 `http://127.0.0.1:8765/`，显示智能体工作。见[控制台](ch:the-console)。
 
-## Constitution
-The one-page rules of a game, written by `/game-plan` in `CONSTITUTION.md`: principles with their reason, forbidden words, names and budget, and the Self-healing block. A plan or task that breaks it is a CRITICAL finding. See [From an idea to a playable game](ch:from-idea-to-game).
+## 章程
+`/game-plan` 写在 `CONSTITUTION.md` 中的一页游戏规则：带理由的原则、禁用词、名称和预算，以及自我修复块。违反它的计划或任务是 CRITICAL 发现。见[从想法到可玩的游戏](ch:from-idea-to-game)。
 
-## Content folder
-The `Content/` folder of a UEFN project. OpenCode is started here, and the kit's project files live inside it.
+## Content 文件夹
+UEFN 项目的 `Content/` 文件夹。在这里启动 OpenCode，工具包的项目文件也放在其中。
 
-## Curator
-A step in the community pipeline that proposes which lessons to promote. The maintainer validates every proposal before a release. See [Community](ch:community).
+## 策展
+社区流程中的一步，提出哪些经验应被推广。维护者在发布前验证每项提案。见[社区](ch:community)。
 
-## Doctor
-`/kit-doctor`, a command that checks the health of a project's kit files.
+## Doctor / 健康检查
+`/kit-doctor`，检查项目工具包文件健康状况的命令。
 
 ## Drift
-The console button that lets the Aura fade by itself from one colour to the next.
+控制台按钮，让 Aura 自行从一个颜色淡入下一个。
 
-## Five needs
-What `/kit-doctor` checks in a project: instructions, state, verification, scope and hand-over.
+## 五个需求
+`/kit-doctor` 在项目中检查的：说明、状态、验证、范围、交接。
 
-## Game spec
-`GAME-SPEC.md`, written by `/spec`: the idea, the loop, the stories, the success criteria and the risks. It says what the game is and why, never how it is built. Not the same as `SPEC.md`, which is deduced from existing code.
+## 游戏规格
+`/spec` 写的 `GAME-SPEC.md`：创意、循环、故事、成功标准和风险。说明游戏是什么和为什么，从不说明如何构建。与 `SPEC.md` 不同，后者从已有代码推导。
 
-## Genre
-One of Epic's official Discover genres. The kit asks you to confirm the genre and the map type before it saves anything.
+## 类型
+Epic 官方 Discover 类型之一。工具包在保存任何内容前请你确认类型和地图变体。
 
-## Hook
-A command that OpenCode runs by itself when an event happens, such as the end of a playtest.
+## 钩子
+事件发生时 OpenCode 自行运行的命令，例如试玩结束。
 
-## Kit
-This whole package: agents, skills, rules, project scaffold and console.
+## 工具包
+整个包：智能体、技能、规则、项目脚手架和控制台。
 
-## Lesson
-One short, general thing learned from a map, with a trust level. You approve, edit or reject each one. See [Skills and lessons](ch:skills-and-lessons).
+## 经验
+从地图学到的一条简短通用知识，带信任等级。你批准、编辑或拒绝每条。见[技能与经验](ch:skills-and-lessons)。
 
-## Loop (MVP)
-The minimum playable game in five lines: Action, Rule, Reward, End, Replay (why you play again). The first story of the spec is the loop itself.
+## 循环（MVP）
+五行描述的最小可玩游戏：行动、规则、奖励、结束、重玩（为什么再玩）。规格的第一段故事就是循环本身。
 
-## Map type
-A free name for the kind of map inside a genre, such as pillars or checkpoint-race.
+## 地图变体
+类型内某类地图的自由名称，例如 pillars 或 checkpoint-race。
 
 ## MCP
-Model Context Protocol, the way Claude talks to a running UEFN editor. The server listens on port 8000. See [The MCP engine](ch:mcp-engine).
+Model Context Protocol，Claude 与运行中的 UEFN 编辑器通信的方式。服务器监听 8000 端口。见[MCP 引擎](ch:mcp-engine)。
 
-## Pilot demo
-Chicken Roundup, a complete example (spec, constitution, plan, tasks, playtest checklist) shipped with the kit. `/demo` (or `/demo --auto`) runs it in a new empty test project, never into your real map.
+## 试点演示
+Chicken Roundup，随工具包附带的完整示例（规格、章程、计划、任务、试玩清单）。`/demo`（或 `/demo --auto`）在全新的空测试项目中运行，绝不在你的真实地图中。
 
-## Pixel wave
-A short wave of small translucent cubes that passes over a panel when its data changes.
+## 像素波
+数据变化时一小波半透明方块扫过面板的动画。
 
-## Plan
-`PLAN.md`, written by `/game-plan`: per story the devices, Verse files, assets, manual steps, build order and the task that reduces each risk.
+## 计划
+`/game-plan` 写的 `PLAN.md`：每段故事的设备、Verse 文件、资源、手动步骤、构建顺序以及降低每个风险的任务。
 
-## Plan first
-The rule that no code is written before a task with acceptance criteria is open in `ROADMAP.md`.
+## 计划优先
+在 `ROADMAP.md` 中打开带验收标准的任务前不写代码的规则。
 
-## Published map
-A map that has an island code on Epic's side. Only lessons from a published map can be shared with the community.
+## 已发布地图
+在 Epic 一侧有岛屿代码的地图。只有已发布地图的经验才能与社区分享。
 
-## Readiness
-One honest number out of 100 on the Score page: only proven work counts.
+## 准备度
+评分页满分 100 的一个诚实数字：只有已验证工作才计入。
 
-## Recipe
-How to rebuild something (a device, a mechanic, a map template, a material), step by step, with its Verse code. Not the same thing as a lesson: a lesson is a short rule. See [Community](ch:community).
+## 配方
+逐步重建某物（设备、机制、地图模板、材质）的方法，带 Verse 代码。与经验不同：经验是短规则。见[社区](ch:community)。
 
-## Restore point
-A snapshot of your Verse code and documents made with `/restore-point`.
+## 还原点
+用 `/restore-point` 创建的 Verse 代码与文档快照。
 
-## Second brain
-A folder of plain text files (an Obsidian vault) outside any project, kept by `second-brain-librarian`. It holds what worked, what did not, the lessons and the kit's own knowledge, and every project reads it. Off until you give it a folder. See [The second brain](ch:the-second-brain).
+## 第二大脑
+项目外的纯文本文件夹（Obsidian 知识库），由 `second-brain-librarian` 维护。它保存有效和无效做法、经验以及工具包自身知识，每个项目都会读取。没有给它文件夹时关闭。见[第二大脑](ch:the-second-brain)。
 
-## Hot cache
-`wiki/hot.md` in the second brain: a dozen lines on what you are working on, what changed last and what is still open. It is the first thing read in every session.
+## 热缓存
+第二大脑中的 `wiki/hot.md`：十几行说明正在做什么、最近变化以及未完成事项。每次会话首先读取。
 
-## Self-healing
-The kit fixes small bugs by itself, only those on the closed list in the constitution (3 attempts per bug, 10 per session, with a restore point and an undo). Anything bigger is asked first.
+## 自我修复
+工具包自行修复小缺陷，只限章程封闭清单中的项（每个缺陷 3 次尝试、每次会话 10 次，带还原点和撤销）。更大的先询问。
 
-## Skill
-A folder of knowledge that Claude reads only when a task needs it. See [Skills catalog](ch:skill-catalog).
+## 技能
+一文件夹知识，Claude 只在任务需要时读取。见[技能目录](ch:skill-catalog)。
 
-## Sources consulted
-The section of the spec and of the plan that lists what the study step used (second brain, genre lessons, skills, recipes). "None found" is an honest answer.
+## 参考来源
+规格和计划中列出研究步骤使用了什么（第二大脑、类型经验、技能、配方）的章节。“未找到”也是诚实答案。
 
 ## UEFN
-Unreal Editor for Fortnite.
+Unreal Editor for Fortnite。
 
 ## Verse
-The programming language of UEFN.
+UEFN 的编程语言。

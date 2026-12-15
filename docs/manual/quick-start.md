@@ -1,13 +1,13 @@
-# Quick start
+# 快速开始
 
-From nothing to a first working session. Do part A once per computer and part B once per project.
+从零开始到第一次正常工作会话。A 部分每台电脑做一次，B 部分每个项目做一次。
 
-This page is the short path. [Full installation](ch:install) has the long version, with every optional step.
+本页是简短路径。[完整安装](ch:install) 提供详细版本和所有可选步骤。
 
-## Part A: once per computer
+## A 部分：每台电脑做一次
 
-1. **Download the kit** from the [GitHub repo](https://github.com/mimmo-the-root/UEFN-dream-bot-team) (green Code button, then Download ZIP) and unzip it somewhere you will remember.
-2. **Let UEFN run its MCP server.** In the UEFN installation folder (on Windows usually `C:\Program Files\Epic Games\Fortnite`), create a file named `.mcp.json` with this content, then start UEFN. (This file is read by UEFN's *Auto Start Server*; OpenCode is configured separately in step 6.)
+1. 从 [GitHub 仓库](https://github.com/mimmo-the-root/UEFN-dream-bot-team) 下载工具包（绿色 Code 按钮，然后 Download ZIP），解压到容易记住的位置。
+2. **让 UEFN 运行它的 MCP 服务器。** 在 UEFN 安装目录（Windows 通常为 `C:\Program Files\Epic Games\Fortnite`）创建名为 `.mcp.json` 的文件，内容如下，然后启动 UEFN。（UEFN 的 *Auto Start Server* 会读取此文件；OpenCode 在第 6 步单独配置。）
 
 ```
 {
@@ -17,35 +17,35 @@ This page is the short path. [Full installation](ch:install) has the long versio
 }
 ```
 
-3. **Turn the server on** in UEFN: Edit, Editor Preferences, Model Context Protocol, then switch on *Auto Start Server*.
-4. **Install the OpenCode profile.** From the kit folder run `update-my-profile.cmd` (or, on any system, `python tools/install-opencode-profile.py`). It copies the agents, commands, skills, `AGENTS.md` base rules, hooks, the kit template and the OpenCode plugins into `~/.config/opencode/` (Windows: `%USERPROFILE%\.config\opencode\`).
-5. **Configure DeepSeek.** Set the environment variable `DEEPSEEK_API_KEY` (from https://platform.deepseek.com/api_keys) before starting OpenCode, or run `/connect` inside OpenCode and choose DeepSeek. The kit's agents use `deepseek/deepseek-chat`; change it in `opencode.json` or in an agent file if your account has other DeepSeek models.
-6. **Register the UEFN server once** (the installer already adds it to `~/.config/opencode/opencode.json`; this command does the same by hand):
+3. **启动服务器：** 在 UEFN 中依次打开 Edit、Editor Preferences、Model Context Protocol，打开 *Auto Start Server*。
+4. **安装 OpenCode profile。** 在工具包文件夹运行 `update-my-profile.cmd`（其他系统运行 `python tools/install-opencode-profile.py`）。它会把智能体、命令、技能、`AGENTS.md` 基础规则、钩子、工具包模板和 OpenCode 插件复制到 `~/.config/opencode/`（Windows：`%USERPROFILE%\.config\opencode\`）。
+5. **配置 DeepSeek。** 启动 OpenCode 前设置环境变量 `DEEPSEEK_API_KEY`（在 https://platform.deepseek.com/api_keys 获取），或在 OpenCode 内运行 `/connect` 并选择 DeepSeek。工具包的智能体使用 `deepseek/deepseek-chat`；如果你的账号有其他 DeepSeek 模型，可在 `opencode.json` 或智能体文件中修改。
+6. **注册 UEFN 服务器一次**（安装器已经把它加入 `~/.config/opencode/opencode.json`；下面的命令可手动完成同样的事）：
 
 ```
 opencode mcp add unreal-mcp --global --url http://127.0.0.1:8000/mcp
 ```
 
-> **Checkpoint** `opencode mcp list` shows `unreal-mcp` connected.
+> **检查点** `opencode mcp list` 显示 `unreal-mcp` 已连接。
 
-## Part B: once per project
+## B 部分：每个项目做一次
 
-> **Shortcut** If the project has no kit yet, open a session from its `Content/` folder: the kit asks whether it is a map or a Fab product and, for a map, offers to do steps 2 to 4 for you (see *A UEFN map project* and *A Fab product project*). The steps below are the manual way.
+> **快捷方式** 如果项目还没有工具包，从它的 `Content/` 文件夹打开会话：工具包会问它是地图还是 Fab 产品，如果是地图，会主动替你完成第 2 到 4 步（见 *UEFN 地图项目* 和 *Fab 产品项目*）。下面步骤是手动方式。
 
-1. In UEFN, open **Project Settings** and enable *Python Editor Scripting* and *UEFN MCP Toolsets* for this project.
-2. Copy the **contents** of the kit's `project-template/` folder into the project's `Content/` folder.
-3. Open a terminal **inside that `Content/` folder** and start `opencode`.
-4. Tell it: *Read Claude/SETUP-INSTRUCTIONS.md and set up this project.* It checks the connection, asks what the project is, and sets up the rest.
-5. On the first session, ask for **project-bootstrap**. With existing code it maps the project and writes a first spec and bug list. With an empty project it asks you questions instead of inventing anything.
+1. 在 UEFN 中打开 **Project Settings**，为此项目启用 *Python Editor Scripting* 和 *UEFN MCP Toolsets*。
+2. 把工具包的 `project-template/` 文件夹**内容**复制到项目的 `Content/` 文件夹。
+3. 在该 `Content/` 文件夹内打开终端，启动 `opencode`。
+4. 告诉它：*Read Claude/SETUP-INSTRUCTIONS.md and set up this project.* 它会检查连接、询问项目类型，并完成其余设置。
+5. 在第一次会话中请求 **project-bootstrap**。已有代码时，它会梳理项目并写出首份规格和缺陷清单；空项目时，它会向你提问，而不是凭空编造。
 
-> **Checkpoint** Open `http://127.0.0.1:8765/` in your browser. The console is running, and it shows 35 agents, all idle.
+> **检查点** 在浏览器打开 `http://127.0.0.1:8765/`。控制台正在运行，显示 35 个智能体全部空闲，界面为中文。
 
-> **Tip** Open the console as that web address, not as a file from your disk, or it cannot talk to the local server.
+> **提示** 请通过上面的网址打开控制台，不要直接打开磁盘文件，否则它无法连接本地服务器。
 
-## Your first idea
+## 你的第一个想法
 
-A new game starts from an idea. Tell OpenCode what you want to make, or ask it for ideas ("give me 5 game ideas I can finish in a few days"), then score them with `/concept-card` and ask for **project-bootstrap** to turn the best one into a plan. The steps are in [A working day](ch:daily-work), section "Starting a new game: from the idea"; for the contest, see [the jam chapter](ch:epic-ai-megajam).
+新游戏从想法开始。告诉 OpenCode 你想做什么，或让它给你想法（“给我 5 个几天内能做完的游戏创意”），然后用 `/concept-card` 评分，并请求 **project-bootstrap** 把最佳创意变成计划。步骤见[日常工作](ch:daily-work)的“开始新游戏：从想法出发”一节；比赛相关内容见[Game Jam 章节](ch:epic-ai-megajam)。
 
-## And then
+## 接下来
 
-Work as usual. Ask the coder agent for a feature, let the checks run, and ask the planner to update `STATUS.md` before you close. The next chapter, [Your team](ch:your-team), says who does what.
+照常工作。向编码智能体提出功能需求，让检查运行，并在结束前让规划者更新 `STATUS.md`。下一章[你的团队](ch:your-team)会说明每个智能体负责什么。

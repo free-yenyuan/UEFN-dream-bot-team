@@ -1,932 +1,932 @@
-# Tool reference
+# 工具参考
 
-807 tools, 0 with a proven recipe.
+共 807 个工具，其中 2 个有已验证配方。
 
-Every tool of the UEFN MCP that the kit has met, grouped by toolset, with the parameters its tested recipe uses. The last column says how far the kit trusts the recipe: proven (used in real work or replayed), tool-ok (answered in a test), unverified, avoid (known trap, do not call). This page is generated; the full live description of each tool stays on your computer: run `mcp_map.py --find <word>` to see it.
+工具包见过的全部 UEFN MCP 工具，按工具集分组，并列出其已验证配方使用的参数。最后一列表示工具包对该配方的信任程度：已验证（proven，用于真实工作或已重放）、可用（tool-ok，在测试中有响应）、未验证（unverified）、禁用（avoid，已知陷阱，不要调用）。本页为自动生成；每个工具的完整实时说明保留在你的电脑上：运行 `mcp_map.py --find <word>` 查看。
 
 ## AIAssistantEditor
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| GetDockedContext | see mcp_map.py --find | ? | no recipe |
-| GetProjectContext | see mcp_map.py --find | ? | no recipe |
+| GetDockedContext | 见 mcp_map.py --find | ? | 无配方 |
+| GetProjectContext | 见 mcp_map.py --find | ? | 无配方 |
 
 ## ConsoleToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| GetLogCategories | see mcp_map.py --find | ? | no recipe |
-| GetLogEntries | see mcp_map.py --find | ? | no recipe |
-| GetVerbosity | see mcp_map.py --find | ? | no recipe |
-| SetVerbosity | see mcp_map.py --find | ? | no recipe |
+| GetLogCategories | 见 mcp_map.py --find | ? | 无配方 |
+| GetLogEntries | 见 mcp_map.py --find | ? | 无配方 |
+| GetVerbosity | 见 mcp_map.py --find | ? | 无配方 |
+| SetVerbosity | 见 mcp_map.py --find | ? | 无配方 |
 
 ## EditorToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddActorsToDataLayer | see mcp_map.py --find | ? | no recipe |
-| AddAssetsToCollection | see mcp_map.py --find | ? | no recipe |
-| AddComponent | see mcp_map.py --find | ? | no recipe |
-| AddCone | see mcp_map.py --find | ? | no recipe |
-| AddCube | see mcp_map.py --find | ? | no recipe |
-| AddCylinder | see mcp_map.py --find | ? | no recipe |
-| AddExpression | see mcp_map.py --find | ? | no recipe |
-| AddGradient | see mcp_map.py --find | ? | no recipe |
-| AddKey | see mcp_map.py --find | ? | no recipe |
-| AddRow | see mcp_map.py --find | ? | no recipe |
-| AddRows | see mcp_map.py --find | ? | no recipe |
-| AddSocket | see mcp_map.py --find | ? | no recipe |
-| AddSphere | see mcp_map.py --find | ? | no recipe |
-| AddTag | see mcp_map.py --find | ? | no recipe |
-| AddToSceneFromAsset | see mcp_map.py --find | ? | no recipe |
-| AddToSceneFromClass | see mcp_map.py --find | ? | no recipe |
-| AddUserAssetTags | see mcp_map.py --find | ? | no recipe |
-| AssignPhysicsAsset | see mcp_map.py --find | ? | no recipe |
-| CaptureAssetImage | see mcp_map.py --find | ? | no recipe |
-| CaptureEditorImage | see mcp_map.py --find | ? | no recipe |
-| CaptureViewport | see mcp_map.py --find | ? | no recipe |
-| ClearParameters | see mcp_map.py --find | ? | no recipe |
-| ConnectExpressions | see mcp_map.py --find | ? | no recipe |
-| ConnectToOutput | see mcp_map.py --find | ? | no recipe |
-| Create | see mcp_map.py --find | ? | no recipe |
-| CreateAtlas | see mcp_map.py --find | ? | no recipe |
-| CreateCollection | see mcp_map.py --find | ? | no recipe |
-| CreateDataLayerAsset | see mcp_map.py --find | ? | no recipe |
-| CreateFolder | see mcp_map.py --find | ? | no recipe |
-| CreateFunction | see mcp_map.py --find | ? | no recipe |
-| CreateGradient | see mcp_map.py --find | ? | no recipe |
-| CreateLevel | see mcp_map.py --find | ? | no recipe |
-| CreateMaterial | see mcp_map.py --find | ? | no recipe |
-| CreateParameterCollection | see mcp_map.py --find | ? | no recipe |
-| Delete | see mcp_map.py --find | ? | no recipe |
-| DeleteExpression | see mcp_map.py --find | ? | no recipe |
-| DeleteFolder | see mcp_map.py --find | ? | no recipe |
-| DeleteParameterGroup | see mcp_map.py --find | ? | no recipe |
-| DeleteUnusedExpressions | see mcp_map.py --find | ? | no recipe |
-| DestroyCollection | see mcp_map.py --find | ? | no recipe |
-| Diff | see mcp_map.py --find | ? | no recipe |
-| DiffFunction | see mcp_map.py --find | ? | no recipe |
-| DiffMaterial | see mcp_map.py --find | ? | no recipe |
-| DisconnectExpressions | see mcp_map.py --find | ? | no recipe |
-| DisconnectFromOutput | see mcp_map.py --find | ? | no recipe |
-| Duplicate | see mcp_map.py --find | ? | no recipe |
-| Exists | see mcp_map.py --find | ? | no recipe |
-| ExportPng | see mcp_map.py --find | ? | no recipe |
-| FindActors | see mcp_map.py --find | ? | no recipe |
-| FindAssets | see mcp_map.py --find | ? | no recipe |
-| FixUpRedirectors | see mcp_map.py --find | ? | no recipe |
-| FocusOnActors | see mcp_map.py --find | ? | no recipe |
-| GenerateConvexCollisions | see mcp_map.py --find | ? | no recipe |
-| GenerateLods | see mcp_map.py --find | ? | no recipe |
-| GetActiveEditorModes | see mcp_map.py --find | ? | no recipe |
-| GetActorAssetPath | see mcp_map.py --find | ? | no recipe |
-| GetActorBounds | see mcp_map.py --find | ? | no recipe |
-| GetActorTransform | see mcp_map.py --find | ? | no recipe |
-| GetActorsInDataLayer | see mcp_map.py --find | ? | no recipe |
-| GetActorsInFolder | see mcp_map.py --find | ? | no recipe |
-| GetAlphaStops | see mcp_map.py --find | ? | no recipe |
-| GetAssetClass | see mcp_map.py --find | ? | no recipe |
-| GetAssetContentRoots | see mcp_map.py --find | ? | no recipe |
-| GetAssetEditorSelection | see mcp_map.py --find | ? | no recipe |
-| GetAssetTags | see mcp_map.py --find | ? | no recipe |
-| GetAssetThumbnails | see mcp_map.py --find | ? | no recipe |
-| GetBoneChildren | see mcp_map.py --find | ? | no recipe |
-| GetBoneNames | see mcp_map.py --find | ? | no recipe |
-| GetBoneParent | see mcp_map.py --find | ? | no recipe |
-| GetBounds | see mcp_map.py --find | ? | no recipe |
-| GetCameraTransform | see mcp_map.py --find | ? | no recipe |
-| GetCanonicalActorState | see mcp_map.py --find | ? | no recipe |
-| GetChannelKeys | see mcp_map.py --find | ? | no recipe |
-| GetClass | see mcp_map.py --find | ? | no recipe |
-| GetCollectionAssets | see mcp_map.py --find | ? | no recipe |
-| GetCollisionChannels | see mcp_map.py --find | ? | no recipe |
-| GetCollisionComplexity | see mcp_map.py --find | ? | no recipe |
-| GetColorStops | see mcp_map.py --find | ? | no recipe |
-| GetComponentActor | see mcp_map.py --find | ? | no recipe |
-| GetComponentTransform | see mcp_map.py --find | ? | no recipe |
-| GetComponents | see mcp_map.py --find | ? | no recipe |
-| GetContentBrowserPath | see mcp_map.py --find | ? | no recipe |
-| GetCurrentLevel | see mcp_map.py --find | ? | no recipe |
-| GetDataLayers | see mcp_map.py --find | ? | no recipe |
-| GetDependencies | see mcp_map.py --find | ? | no recipe |
-| GetExpressionInputNames | see mcp_map.py --find | ? | no recipe |
-| GetExpressionInputs | see mcp_map.py --find | ? | no recipe |
-| GetExpressionOutputNames | see mcp_map.py --find | ? | no recipe |
-| GetExpressions | see mcp_map.py --find | ? | no recipe |
-| GetFolders | see mcp_map.py --find | ? | no recipe |
-| GetGradients | see mcp_map.py --find | ? | no recipe |
-| GetKeys | see mcp_map.py --find | ? | no recipe |
-| GetLabel | see mcp_map.py --find | ? | no recipe |
-| GetLodCount | see mcp_map.py --find | ? | no recipe |
-| GetLodThresholds | see mcp_map.py --find | ? | no recipe |
-| GetMaterial | see mcp_map.py --find | ? | no recipe |
-| GetMaterialSlots | see mcp_map.py --find | ? | no recipe |
-| GetMetadataTags | see mcp_map.py --find | ? | no recipe |
-| GetMorphTargetNames | see mcp_map.py --find | ? | no recipe |
-| GetOpenAssets | see mcp_map.py --find | ? | no recipe |
-| GetParentComponent | see mcp_map.py --find | ? | no recipe |
-| GetPhysicsAsset | see mcp_map.py --find | ? | no recipe |
-| GetPivotLocation | see mcp_map.py --find | ? | no recipe |
-| GetProperties | see mcp_map.py --find | ? | no recipe |
-| GetPropertyInput | see mcp_map.py --find | ? | no recipe |
-| GetQualityLevelMinLod | see mcp_map.py --find | ? | no recipe |
-| GetQualityLevelMinLodDefault | see mcp_map.py --find | ? | no recipe |
-| GetReferencers | see mcp_map.py --find | ? | no recipe |
-| GetReferencingMaterials | see mcp_map.py --find | ? | no recipe |
-| GetRootComponent | see mcp_map.py --find | ? | no recipe |
-| GetRows | see mcp_map.py --find | ? | no recipe |
-| GetScalarParameter | see mcp_map.py --find | ? | no recipe |
-| GetSchema | see mcp_map.py --find | ? | no recipe |
-| GetSectionCount | see mcp_map.py --find | ? | no recipe |
-| GetSelectedActors | see mcp_map.py --find | ? | no recipe |
-| GetSelectedAssets | see mcp_map.py --find | ? | no recipe |
-| GetSelectedOutlinerFolders | see mcp_map.py --find | ? | no recipe |
-| GetShowFlag | see mcp_map.py --find | ? | no recipe |
-| GetSize | see mcp_map.py --find | ? | no recipe |
-| GetSkeleton | see mcp_map.py --find | ? | no recipe |
-| GetSocketBone | see mcp_map.py --find | ? | no recipe |
-| GetSocketNames | see mcp_map.py --find | ? | no recipe |
-| GetSocketTransform | see mcp_map.py --find | ? | no recipe |
-| GetStaticSwitchParameter | see mcp_map.py --find | ? | no recipe |
-| GetStatistics | see mcp_map.py --find | ? | no recipe |
-| GetTags | see mcp_map.py --find | ? | no recipe |
-| GetTextureParameter | see mcp_map.py --find | ? | no recipe |
-| GetTriangleCount | see mcp_map.py --find | ? | no recipe |
-| GetUserAssetTags | see mcp_map.py --find | ? | no recipe |
-| GetVectorParameter | see mcp_map.py --find | ? | no recipe |
-| GetVertexCount | see mcp_map.py --find | ? | no recipe |
-| GetVirtualPaths | see mcp_map.py --find | ? | no recipe |
-| GetVisibleActors | see mcp_map.py --find | ? | no recipe |
-| HasTag | see mcp_map.py --find | ? | no recipe |
-| ImportFile | see mcp_map.py --find | ? | no recipe |
-| IsActorHidden | see mcp_map.py --find | ? | no recipe |
-| IsDirty | see mcp_map.py --find | ? | no recipe |
-| IsNaniteMesh | see mcp_map.py --find | ? | no recipe |
-| LayoutExpressions | see mcp_map.py --find | ? | no recipe |
-| ListCollections | see mcp_map.py --find | ? | no recipe |
-| ListEditorModes | see mcp_map.py --find | ? | no recipe |
-| ListExpressionClasses | see mcp_map.py --find | ? | no recipe |
-| ListFolders | see mcp_map.py --find | ? | no recipe |
-| ListParameterGroups | see mcp_map.py --find | ? | no recipe |
-| ListParameters | see mcp_map.py --find | ? | no recipe |
-| ListProperties | see mcp_map.py --find | ? | no recipe |
-| ListRows | see mcp_map.py --find | ? | no recipe |
-| ListShowFlags | see mcp_map.py --find | ? | no recipe |
-| LoadActors | see mcp_map.py --find | ? | no recipe |
-| LoadAsset | see mcp_map.py --find | ? | no recipe |
-| LoadLevel | see mcp_map.py --find | ? | no recipe |
-| LookAt | see mcp_map.py --find | ? | no recipe |
-| Move | see mcp_map.py --find | ? | no recipe |
-| OpenEditorForAsset | see mcp_map.py --find | ? | no recipe |
-| ReadTexture | see mcp_map.py --find | ? | no recipe |
-| Recompile | see mcp_map.py --find | ? | no recipe |
-| ReloadAsset | see mcp_map.py --find | ? | no recipe |
-| RemoveActorsFromDataLayer | see mcp_map.py --find | ? | no recipe |
-| RemoveAssetsFromCollection | see mcp_map.py --find | ? | no recipe |
-| RemoveCollisions | see mcp_map.py --find | ? | no recipe |
-| RemoveComponent | see mcp_map.py --find | ? | no recipe |
-| RemoveFromScene | see mcp_map.py --find | ? | no recipe |
-| RemoveGradient | see mcp_map.py --find | ? | no recipe |
-| RemoveLods | see mcp_map.py --find | ? | no recipe |
-| RemoveRow | see mcp_map.py --find | ? | no recipe |
-| RemoveRows | see mcp_map.py --find | ? | no recipe |
-| RemoveSocket | see mcp_map.py --find | ? | no recipe |
-| RemoveTag | see mcp_map.py --find | ? | no recipe |
-| RemoveUserAssetTags | see mcp_map.py --find | ? | no recipe |
-| RenameFolder | see mcp_map.py --find | ? | no recipe |
-| RenameParameterGroup | see mcp_map.py --find | ? | no recipe |
-| RenameRow | see mcp_map.py --find | ? | no recipe |
-| RenameRows | see mcp_map.py --find | ? | no recipe |
-| RenameSocket | see mcp_map.py --find | ? | no recipe |
-| ReplaceActorsWithAsset | see mcp_map.py --find | ? | no recipe |
-| ReplaceActorsWithClass | see mcp_map.py --find | ? | no recipe |
-| ResetProperties | see mcp_map.py --find | ? | no recipe |
-| SampleGradient | see mcp_map.py --find | ? | no recipe |
-| SaveActor | see mcp_map.py --find | ? | no recipe |
-| SaveAsset | see mcp_map.py --find | ? | no recipe |
-| ScreenCoordsToWorld | see mcp_map.py --find | ? | no recipe |
-| SearchRowStructs | see mcp_map.py --find | ? | no recipe |
-| SearchSubclasses | see mcp_map.py --find | ? | no recipe |
-| SelectActors | see mcp_map.py --find | ? | no recipe |
-| SelectAssetEditorObjects | see mcp_map.py --find | ? | no recipe |
-| SelectAssets | see mcp_map.py --find | ? | no recipe |
-| SelectOutlinerFolders | see mcp_map.py --find | ? | no recipe |
-| SetActorFolder | see mcp_map.py --find | ? | no recipe |
-| SetActorHidden | see mcp_map.py --find | ? | no recipe |
-| SetActorTransform | see mcp_map.py --find | ? | no recipe |
-| SetAlphaStops | see mcp_map.py --find | ? | no recipe |
-| SetCameraTransform | see mcp_map.py --find | ? | no recipe |
-| SetChannelKeys | see mcp_map.py --find | ? | no recipe |
-| SetCollisionComplexity | see mcp_map.py --find | ? | no recipe |
-| SetColorStops | see mcp_map.py --find | ? | no recipe |
-| SetComponentTransform | see mcp_map.py --find | ? | no recipe |
-| SetContentBrowserPath | see mcp_map.py --find | ? | no recipe |
-| SetEditorMode | see mcp_map.py --find | ? | no recipe |
-| SetGradients | see mcp_map.py --find | ? | no recipe |
-| SetKeys | see mcp_map.py --find | ? | no recipe |
-| SetLabel | see mcp_map.py --find | ? | no recipe |
-| SetLodThresholds | see mcp_map.py --find | ? | no recipe |
-| SetMaterial | see mcp_map.py --find | ? | no recipe |
-| SetNaniteEnabled | see mcp_map.py --find | ? | no recipe |
-| SetParameterOverride | see mcp_map.py --find | ? | no recipe |
-| SetParent | see mcp_map.py --find | ? | no recipe |
-| SetParentComponent | see mcp_map.py --find | ? | no recipe |
-| SetPivotLocation | see mcp_map.py --find | ? | no recipe |
-| SetProperties | see mcp_map.py --find | ? | no recipe |
-| SetQualityLevelMinLod | see mcp_map.py --find | ? | no recipe |
-| SetQualityLevelMinLodDefault | see mcp_map.py --find | ? | no recipe |
-| SetRows | see mcp_map.py --find | ? | no recipe |
-| SetScalarParameter | see mcp_map.py --find | ? | no recipe |
-| SetShowFlag | see mcp_map.py --find | ? | no recipe |
-| SetSocketTransform | see mcp_map.py --find | ? | no recipe |
-| SetStaticSwitchParameter | see mcp_map.py --find | ? | no recipe |
-| SetTextureParameter | see mcp_map.py --find | ? | no recipe |
-| SetVectorParameter | see mcp_map.py --find | ? | no recipe |
-| SetViewportViewMode | see mcp_map.py --find | ? | no recipe |
-| ShowNotification | see mcp_map.py --find | ? | no recipe |
-| TraceWorld | see mcp_map.py --find | ? | no recipe |
-| UnloadActors | see mcp_map.py --find | ? | no recipe |
-| UpdateMetadataTags | see mcp_map.py --find | ? | no recipe |
-| ValidateAssets | see mcp_map.py --find | ? | no recipe |
-| WorldPosToScreenCoords | see mcp_map.py --find | ? | no recipe |
+| AddActorsToDataLayer | 见 mcp_map.py --find | ? | 无配方 |
+| AddAssetsToCollection | 见 mcp_map.py --find | ? | 无配方 |
+| AddComponent | 见 mcp_map.py --find | ? | 无配方 |
+| AddCone | 见 mcp_map.py --find | ? | 无配方 |
+| AddCube | 见 mcp_map.py --find | ? | 无配方 |
+| AddCylinder | 见 mcp_map.py --find | ? | 无配方 |
+| AddExpression | 见 mcp_map.py --find | ? | 无配方 |
+| AddGradient | 见 mcp_map.py --find | ? | 无配方 |
+| AddKey | 见 mcp_map.py --find | ? | 无配方 |
+| AddRow | 见 mcp_map.py --find | ? | 无配方 |
+| AddRows | 见 mcp_map.py --find | ? | 无配方 |
+| AddSocket | 见 mcp_map.py --find | ? | 无配方 |
+| AddSphere | 见 mcp_map.py --find | ? | 无配方 |
+| AddTag | 见 mcp_map.py --find | ? | 无配方 |
+| AddToSceneFromAsset | 见 mcp_map.py --find | ? | 无配方 |
+| AddToSceneFromClass | 见 mcp_map.py --find | ? | 无配方 |
+| AddUserAssetTags | 见 mcp_map.py --find | ? | 无配方 |
+| AssignPhysicsAsset | 见 mcp_map.py --find | ? | 无配方 |
+| CaptureAssetImage | 见 mcp_map.py --find | ? | 无配方 |
+| CaptureEditorImage | 见 mcp_map.py --find | ? | 无配方 |
+| CaptureViewport | 见 mcp_map.py --find | ? | 无配方 |
+| ClearParameters | 见 mcp_map.py --find | ? | 无配方 |
+| ConnectExpressions | 见 mcp_map.py --find | ? | 无配方 |
+| ConnectToOutput | 见 mcp_map.py --find | ? | 无配方 |
+| Create | 见 mcp_map.py --find | ? | 无配方 |
+| CreateAtlas | 见 mcp_map.py --find | ? | 无配方 |
+| CreateCollection | 见 mcp_map.py --find | ? | 无配方 |
+| CreateDataLayerAsset | 见 mcp_map.py --find | ? | 无配方 |
+| CreateFolder | 见 mcp_map.py --find | ? | 无配方 |
+| CreateFunction | 见 mcp_map.py --find | ? | 无配方 |
+| CreateGradient | 见 mcp_map.py --find | ? | 无配方 |
+| CreateLevel | 见 mcp_map.py --find | ? | 无配方 |
+| CreateMaterial | 见 mcp_map.py --find | ? | 无配方 |
+| CreateParameterCollection | 见 mcp_map.py --find | ? | 无配方 |
+| Delete | 见 mcp_map.py --find | ? | 无配方 |
+| DeleteExpression | 见 mcp_map.py --find | ? | 无配方 |
+| DeleteFolder | 见 mcp_map.py --find | ? | 无配方 |
+| DeleteParameterGroup | 见 mcp_map.py --find | ? | 无配方 |
+| DeleteUnusedExpressions | 见 mcp_map.py --find | ? | 无配方 |
+| DestroyCollection | 见 mcp_map.py --find | ? | 无配方 |
+| Diff | 见 mcp_map.py --find | ? | 无配方 |
+| DiffFunction | 见 mcp_map.py --find | ? | 无配方 |
+| DiffMaterial | 见 mcp_map.py --find | ? | 无配方 |
+| DisconnectExpressions | 见 mcp_map.py --find | ? | 无配方 |
+| DisconnectFromOutput | 见 mcp_map.py --find | ? | 无配方 |
+| Duplicate | 见 mcp_map.py --find | ? | 无配方 |
+| Exists | 见 mcp_map.py --find | ? | 无配方 |
+| ExportPng | 见 mcp_map.py --find | ? | 无配方 |
+| FindActors | 见 mcp_map.py --find | ? | 无配方 |
+| FindAssets | 见 mcp_map.py --find | ? | 无配方 |
+| FixUpRedirectors | 见 mcp_map.py --find | ? | 无配方 |
+| FocusOnActors | 见 mcp_map.py --find | ? | 无配方 |
+| GenerateConvexCollisions | 见 mcp_map.py --find | ? | 无配方 |
+| GenerateLods | 见 mcp_map.py --find | ? | 无配方 |
+| GetActiveEditorModes | 见 mcp_map.py --find | ? | 无配方 |
+| GetActorAssetPath | 见 mcp_map.py --find | ? | 无配方 |
+| GetActorBounds | 见 mcp_map.py --find | ? | 无配方 |
+| GetActorTransform | 见 mcp_map.py --find | ? | 无配方 |
+| GetActorsInDataLayer | 见 mcp_map.py --find | ? | 无配方 |
+| GetActorsInFolder | 见 mcp_map.py --find | ? | 无配方 |
+| GetAlphaStops | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetClass | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetContentRoots | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetEditorSelection | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetTags | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetThumbnails | 见 mcp_map.py --find | ? | 无配方 |
+| GetBoneChildren | 见 mcp_map.py --find | ? | 无配方 |
+| GetBoneNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetBoneParent | 见 mcp_map.py --find | ? | 无配方 |
+| GetBounds | 见 mcp_map.py --find | ? | 无配方 |
+| GetCameraTransform | 见 mcp_map.py --find | ? | 无配方 |
+| GetCanonicalActorState | 见 mcp_map.py --find | ? | 无配方 |
+| GetChannelKeys | 见 mcp_map.py --find | ? | 无配方 |
+| GetClass | 见 mcp_map.py --find | ? | 无配方 |
+| GetCollectionAssets | 见 mcp_map.py --find | ? | 无配方 |
+| GetCollisionChannels | 见 mcp_map.py --find | ? | 无配方 |
+| GetCollisionComplexity | 见 mcp_map.py --find | ? | 无配方 |
+| GetColorStops | 见 mcp_map.py --find | ? | 无配方 |
+| GetComponentActor | 见 mcp_map.py --find | ? | 无配方 |
+| GetComponentTransform | 见 mcp_map.py --find | ? | 无配方 |
+| GetComponents | 见 mcp_map.py --find | ? | 无配方 |
+| GetContentBrowserPath | 见 mcp_map.py --find | ? | 无配方 |
+| GetCurrentLevel | 见 mcp_map.py --find | ? | 无配方 |
+| GetDataLayers | 见 mcp_map.py --find | ? | 无配方 |
+| GetDependencies | 见 mcp_map.py --find | ? | 无配方 |
+| GetExpressionInputNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetExpressionInputs | 见 mcp_map.py --find | ? | 无配方 |
+| GetExpressionOutputNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetExpressions | 见 mcp_map.py --find | ? | 无配方 |
+| GetFolders | 见 mcp_map.py --find | ? | 无配方 |
+| GetGradients | 见 mcp_map.py --find | ? | 无配方 |
+| GetKeys | 见 mcp_map.py --find | ? | 无配方 |
+| GetLabel | 见 mcp_map.py --find | ? | 无配方 |
+| GetLodCount | 见 mcp_map.py --find | ? | 无配方 |
+| GetLodThresholds | 见 mcp_map.py --find | ? | 无配方 |
+| GetMaterial | 见 mcp_map.py --find | ? | 无配方 |
+| GetMaterialSlots | 见 mcp_map.py --find | ? | 无配方 |
+| GetMetadataTags | 见 mcp_map.py --find | ? | 无配方 |
+| GetMorphTargetNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetOpenAssets | 见 mcp_map.py --find | ? | 无配方 |
+| GetParentComponent | 见 mcp_map.py --find | ? | 无配方 |
+| GetPhysicsAsset | 见 mcp_map.py --find | ? | 无配方 |
+| GetPivotLocation | 见 mcp_map.py --find | ? | 无配方 |
+| GetProperties | 见 mcp_map.py --find | ? | 无配方 |
+| GetPropertyInput | 见 mcp_map.py --find | ? | 无配方 |
+| GetQualityLevelMinLod | 见 mcp_map.py --find | ? | 无配方 |
+| GetQualityLevelMinLodDefault | 见 mcp_map.py --find | ? | 无配方 |
+| GetReferencers | 见 mcp_map.py --find | ? | 无配方 |
+| GetReferencingMaterials | 见 mcp_map.py --find | ? | 无配方 |
+| GetRootComponent | 见 mcp_map.py --find | ? | 无配方 |
+| GetRows | 见 mcp_map.py --find | ? | 无配方 |
+| GetScalarParameter | 见 mcp_map.py --find | ? | 无配方 |
+| GetSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetSectionCount | 见 mcp_map.py --find | ? | 无配方 |
+| GetSelectedActors | 见 mcp_map.py --find | ? | 无配方 |
+| GetSelectedAssets | 见 mcp_map.py --find | ? | 无配方 |
+| GetSelectedOutlinerFolders | 见 mcp_map.py --find | ? | 无配方 |
+| GetShowFlag | 见 mcp_map.py --find | ? | 无配方 |
+| GetSize | 见 mcp_map.py --find | ? | 无配方 |
+| GetSkeleton | 见 mcp_map.py --find | ? | 无配方 |
+| GetSocketBone | 见 mcp_map.py --find | ? | 无配方 |
+| GetSocketNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetSocketTransform | 见 mcp_map.py --find | ? | 无配方 |
+| GetStaticSwitchParameter | 见 mcp_map.py --find | ? | 无配方 |
+| GetStatistics | 见 mcp_map.py --find | ? | 无配方 |
+| GetTags | 见 mcp_map.py --find | ? | 无配方 |
+| GetTextureParameter | 见 mcp_map.py --find | ? | 无配方 |
+| GetTriangleCount | 见 mcp_map.py --find | ? | 无配方 |
+| GetUserAssetTags | 见 mcp_map.py --find | ? | 无配方 |
+| GetVectorParameter | 见 mcp_map.py --find | ? | 无配方 |
+| GetVertexCount | 见 mcp_map.py --find | ? | 无配方 |
+| GetVirtualPaths | 见 mcp_map.py --find | ? | 无配方 |
+| GetVisibleActors | 见 mcp_map.py --find | ? | 无配方 |
+| HasTag | 见 mcp_map.py --find | ? | 无配方 |
+| ImportFile | 见 mcp_map.py --find | ? | 无配方 |
+| IsActorHidden | 见 mcp_map.py --find | ? | 无配方 |
+| IsDirty | 见 mcp_map.py --find | ? | 无配方 |
+| IsNaniteMesh | 见 mcp_map.py --find | ? | 无配方 |
+| LayoutExpressions | 见 mcp_map.py --find | ? | 无配方 |
+| ListCollections | 见 mcp_map.py --find | ? | 无配方 |
+| ListEditorModes | 见 mcp_map.py --find | ? | 无配方 |
+| ListExpressionClasses | 见 mcp_map.py --find | ? | 无配方 |
+| ListFolders | 见 mcp_map.py --find | ? | 无配方 |
+| ListParameterGroups | 见 mcp_map.py --find | ? | 无配方 |
+| ListParameters | 见 mcp_map.py --find | ? | 无配方 |
+| ListProperties | 见 mcp_map.py --find | ? | 无配方 |
+| ListRows | 见 mcp_map.py --find | ? | 无配方 |
+| ListShowFlags | 见 mcp_map.py --find | ? | 无配方 |
+| LoadActors | 见 mcp_map.py --find | ? | 无配方 |
+| LoadAsset | 见 mcp_map.py --find | ? | 无配方 |
+| LoadLevel | 见 mcp_map.py --find | ? | 无配方 |
+| LookAt | 见 mcp_map.py --find | ? | 无配方 |
+| Move | 见 mcp_map.py --find | ? | 无配方 |
+| OpenEditorForAsset | 见 mcp_map.py --find | ? | 无配方 |
+| ReadTexture | 见 mcp_map.py --find | ? | 无配方 |
+| Recompile | 见 mcp_map.py --find | ? | 无配方 |
+| ReloadAsset | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveActorsFromDataLayer | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveAssetsFromCollection | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveCollisions | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveComponent | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveFromScene | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveGradient | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveLods | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveRow | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveRows | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveSocket | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveTag | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveUserAssetTags | 见 mcp_map.py --find | ? | 无配方 |
+| RenameFolder | 见 mcp_map.py --find | ? | 无配方 |
+| RenameParameterGroup | 见 mcp_map.py --find | ? | 无配方 |
+| RenameRow | 见 mcp_map.py --find | ? | 无配方 |
+| RenameRows | 见 mcp_map.py --find | ? | 无配方 |
+| RenameSocket | 见 mcp_map.py --find | ? | 无配方 |
+| ReplaceActorsWithAsset | 见 mcp_map.py --find | ? | 无配方 |
+| ReplaceActorsWithClass | 见 mcp_map.py --find | ? | 无配方 |
+| ResetProperties | 见 mcp_map.py --find | ? | 无配方 |
+| SampleGradient | 见 mcp_map.py --find | ? | 无配方 |
+| SaveActor | 见 mcp_map.py --find | ? | 无配方 |
+| SaveAsset | 见 mcp_map.py --find | ? | 无配方 |
+| ScreenCoordsToWorld | 见 mcp_map.py --find | ? | 无配方 |
+| SearchRowStructs | 见 mcp_map.py --find | ? | 无配方 |
+| SearchSubclasses | 见 mcp_map.py --find | ? | 无配方 |
+| SelectActors | 见 mcp_map.py --find | ? | 无配方 |
+| SelectAssetEditorObjects | 见 mcp_map.py --find | ? | 无配方 |
+| SelectAssets | 见 mcp_map.py --find | ? | 无配方 |
+| SelectOutlinerFolders | 见 mcp_map.py --find | ? | 无配方 |
+| SetActorFolder | 见 mcp_map.py --find | ? | 无配方 |
+| SetActorHidden | 见 mcp_map.py --find | ? | 无配方 |
+| SetActorTransform | 见 mcp_map.py --find | ? | 无配方 |
+| SetAlphaStops | 见 mcp_map.py --find | ? | 无配方 |
+| SetCameraTransform | 见 mcp_map.py --find | ? | 无配方 |
+| SetChannelKeys | 见 mcp_map.py --find | ? | 无配方 |
+| SetCollisionComplexity | 见 mcp_map.py --find | ? | 无配方 |
+| SetColorStops | 见 mcp_map.py --find | ? | 无配方 |
+| SetComponentTransform | 见 mcp_map.py --find | ? | 无配方 |
+| SetContentBrowserPath | 见 mcp_map.py --find | ? | 无配方 |
+| SetEditorMode | 见 mcp_map.py --find | ? | 无配方 |
+| SetGradients | 见 mcp_map.py --find | ? | 无配方 |
+| SetKeys | 见 mcp_map.py --find | ? | 无配方 |
+| SetLabel | 见 mcp_map.py --find | ? | 无配方 |
+| SetLodThresholds | 见 mcp_map.py --find | ? | 无配方 |
+| SetMaterial | 见 mcp_map.py --find | ? | 无配方 |
+| SetNaniteEnabled | 见 mcp_map.py --find | ? | 无配方 |
+| SetParameterOverride | 见 mcp_map.py --find | ? | 无配方 |
+| SetParent | 见 mcp_map.py --find | ? | 无配方 |
+| SetParentComponent | 见 mcp_map.py --find | ? | 无配方 |
+| SetPivotLocation | 见 mcp_map.py --find | ? | 无配方 |
+| SetProperties | 见 mcp_map.py --find | ? | 无配方 |
+| SetQualityLevelMinLod | 见 mcp_map.py --find | ? | 无配方 |
+| SetQualityLevelMinLodDefault | 见 mcp_map.py --find | ? | 无配方 |
+| SetRows | 见 mcp_map.py --find | ? | 无配方 |
+| SetScalarParameter | 见 mcp_map.py --find | ? | 无配方 |
+| SetShowFlag | 见 mcp_map.py --find | ? | 无配方 |
+| SetSocketTransform | 见 mcp_map.py --find | ? | 无配方 |
+| SetStaticSwitchParameter | 见 mcp_map.py --find | ? | 无配方 |
+| SetTextureParameter | 见 mcp_map.py --find | ? | 无配方 |
+| SetVectorParameter | 见 mcp_map.py --find | ? | 无配方 |
+| SetViewportViewMode | 见 mcp_map.py --find | ? | 无配方 |
+| ShowNotification | 见 mcp_map.py --find | ? | 无配方 |
+| TraceWorld | 见 mcp_map.py --find | ? | 无配方 |
+| UnloadActors | 见 mcp_map.py --find | ? | 无配方 |
+| UpdateMetadataTags | 见 mcp_map.py --find | ? | 无配方 |
+| ValidateAssets | 见 mcp_map.py --find | ? | 无配方 |
+| WorldPosToScreenCoords | 见 mcp_map.py --find | ? | 无配方 |
 
 ## FortGameplayToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| GetLocalPlayerState | see mcp_map.py --find | ? | no recipe |
+| GetLocalPlayerState | 见 mcp_map.py --find | ? | 无配方 |
 
 ## GameplayTagsToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| FindReferencersByTag | see mcp_map.py --find | ? | no recipe |
-| GetTagInfo | see mcp_map.py --find | ? | no recipe |
-| ListTags | see mcp_map.py --find | ? | no recipe |
-| ListTagsInSource | see mcp_map.py --find | ? | no recipe |
+| FindReferencersByTag | 见 mcp_map.py --find | ? | 无配方 |
+| GetTagInfo | 见 mcp_map.py --find | ? | 无配方 |
+| ListTags | 见 mcp_map.py --find | ? | 无配方 |
+| ListTagsInSource | 见 mcp_map.py --find | ? | 无配方 |
 
 ## InsightsToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| CanCapture | see mcp_map.py --find | ? | no recipe |
-| CanSnapshot | see mcp_map.py --find | ? | no recipe |
-| GetCaptureStatus | see mcp_map.py --find | ? | no recipe |
-| GetRecordedChannels | see mcp_map.py --find | ? | no recipe |
-| ListCaptures | see mcp_map.py --find | ? | no recipe |
-| ListSavedCaptures | see mcp_map.py --find | ? | no recipe |
-| ListTargets | none | no | tool-ok |
-| StartCapture | see mcp_map.py --find | ? | no recipe |
-| StopCapture | see mcp_map.py --find | ? | no recipe |
-| TakeSnapshot | see mcp_map.py --find | ? | no recipe |
+| CanCapture | 见 mcp_map.py --find | ? | 无配方 |
+| CanSnapshot | 见 mcp_map.py --find | ? | 无配方 |
+| GetCaptureStatus | 见 mcp_map.py --find | ? | 无配方 |
+| GetRecordedChannels | 见 mcp_map.py --find | ? | 无配方 |
+| ListCaptures | 见 mcp_map.py --find | ? | 无配方 |
+| ListSavedCaptures | 见 mcp_map.py --find | ? | 无配方 |
+| ListTargets | 无 | 否 | 已验证 |
+| StartCapture | 见 mcp_map.py --find | ? | 无配方 |
+| StopCapture | 见 mcp_map.py --find | ? | 无配方 |
+| TakeSnapshot | 见 mcp_map.py --find | ? | 无配方 |
 
 ## MVVMToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddViewCondition | see mcp_map.py --find | ? | no recipe |
-| AddViewModelProperty | see mcp_map.py --find | ? | no recipe |
-| AddViewModelToWidget | see mcp_map.py --find | ? | no recipe |
-| ClearConversionFunctionArgumentPath | see mcp_map.py --find | ? | no recipe |
-| CreateViewBinding | see mcp_map.py --find | ? | no recipe |
-| CreateViewEventBinding | see mcp_map.py --find | ? | no recipe |
-| FixupMVVMData | see mcp_map.py --find | ? | no recipe |
-| GetWidgetViewConfig | see mcp_map.py --find | ? | no recipe |
-| ListBindableWidgetProperties | see mcp_map.py --find | ? | no recipe |
-| ListBindingConversionOptions | see mcp_map.py --find | ? | no recipe |
-| ListClassBindableFields | see mcp_map.py --find | ? | no recipe |
-| ListConversionFunctions | see mcp_map.py --find | ? | no recipe |
-| ListPropertyPathBindableFields | see mcp_map.py --find | ? | no recipe |
-| ListViewConditions | see mcp_map.py --find | ? | no recipe |
-| ListViewModels | see mcp_map.py --find | ? | no recipe |
-| ListWidgetViewBindings | see mcp_map.py --find | ? | no recipe |
-| ListWidgetViewEventBindings | see mcp_map.py --find | ? | no recipe |
-| ListWidgetViewEvents | see mcp_map.py --find | ? | no recipe |
-| ListWidgetViewModels | see mcp_map.py --find | ? | no recipe |
-| RemoveViewCondition | see mcp_map.py --find | ? | no recipe |
-| RemoveWidgetViewBinding | see mcp_map.py --find | ? | no recipe |
-| SetBindingMode | see mcp_map.py --find | ? | no recipe |
-| SetConversionFunctionArgumentLiteral | see mcp_map.py --find | ? | no recipe |
-| SetEventBindingArgumentLiteral | see mcp_map.py --find | ? | no recipe |
-| SetViewConditionOperation | see mcp_map.py --find | ? | no recipe |
-| SetWidgetViewBindingEnabled | see mcp_map.py --find | ? | no recipe |
-| SetWidgetViewConfig | see mcp_map.py --find | ? | no recipe |
+| AddViewCondition | 见 mcp_map.py --find | ? | 无配方 |
+| AddViewModelProperty | 见 mcp_map.py --find | ? | 无配方 |
+| AddViewModelToWidget | 见 mcp_map.py --find | ? | 无配方 |
+| ClearConversionFunctionArgumentPath | 见 mcp_map.py --find | ? | 无配方 |
+| CreateViewBinding | 见 mcp_map.py --find | ? | 无配方 |
+| CreateViewEventBinding | 见 mcp_map.py --find | ? | 无配方 |
+| FixupMVVMData | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetViewConfig | 见 mcp_map.py --find | ? | 无配方 |
+| ListBindableWidgetProperties | 见 mcp_map.py --find | ? | 无配方 |
+| ListBindingConversionOptions | 见 mcp_map.py --find | ? | 无配方 |
+| ListClassBindableFields | 见 mcp_map.py --find | ? | 无配方 |
+| ListConversionFunctions | 见 mcp_map.py --find | ? | 无配方 |
+| ListPropertyPathBindableFields | 见 mcp_map.py --find | ? | 无配方 |
+| ListViewConditions | 见 mcp_map.py --find | ? | 无配方 |
+| ListViewModels | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetViewBindings | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetViewEventBindings | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetViewEvents | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetViewModels | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveViewCondition | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveWidgetViewBinding | 见 mcp_map.py --find | ? | 无配方 |
+| SetBindingMode | 见 mcp_map.py --find | ? | 无配方 |
+| SetConversionFunctionArgumentLiteral | 见 mcp_map.py --find | ? | 无配方 |
+| SetEventBindingArgumentLiteral | 见 mcp_map.py --find | ? | 无配方 |
+| SetViewConditionOperation | 见 mcp_map.py --find | ? | 无配方 |
+| SetWidgetViewBindingEnabled | 见 mcp_map.py --find | ? | 无配方 |
+| SetWidgetViewConfig | 见 mcp_map.py --find | ? | 无配方 |
 
 ## MetaSoundToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AttachBuilderToAsset | see mcp_map.py --find | ? | no recipe |
-| BuildToAsset | see mcp_map.py --find | ? | no recipe |
-| CommitBuilderToAsset | see mcp_map.py --find | ? | no recipe |
-| CreatePatchPresetBuilder | see mcp_map.py --find | ? | no recipe |
-| CreateSourcePresetBuilder | see mcp_map.py --find | ? | no recipe |
-| DetachBuilderFromAsset | see mcp_map.py --find | ? | no recipe |
-| FindMetaSoundAssets | see mcp_map.py --find | ? | no recipe |
-| SetDefaults | see mcp_map.py --find | ? | no recipe |
+| AttachBuilderToAsset | 见 mcp_map.py --find | ? | 无配方 |
+| BuildToAsset | 见 mcp_map.py --find | ? | 无配方 |
+| CommitBuilderToAsset | 见 mcp_map.py --find | ? | 无配方 |
+| CreatePatchPresetBuilder | 见 mcp_map.py --find | ? | 无配方 |
+| CreateSourcePresetBuilder | 见 mcp_map.py --find | ? | 无配方 |
+| DetachBuilderFromAsset | 见 mcp_map.py --find | ? | 无配方 |
+| FindMetaSoundAssets | 见 mcp_map.py --find | ? | 无配方 |
+| SetDefaults | 见 mcp_map.py --find | ? | 无配方 |
 
 ## NiagaraToolsets
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddEmitter | see mcp_map.py --find | ? | no recipe |
-| AddModule | see mcp_map.py --find | ? | no recipe |
-| AddRenderer | see mcp_map.py --find | ? | no recipe |
-| AddSetParameterEntry | see mcp_map.py --find | ? | no recipe |
-| AddSetParametersModule | see mcp_map.py --find | ? | no recipe |
-| AddUserVariables | see mcp_map.py --find | ? | no recipe |
-| ApplyStackIssueFix | see mcp_map.py --find | ? | no recipe |
-| CreateNiagaraSystem | see mcp_map.py --find | ? | no recipe |
-| FindNiagaraScripts | see mcp_map.py --find | ? | no recipe |
-| GetAssetDiscoveryInfo | see mcp_map.py --find | ? | no recipe |
-| GetAvailableDynamicInputs | see mcp_map.py --find | ? | no recipe |
-| GetDataInterfaceSchema | see mcp_map.py --find | ? | no recipe |
-| GetDynamicInputChain | see mcp_map.py --find | ? | no recipe |
-| GetDynamicInputSchema | see mcp_map.py --find | ? | no recipe |
-| GetDynamicInputSchemaFromAsset | see mcp_map.py --find | ? | no recipe |
-| GetEmitterData | see mcp_map.py --find | ? | no recipe |
-| GetEmitterInputValues | see mcp_map.py --find | ? | no recipe |
-| GetEmitterSchema | see mcp_map.py --find | ? | no recipe |
-| GetEmitterSummary | see mcp_map.py --find | ? | no recipe |
-| GetEmitterTopology | see mcp_map.py --find | ? | no recipe |
-| GetModuleInputValues | see mcp_map.py --find | ? | no recipe |
-| GetModuleSchema | see mcp_map.py --find | ? | no recipe |
-| GetModuleSchemaFromAsset | see mcp_map.py --find | ? | no recipe |
-| GetModuleTopology | see mcp_map.py --find | ? | no recipe |
-| GetNiagaraScriptDigest | see mcp_map.py --find | ? | no recipe |
-| GetRendererData | see mcp_map.py --find | ? | no recipe |
-| GetRendererSchema | see mcp_map.py --find | ? | no recipe |
-| GetScriptStackInputValues | see mcp_map.py --find | ? | no recipe |
-| GetScriptStackTopology | see mcp_map.py --find | ? | no recipe |
-| GetStackInputData | see mcp_map.py --find | ? | no recipe |
-| GetStackInputSchema | see mcp_map.py --find | ? | no recipe |
-| GetStackInputTopology | see mcp_map.py --find | ? | no recipe |
-| GetStackIssues | see mcp_map.py --find | ? | no recipe |
-| GetSystemCompileState | see mcp_map.py --find | ? | no recipe |
-| GetSystemData | see mcp_map.py --find | ? | no recipe |
-| GetSystemDependencies | see mcp_map.py --find | ? | no recipe |
-| GetSystemSchema | see mcp_map.py --find | ? | no recipe |
-| GetSystemSummary | see mcp_map.py --find | ? | no recipe |
-| GetUserVariables | see mcp_map.py --find | ? | no recipe |
-| GetVariable | see mcp_map.py --find | ? | no recipe |
-| RemoveEmitter | see mcp_map.py --find | ? | no recipe |
-| RemoveModule | see mcp_map.py --find | ? | no recipe |
-| RemoveRenderer | see mcp_map.py --find | ? | no recipe |
-| RemoveSetParameterEntry | see mcp_map.py --find | ? | no recipe |
-| RemoveUserVariables | see mcp_map.py --find | ? | no recipe |
-| SetEmitterData | see mcp_map.py --find | ? | no recipe |
-| SetModuleEnabled | see mcp_map.py --find | ? | no recipe |
-| SetRendererData | see mcp_map.py --find | ? | no recipe |
-| SetStackInputData | see mcp_map.py --find | ? | no recipe |
-| SetSystem | see mcp_map.py --find | ? | no recipe |
-| SetSystemData | see mcp_map.py --find | ? | no recipe |
-| SetVariable | see mcp_map.py --find | ? | no recipe |
-| UEnum_Info | see mcp_map.py --find | ? | no recipe |
+| AddEmitter | 见 mcp_map.py --find | ? | 无配方 |
+| AddModule | 见 mcp_map.py --find | ? | 无配方 |
+| AddRenderer | 见 mcp_map.py --find | ? | 无配方 |
+| AddSetParameterEntry | 见 mcp_map.py --find | ? | 无配方 |
+| AddSetParametersModule | 见 mcp_map.py --find | ? | 无配方 |
+| AddUserVariables | 见 mcp_map.py --find | ? | 无配方 |
+| ApplyStackIssueFix | 见 mcp_map.py --find | ? | 无配方 |
+| CreateNiagaraSystem | 见 mcp_map.py --find | ? | 无配方 |
+| FindNiagaraScripts | 见 mcp_map.py --find | ? | 无配方 |
+| GetAssetDiscoveryInfo | 见 mcp_map.py --find | ? | 无配方 |
+| GetAvailableDynamicInputs | 见 mcp_map.py --find | ? | 无配方 |
+| GetDataInterfaceSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetDynamicInputChain | 见 mcp_map.py --find | ? | 无配方 |
+| GetDynamicInputSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetDynamicInputSchemaFromAsset | 见 mcp_map.py --find | ? | 无配方 |
+| GetEmitterData | 见 mcp_map.py --find | ? | 无配方 |
+| GetEmitterInputValues | 见 mcp_map.py --find | ? | 无配方 |
+| GetEmitterSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetEmitterSummary | 见 mcp_map.py --find | ? | 无配方 |
+| GetEmitterTopology | 见 mcp_map.py --find | ? | 无配方 |
+| GetModuleInputValues | 见 mcp_map.py --find | ? | 无配方 |
+| GetModuleSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetModuleSchemaFromAsset | 见 mcp_map.py --find | ? | 无配方 |
+| GetModuleTopology | 见 mcp_map.py --find | ? | 无配方 |
+| GetNiagaraScriptDigest | 见 mcp_map.py --find | ? | 无配方 |
+| GetRendererData | 见 mcp_map.py --find | ? | 无配方 |
+| GetRendererSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetScriptStackInputValues | 见 mcp_map.py --find | ? | 无配方 |
+| GetScriptStackTopology | 见 mcp_map.py --find | ? | 无配方 |
+| GetStackInputData | 见 mcp_map.py --find | ? | 无配方 |
+| GetStackInputSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetStackInputTopology | 见 mcp_map.py --find | ? | 无配方 |
+| GetStackIssues | 见 mcp_map.py --find | ? | 无配方 |
+| GetSystemCompileState | 见 mcp_map.py --find | ? | 无配方 |
+| GetSystemData | 见 mcp_map.py --find | ? | 无配方 |
+| GetSystemDependencies | 见 mcp_map.py --find | ? | 无配方 |
+| GetSystemSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetSystemSummary | 见 mcp_map.py --find | ? | 无配方 |
+| GetUserVariables | 见 mcp_map.py --find | ? | 无配方 |
+| GetVariable | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveEmitter | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveModule | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveRenderer | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveSetParameterEntry | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveUserVariables | 见 mcp_map.py --find | ? | 无配方 |
+| SetEmitterData | 见 mcp_map.py --find | ? | 无配方 |
+| SetModuleEnabled | 见 mcp_map.py --find | ? | 无配方 |
+| SetRendererData | 见 mcp_map.py --find | ? | 无配方 |
+| SetStackInputData | 见 mcp_map.py --find | ? | 无配方 |
+| SetSystem | 见 mcp_map.py --find | ? | 无配方 |
+| SetSystemData | 见 mcp_map.py --find | ? | 无配方 |
+| SetVariable | 见 mcp_map.py --find | ? | 无配方 |
+| UEnum_Info | 见 mcp_map.py --find | ? | 无配方 |
 
 ## PCGToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddCommentBox | see mcp_map.py --find | ? | no recipe |
-| AddNode | see mcp_map.py --find | ? | no recipe |
-| AddSubgraphNode | see mcp_map.py --find | ? | no recipe |
-| ConnectNodePins | see mcp_map.py --find | ? | no recipe |
-| CreateGraph | see mcp_map.py --find | ? | no recipe |
-| DisconnectNodePins | see mcp_map.py --find | ? | no recipe |
-| DrawSpline | see mcp_map.py --find | ? | no recipe |
-| ExecuteGraphInstance | see mcp_map.py --find | ? | no recipe |
-| GetGraphDescription | see mcp_map.py --find | ? | no recipe |
-| GetGraphInstanceParams | see mcp_map.py --find | ? | no recipe |
-| GetGraphSchema | see mcp_map.py --find | ? | no recipe |
-| GetGraphStructure | graph (asset ref) | no | tool-ok |
-| GetNativeNodeSchema | see mcp_map.py --find | ? | no recipe |
-| GetNodeDataView | see mcp_map.py --find | ? | no recipe |
-| GetNodeInfo | see mcp_map.py --find | ? | no recipe |
-| ListAvailableSubgraphs | see mcp_map.py --find | ? | no recipe |
-| ListGraphInstances | see mcp_map.py --find | ? | no recipe |
-| ListNativeNodes | see mcp_map.py --find | ? | no recipe |
-| RemoveCommentBox | see mcp_map.py --find | ? | no recipe |
-| RemoveGraphParams | see mcp_map.py --find | ? | no recipe |
-| RemoveNode | see mcp_map.py --find | ? | no recipe |
-| RepositionNode | see mcp_map.py --find | ? | no recipe |
-| ResetGraphInstanceParams | see mcp_map.py --find | ? | no recipe |
-| RunPCGInstantGraph | see mcp_map.py --find | ? | no recipe |
-| SetGraphDescription | see mcp_map.py --find | ? | no recipe |
-| SetGraphInstanceParams | see mcp_map.py --find | ? | no recipe |
-| SetGraphParams | see mcp_map.py --find | ? | no recipe |
-| SetNodeComment | see mcp_map.py --find | ? | no recipe |
-| SpawnGraphInstance | see mcp_map.py --find | ? | no recipe |
-| UpdateCommentBox | see mcp_map.py --find | ? | no recipe |
-| UpdateNode | see mcp_map.py --find | ? | no recipe |
+| AddCommentBox | 见 mcp_map.py --find | ? | 无配方 |
+| AddNode | 见 mcp_map.py --find | ? | 无配方 |
+| AddSubgraphNode | 见 mcp_map.py --find | ? | 无配方 |
+| ConnectNodePins | 见 mcp_map.py --find | ? | 无配方 |
+| CreateGraph | 见 mcp_map.py --find | ? | 无配方 |
+| DisconnectNodePins | 见 mcp_map.py --find | ? | 无配方 |
+| DrawSpline | 见 mcp_map.py --find | ? | 无配方 |
+| ExecuteGraphInstance | 见 mcp_map.py --find | ? | 无配方 |
+| GetGraphDescription | 见 mcp_map.py --find | ? | 无配方 |
+| GetGraphInstanceParams | 见 mcp_map.py --find | ? | 无配方 |
+| GetGraphSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetGraphStructure | graph (asset ref) | 否 | 已验证 |
+| GetNativeNodeSchema | 见 mcp_map.py --find | ? | 无配方 |
+| GetNodeDataView | 见 mcp_map.py --find | ? | 无配方 |
+| GetNodeInfo | 见 mcp_map.py --find | ? | 无配方 |
+| ListAvailableSubgraphs | 见 mcp_map.py --find | ? | 无配方 |
+| ListGraphInstances | 见 mcp_map.py --find | ? | 无配方 |
+| ListNativeNodes | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveCommentBox | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveGraphParams | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveNode | 见 mcp_map.py --find | ? | 无配方 |
+| RepositionNode | 见 mcp_map.py --find | ? | 无配方 |
+| ResetGraphInstanceParams | 见 mcp_map.py --find | ? | 无配方 |
+| RunPCGInstantGraph | 见 mcp_map.py --find | ? | 无配方 |
+| SetGraphDescription | 见 mcp_map.py --find | ? | 无配方 |
+| SetGraphInstanceParams | 见 mcp_map.py --find | ? | 无配方 |
+| SetGraphParams | 见 mcp_map.py --find | ? | 无配方 |
+| SetNodeComment | 见 mcp_map.py --find | ? | 无配方 |
+| SpawnGraphInstance | 见 mcp_map.py --find | ? | 无配方 |
+| UpdateCommentBox | 见 mcp_map.py --find | ? | 无配方 |
+| UpdateNode | 见 mcp_map.py --find | ? | 无配方 |
 
 ## PhysicsToolsets
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddBody | see mcp_map.py --find | ? | no recipe |
-| AddConstraint | see mcp_map.py --find | ? | no recipe |
-| CreateFromMesh | see mcp_map.py --find | ? | no recipe |
-| GetBodyMassScale | see mcp_map.py --find | ? | no recipe |
-| GetBodyNames | see mcp_map.py --find | ? | no recipe |
-| GetBodyPhysicsMode | see mcp_map.py --find | ? | no recipe |
-| GetBodyShapes | see mcp_map.py --find | ? | no recipe |
-| GetConstraints | see mcp_map.py --find | ? | no recipe |
-| RemoveBody | see mcp_map.py --find | ? | no recipe |
-| RemoveConstraint | see mcp_map.py --find | ? | no recipe |
-| RemoveShape | see mcp_map.py --find | ? | no recipe |
-| SetBodyMassScale | see mcp_map.py --find | ? | no recipe |
-| SetBodyPhysicsMode | see mcp_map.py --find | ? | no recipe |
-| SetBox | see mcp_map.py --find | ? | no recipe |
-| SetCapsule | see mcp_map.py --find | ? | no recipe |
-| SetConstraintLimits | see mcp_map.py --find | ? | no recipe |
-| SetSphere | see mcp_map.py --find | ? | no recipe |
+| AddBody | 见 mcp_map.py --find | ? | 无配方 |
+| AddConstraint | 见 mcp_map.py --find | ? | 无配方 |
+| CreateFromMesh | 见 mcp_map.py --find | ? | 无配方 |
+| GetBodyMassScale | 见 mcp_map.py --find | ? | 无配方 |
+| GetBodyNames | 见 mcp_map.py --find | ? | 无配方 |
+| GetBodyPhysicsMode | 见 mcp_map.py --find | ? | 无配方 |
+| GetBodyShapes | 见 mcp_map.py --find | ? | 无配方 |
+| GetConstraints | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveBody | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveConstraint | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveShape | 见 mcp_map.py --find | ? | 无配方 |
+| SetBodyMassScale | 见 mcp_map.py --find | ? | 无配方 |
+| SetBodyPhysicsMode | 见 mcp_map.py --find | ? | 无配方 |
+| SetBox | 见 mcp_map.py --find | ? | 无配方 |
+| SetCapsule | 见 mcp_map.py --find | ? | 无配方 |
+| SetConstraintLimits | 见 mcp_map.py --find | ? | 无配方 |
+| SetSphere | 见 mcp_map.py --find | ? | 无配方 |
 
 ## SceneCaptureToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| Capture | see mcp_map.py --find | ? | no recipe |
-| CaptureActiveEditorView | see mcp_map.py --find | ? | no recipe |
-| CaptureGameViewport | see mcp_map.py --find | ? | no recipe |
-| DescribeMode | see mcp_map.py --find | ? | no recipe |
-| GetActiveEditorView | see mcp_map.py --find | ? | no recipe |
-| ListModes | see mcp_map.py --find | ? | no recipe |
-| ListViews | see mcp_map.py --find | ? | no recipe |
-| ListWorlds | see mcp_map.py --find | ? | no recipe |
+| Capture | 见 mcp_map.py --find | ? | 无配方 |
+| CaptureActiveEditorView | 见 mcp_map.py --find | ? | 无配方 |
+| CaptureGameViewport | 见 mcp_map.py --find | ? | 无配方 |
+| DescribeMode | 见 mcp_map.py --find | ? | 无配方 |
+| GetActiveEditorView | 见 mcp_map.py --find | ? | 无配方 |
+| ListModes | 见 mcp_map.py --find | ? | 无配方 |
+| ListViews | 见 mcp_map.py --find | ? | 无配方 |
+| ListWorlds | 见 mcp_map.py --find | ? | 无配方 |
 
 ## SpatialProfilerToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AcquireSource | see mcp_map.py --find | ? | no recipe |
-| ClearSamples | see mcp_map.py --find | ? | no recipe |
-| GetMetricHotspots | see mcp_map.py --find | ? | no recipe |
-| GetMetricStats | see mcp_map.py --find | ? | no recipe |
-| GetMonitorPerformanceEnabled | see mcp_map.py --find | ? | no recipe |
-| GetSamplingStatus | see mcp_map.py --find | ? | no recipe |
-| ListClients | see mcp_map.py --find | ? | no recipe |
-| ListMetrics | see mcp_map.py --find | ? | no recipe |
-| ListSources | see mcp_map.py --find | ? | no recipe |
-| OpenProfiler | see mcp_map.py --find | ? | no recipe |
-| ReleaseSource | see mcp_map.py --find | ? | no recipe |
-| RevealMetric | see mcp_map.py --find | ? | no recipe |
-| SetEnabledMetrics | see mcp_map.py --find | ? | no recipe |
-| StartSampling | see mcp_map.py --find | ? | no recipe |
-| StopSampling | see mcp_map.py --find | ? | no recipe |
+| AcquireSource | 见 mcp_map.py --find | ? | 无配方 |
+| ClearSamples | 见 mcp_map.py --find | ? | 无配方 |
+| GetMetricHotspots | 见 mcp_map.py --find | ? | 无配方 |
+| GetMetricStats | 见 mcp_map.py --find | ? | 无配方 |
+| GetMonitorPerformanceEnabled | 见 mcp_map.py --find | ? | 无配方 |
+| GetSamplingStatus | 见 mcp_map.py --find | ? | 无配方 |
+| ListClients | 见 mcp_map.py --find | ? | 无配方 |
+| ListMetrics | 见 mcp_map.py --find | ? | 无配方 |
+| ListSources | 见 mcp_map.py --find | ? | 无配方 |
+| OpenProfiler | 见 mcp_map.py --find | ? | 无配方 |
+| ReleaseSource | 见 mcp_map.py --find | ? | 无配方 |
+| RevealMetric | 见 mcp_map.py --find | ? | 无配方 |
+| SetEnabledMetrics | 见 mcp_map.py --find | ? | 无配方 |
+| StartSampling | 见 mcp_map.py --find | ? | 无配方 |
+| StopSampling | 见 mcp_map.py --find | ? | 无配方 |
 
 ## ToolsetRegistry
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| CreateSkill | see mcp_map.py --find | ? | no recipe |
-| GetSkills | see mcp_map.py --find | ? | no recipe |
-| ListSkills | see mcp_map.py --find | ? | no recipe |
-| UpdateSkill | see mcp_map.py --find | ? | no recipe |
+| CreateSkill | 见 mcp_map.py --find | ? | 无配方 |
+| GetSkills | 见 mcp_map.py --find | ? | 无配方 |
+| ListSkills | 见 mcp_map.py --find | ? | 无配方 |
+| UpdateSkill | 见 mcp_map.py --find | ? | 无配方 |
 
 ## UMGToolSet
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddUIComponent | see mcp_map.py --find | ? | no recipe |
-| AddWidget | see mcp_map.py --find | ? | no recipe |
-| ClearWidgetLifetimeLog | see mcp_map.py --find | ? | no recipe |
-| CompileWidgetBlueprint | see mcp_map.py --find | ? | no recipe |
-| CreateWidgetBlueprint | see mcp_map.py --find | ? | no recipe |
-| GetContainerWidgetNavigationDoc | see mcp_map.py --find | ? | no recipe |
-| GetNamedSlots | see mcp_map.py --find | ? | no recipe |
-| GetWidgetClassInfo | see mcp_map.py --find | ? | no recipe |
-| GetWidgetLifetimeEvents | see mcp_map.py --find | ? | no recipe |
-| GetWidgetLifetimeLogStatus | see mcp_map.py --find | ? | no recipe |
-| GetWidgets | see mcp_map.py --find | ? | no recipe |
-| ListWidgetBlueprints | see mcp_map.py --find | ? | no recipe |
-| ListWidgetClasses | see mcp_map.py --find | ? | no recipe |
-| MoveUIComponent | see mcp_map.py --find | ? | no recipe |
-| MoveWidget | see mcp_map.py --find | ? | no recipe |
-| RemoveUIComponent | see mcp_map.py --find | ? | no recipe |
-| RemoveWidget | see mcp_map.py --find | ? | no recipe |
-| RenameWidget | see mcp_map.py --find | ? | no recipe |
-| ReplaceWidgetWithChild | see mcp_map.py --find | ? | no recipe |
-| ReplaceWidgetWithNamedSlot | see mcp_map.py --find | ? | no recipe |
-| ReplaceWidgetWithTemplate | see mcp_map.py --find | ? | no recipe |
-| SetNamedSlotContent | see mcp_map.py --find | ? | no recipe |
-| ShowWidgetLifetimeLogWindow | see mcp_map.py --find | ? | no recipe |
-| StartWidgetLifetimeLogging | see mcp_map.py --find | ? | no recipe |
-| StopWidgetLifetimeLogging | see mcp_map.py --find | ? | no recipe |
-| WrapWidgets | see mcp_map.py --find | ? | no recipe |
+| AddUIComponent | 见 mcp_map.py --find | ? | 无配方 |
+| AddWidget | 见 mcp_map.py --find | ? | 无配方 |
+| ClearWidgetLifetimeLog | 见 mcp_map.py --find | ? | 无配方 |
+| CompileWidgetBlueprint | 见 mcp_map.py --find | ? | 无配方 |
+| CreateWidgetBlueprint | 见 mcp_map.py --find | ? | 无配方 |
+| GetContainerWidgetNavigationDoc | 见 mcp_map.py --find | ? | 无配方 |
+| GetNamedSlots | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetClassInfo | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetLifetimeEvents | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetLifetimeLogStatus | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgets | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetBlueprints | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetClasses | 见 mcp_map.py --find | ? | 无配方 |
+| MoveUIComponent | 见 mcp_map.py --find | ? | 无配方 |
+| MoveWidget | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveUIComponent | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveWidget | 见 mcp_map.py --find | ? | 无配方 |
+| RenameWidget | 见 mcp_map.py --find | ? | 无配方 |
+| ReplaceWidgetWithChild | 见 mcp_map.py --find | ? | 无配方 |
+| ReplaceWidgetWithNamedSlot | 见 mcp_map.py --find | ? | 无配方 |
+| ReplaceWidgetWithTemplate | 见 mcp_map.py --find | ? | 无配方 |
+| SetNamedSlotContent | 见 mcp_map.py --find | ? | 无配方 |
+| ShowWidgetLifetimeLogWindow | 见 mcp_map.py --find | ? | 无配方 |
+| StartWidgetLifetimeLogging | 见 mcp_map.py --find | ? | 无配方 |
+| StopWidgetLifetimeLogging | 见 mcp_map.py --find | ? | 无配方 |
+| WrapWidgets | 见 mcp_map.py --find | ? | 无配方 |
 
 ## ValkyrieFortniteToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddEventBinding | see mcp_map.py --find | ? | no recipe |
-| GetBindingOptions | see mcp_map.py --find | ? | no recipe |
-| GetClassicDeviceOptionValues | see mcp_map.py --find | ? | no recipe |
-| GetClientLogEntries | see mcp_map.py --find | ? | no recipe |
-| GetDeviceProperties | see mcp_map.py --find | ? | no recipe |
-| GetGameState | see mcp_map.py --find | ? | no recipe |
-| GetSessionStatus | see mcp_map.py --find | ? | no recipe |
-| GetVerseOutput | see mcp_map.py --find | ? | no recipe |
-| ListClassicDeviceOptions | see mcp_map.py --find | ? | no recipe |
-| ListClients | see mcp_map.py --find | ? | no recipe |
-| ListDeviceAssets | see mcp_map.py --find | ? | no recipe |
-| ListDeviceProperties | see mcp_map.py --find | ? | no recipe |
-| ListEventBindings | see mcp_map.py --find | ? | no recipe |
-| PlaceDevice | see mcp_map.py --find | ? | no recipe |
-| PushChanges | see mcp_map.py --find | ? | no recipe |
-| RemoveEventBinding | see mcp_map.py --find | ? | no recipe |
-| SetClassicDeviceOption | see mcp_map.py --find | ? | no recipe |
-| SetDeviceProperty | see mcp_map.py --find | ? | no recipe |
-| StartGame | see mcp_map.py --find | ? | no recipe |
-| StartSession | see mcp_map.py --find | ? | no recipe |
-| StopGame | see mcp_map.py --find | ? | no recipe |
-| StopSession | see mcp_map.py --find | ? | no recipe |
+| AddEventBinding | 见 mcp_map.py --find | ? | 无配方 |
+| GetBindingOptions | 见 mcp_map.py --find | ? | 无配方 |
+| GetClassicDeviceOptionValues | 见 mcp_map.py --find | ? | 无配方 |
+| GetClientLogEntries | 见 mcp_map.py --find | ? | 无配方 |
+| GetDeviceProperties | 见 mcp_map.py --find | ? | 无配方 |
+| GetGameState | 见 mcp_map.py --find | ? | 无配方 |
+| GetSessionStatus | 见 mcp_map.py --find | ? | 无配方 |
+| GetVerseOutput | 见 mcp_map.py --find | ? | 无配方 |
+| ListClassicDeviceOptions | 见 mcp_map.py --find | ? | 无配方 |
+| ListClients | 见 mcp_map.py --find | ? | 无配方 |
+| ListDeviceAssets | 见 mcp_map.py --find | ? | 无配方 |
+| ListDeviceProperties | 见 mcp_map.py --find | ? | 无配方 |
+| ListEventBindings | 见 mcp_map.py --find | ? | 无配方 |
+| PlaceDevice | 见 mcp_map.py --find | ? | 无配方 |
+| PushChanges | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveEventBinding | 见 mcp_map.py --find | ? | 无配方 |
+| SetClassicDeviceOption | 见 mcp_map.py --find | ? | 无配方 |
+| SetDeviceProperty | 见 mcp_map.py --find | ? | 无配方 |
+| StartGame | 见 mcp_map.py --find | ? | 无配方 |
+| StartSession | 见 mcp_map.py --find | ? | 无配方 |
+| StopGame | 见 mcp_map.py --find | ? | 无配方 |
+| StopSession | 见 mcp_map.py --find | ? | 无配方 |
 
 ## ValkyrieToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddComponent | see mcp_map.py --find | ? | no recipe |
-| ApplyPrefabEdits | see mcp_map.py --find | ? | no recipe |
-| BreakPrefabInstance | see mcp_map.py --find | ? | no recipe |
-| CreateEntity | see mcp_map.py --find | ? | no recipe |
-| CreatePrefab | see mcp_map.py --find | ? | no recipe |
-| CreatePrefabFromEntities | see mcp_map.py --find | ? | no recipe |
-| DeleteEntity | see mcp_map.py --find | ? | no recipe |
-| EnablePythonForMainProject | see mcp_map.py --find | ? | no recipe |
-| FindEntities | see mcp_map.py --find | ? | no recipe |
-| GetComponentProperty | see mcp_map.py --find | ? | no recipe |
-| GetComponents | see mcp_map.py --find | ? | no recipe |
-| GetEntityTransform | see mcp_map.py --find | ? | no recipe |
-| GetPrefab | see mcp_map.py --find | ? | no recipe |
-| GetPrefabForEntity | see mcp_map.py --find | ? | no recipe |
-| GetPrefabOverrides | see mcp_map.py --find | ? | no recipe |
-| IsPythonReadyForMainProject | see mcp_map.py --find | ? | no recipe |
-| ListComponentClasses | see mcp_map.py --find | ? | no recipe |
-| ListComponentProperties | see mcp_map.py --find | ? | no recipe |
-| ListEntityClasses | see mcp_map.py --find | ? | no recipe |
-| RemoveComponent | see mcp_map.py --find | ? | no recipe |
-| RenameEntity | see mcp_map.py --find | ? | no recipe |
-| ReparentEntity | see mcp_map.py --find | ? | no recipe |
-| ResetPrefabInstance | see mcp_map.py --find | ? | no recipe |
-| SetComponentProperty | see mcp_map.py --find | ? | no recipe |
-| SetEntityTransform | see mcp_map.py --find | ? | no recipe |
+| AddComponent | 见 mcp_map.py --find | ? | 无配方 |
+| ApplyPrefabEdits | 见 mcp_map.py --find | ? | 无配方 |
+| BreakPrefabInstance | 见 mcp_map.py --find | ? | 无配方 |
+| CreateEntity | 见 mcp_map.py --find | ? | 无配方 |
+| CreatePrefab | 见 mcp_map.py --find | ? | 无配方 |
+| CreatePrefabFromEntities | 见 mcp_map.py --find | ? | 无配方 |
+| DeleteEntity | 见 mcp_map.py --find | ? | 无配方 |
+| EnablePythonForMainProject | 见 mcp_map.py --find | ? | 无配方 |
+| FindEntities | 见 mcp_map.py --find | ? | 无配方 |
+| GetComponentProperty | 见 mcp_map.py --find | ? | 无配方 |
+| GetComponents | 见 mcp_map.py --find | ? | 无配方 |
+| GetEntityTransform | 见 mcp_map.py --find | ? | 无配方 |
+| GetPrefab | 见 mcp_map.py --find | ? | 无配方 |
+| GetPrefabForEntity | 见 mcp_map.py --find | ? | 无配方 |
+| GetPrefabOverrides | 见 mcp_map.py --find | ? | 无配方 |
+| IsPythonReadyForMainProject | 见 mcp_map.py --find | ? | 无配方 |
+| ListComponentClasses | 见 mcp_map.py --find | ? | 无配方 |
+| ListComponentProperties | 见 mcp_map.py --find | ? | 无配方 |
+| ListEntityClasses | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveComponent | 见 mcp_map.py --find | ? | 无配方 |
+| RenameEntity | 见 mcp_map.py --find | ? | 无配方 |
+| ReparentEntity | 见 mcp_map.py --find | ? | 无配方 |
+| ResetPrefabInstance | 见 mcp_map.py --find | ? | 无配方 |
+| SetComponentProperty | 见 mcp_map.py --find | ? | 无配方 |
+| SetEntityTransform | 见 mcp_map.py --find | ? | 无配方 |
 
 ## VerseFieldsToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddVerseField | see mcp_map.py --find | ? | no recipe |
-| BindWidgetPropertyToVerseField | see mcp_map.py --find | ? | no recipe |
-| DuplicateVerseField | see mcp_map.py --find | ? | no recipe |
-| EditVerseField | see mcp_map.py --find | ? | no recipe |
-| GetSupportedVerseFieldTypes | see mcp_map.py --find | ? | no recipe |
-| ListVerseFields | see mcp_map.py --find | ? | no recipe |
-| RemoveVerseField | see mcp_map.py --find | ? | no recipe |
+| AddVerseField | 见 mcp_map.py --find | ? | 无配方 |
+| BindWidgetPropertyToVerseField | 见 mcp_map.py --find | ? | 无配方 |
+| DuplicateVerseField | 见 mcp_map.py --find | ? | 无配方 |
+| EditVerseField | 见 mcp_map.py --find | ? | 无配方 |
+| GetSupportedVerseFieldTypes | 见 mcp_map.py --find | ? | 无配方 |
+| ListVerseFields | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveVerseField | 见 mcp_map.py --find | ? | 无配方 |
 
 ## VerseToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| BuildAll | see mcp_map.py --find | ? | no recipe |
-| Copy | see mcp_map.py --find | ? | no recipe |
-| CreateDirectory | see mcp_map.py --find | ? | no recipe |
-| Delete | see mcp_map.py --find | ? | no recipe |
-| FileTree | see mcp_map.py --find | ? | no recipe |
-| Grep | see mcp_map.py --find | ? | no recipe |
-| ListFiles | see mcp_map.py --find | ? | no recipe |
-| Move | see mcp_map.py --find | ? | no recipe |
-| ReadFile | see mcp_map.py --find | ? | no recipe |
-| Replace | see mcp_map.py --find | ? | no recipe |
-| WriteFile | see mcp_map.py --find | ? | no recipe |
+| BuildAll | 见 mcp_map.py --find | ? | 无配方 |
+| Copy | 见 mcp_map.py --find | ? | 无配方 |
+| CreateDirectory | 见 mcp_map.py --find | ? | 无配方 |
+| Delete | 见 mcp_map.py --find | ? | 无配方 |
+| FileTree | 见 mcp_map.py --find | ? | 无配方 |
+| Grep | 见 mcp_map.py --find | ? | 无配方 |
+| ListFiles | 见 mcp_map.py --find | ? | 无配方 |
+| Move | 见 mcp_map.py --find | ? | 无配方 |
+| ReadFile | 见 mcp_map.py --find | ? | 无配方 |
+| Replace | 见 mcp_map.py --find | ? | 无配方 |
+| WriteFile | 见 mcp_map.py --find | ? | 无配方 |
 
 ## WidgetAnimationToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| AddWidgetToAnimation | see mcp_map.py --find | ? | no recipe |
-| CreateWidgetAnimation | see mcp_map.py --find | ? | no recipe |
-| FindWidgetAnimation | see mcp_map.py --find | ? | no recipe |
-| GetWidgetAnimationBindings | see mcp_map.py --find | ? | no recipe |
-| ListWidgetAnimations | see mcp_map.py --find | ? | no recipe |
-| RemoveWidgetAnimation | see mcp_map.py --find | ? | no recipe |
-| RemoveWidgetBinding | see mcp_map.py --find | ? | no recipe |
-| RenameWidgetAnimation | see mcp_map.py --find | ? | no recipe |
-| SetWidgetAnimationDisplayLabel | see mcp_map.py --find | ? | no recipe |
-| SetWidgetAnimationLength | see mcp_map.py --find | ? | no recipe |
+| AddWidgetToAnimation | 见 mcp_map.py --find | ? | 无配方 |
+| CreateWidgetAnimation | 见 mcp_map.py --find | ? | 无配方 |
+| FindWidgetAnimation | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetAnimationBindings | 见 mcp_map.py --find | ? | 无配方 |
+| ListWidgetAnimations | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveWidgetAnimation | 见 mcp_map.py --find | ? | 无配方 |
+| RemoveWidgetBinding | 见 mcp_map.py --find | ? | 无配方 |
+| RenameWidgetAnimation | 见 mcp_map.py --find | ? | 无配方 |
+| SetWidgetAnimationDisplayLabel | 见 mcp_map.py --find | ? | 无配方 |
+| SetWidgetAnimationLength | 见 mcp_map.py --find | ? | 无配方 |
 
 ## WidgetStaticAnalysisToolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| DescribeWidget | see mcp_map.py --find | ? | no recipe |
-| GetViewModelConnectionMap | see mcp_map.py --find | ? | no recipe |
-| GetWidgetConnectionMap | see mcp_map.py --find | ? | no recipe |
-| GetWidgetTreeDepth | see mcp_map.py --find | ? | no recipe |
-| TraceWidgetPropertyOverrides | see mcp_map.py --find | ? | no recipe |
+| DescribeWidget | 见 mcp_map.py --find | ? | 无配方 |
+| GetViewModelConnectionMap | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetConnectionMap | 见 mcp_map.py --find | ? | 无配方 |
+| GetWidgetTreeDepth | 见 mcp_map.py --find | ? | 无配方 |
+| TraceWidgetPropertyOverrides | 见 mcp_map.py --find | ? | 无配方 |
 
 ## animation_toolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| add_actors | see mcp_map.py --find | ? | no recipe |
-| add_actors_by_name | see mcp_map.py --find | ? | no recipe |
-| add_actors_to_binding | see mcp_map.py --find | ? | no recipe |
-| add_binding_to_folder | see mcp_map.py --find | ? | no recipe |
-| add_event_repeater_section | see mcp_map.py --find | ? | no recipe |
-| add_event_trigger_section | see mcp_map.py --find | ? | no recipe |
-| add_key_bool | see mcp_map.py --find | ? | no recipe |
-| add_key_float | see mcp_map.py --find | ? | no recipe |
-| add_key_integer | see mcp_map.py --find | ? | no recipe |
-| add_key_string | see mcp_map.py --find | ? | no recipe |
-| add_layer_from_selection | see mcp_map.py --find | ? | no recipe |
-| add_marked_frame | see mcp_map.py --find | ? | no recipe |
-| add_root_folder | see mcp_map.py --find | ? | no recipe |
-| add_section | see mcp_map.py --find | ? | no recipe |
-| add_spawnable_from_class | see mcp_map.py --find | ? | no recipe |
-| add_spawnable_from_instance | see mcp_map.py --find | ? | no recipe |
-| add_track_to_binding | see mcp_map.py --find | ? | no recipe |
-| add_track_to_folder | see mcp_map.py --find | ? | no recipe |
-| add_track_to_sequence | see mcp_map.py --find | ? | no recipe |
-| bake_channel_keys | see mcp_map.py --find | ? | no recipe |
-| bake_space | see mcp_map.py --find | ? | no recipe |
-| bake_to_control_rig | see mcp_map.py --find | ? | no recipe |
-| bake_transform | see mcp_map.py --find | ? | no recipe |
-| blend_values_on_selected | see mcp_map.py --find | ? | no recipe |
-| clear_section_condition | see mcp_map.py --find | ? | no recipe |
-| clear_selection | see mcp_map.py --find | ? | no recipe |
-| clear_track_condition | see mcp_map.py --find | ? | no recipe |
-| clear_track_row_condition | see mcp_map.py --find | ? | no recipe |
-| close_curve_editor | see mcp_map.py --find | ? | no recipe |
-| close_sequence | see mcp_map.py --find | ? | no recipe |
-| collapse_anim_layers | see mcp_map.py --find | ? | no recipe |
-| convert_to_custom_binding | see mcp_map.py --find | ? | no recipe |
-| convert_to_possessable | see mcp_map.py --find | ? | no recipe |
-| convert_to_spawnable | see mcp_map.py --find | ? | no recipe |
-| copy_bindings | see mcp_map.py --find | ? | no recipe |
-| copy_folders | see mcp_map.py --find | ? | no recipe |
-| copy_sections | see mcp_map.py --find | ? | no recipe |
-| copy_tracks | see mcp_map.py --find | ? | no recipe |
-| create_camera | see mcp_map.py --find | ? | no recipe |
-| create_level_sequence | see mcp_map.py --find | ? | no recipe |
-| curve_editor_empty_selection | see mcp_map.py --find | ? | no recipe |
-| curve_editor_select_keys | see mcp_map.py --find | ? | no recipe |
-| delete_all_marked_frames | see mcp_map.py --find | ? | no recipe |
-| delete_anim_layer | see mcp_map.py --find | ? | no recipe |
-| delete_marked_frame | see mcp_map.py --find | ? | no recipe |
-| delete_space | see mcp_map.py --find | ? | no recipe |
-| duplicate_anim_layer | see mcp_map.py --find | ? | no recipe |
-| empty_selection | see mcp_map.py --find | ? | no recipe |
-| expand_all_outliner_nodes | see mcp_map.py --find | ? | no recipe |
-| export_anim_sequence | see mcp_map.py --find | ? | no recipe |
-| find_binding_by_name | see mcp_map.py --find | ? | no recipe |
-| find_binding_by_tag | see mcp_map.py --find | ? | no recipe |
-| find_bindings_by_tag | see mcp_map.py --find | ? | no recipe |
-| find_marked_frame_by_label | see mcp_map.py --find | ? | no recipe |
-| find_or_create_track | see mcp_map.py --find | ? | no recipe |
-| find_tracks_by_type | see mcp_map.py --find | ? | no recipe |
-| fix_actor_references | see mcp_map.py --find | ? | no recipe |
-| focus_parent_sequence | see mcp_map.py --find | ? | no recipe |
-| focus_sub_sequence | see mcp_map.py --find | ? | no recipe |
-| force_evaluate | see mcp_map.py --find | ? | no recipe |
-| frame_selection | see mcp_map.py --find | ? | no recipe |
-| get_actor_transform_at_frame | see mcp_map.py --find | ? | no recipe |
-| get_all_binding_tags | see mcp_map.py --find | ? | no recipe |
-| get_anim_layers | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_gizmo_scale | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_hide_manips | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_hierarchy | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_local_spaces | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_nulls | see mcp_map.py --find | ? | no recipe |
-| get_anim_mode_only_rig_sel | see mcp_map.py --find | ? | no recipe |
-| get_binding_id | see mcp_map.py --find | ? | no recipe |
-| get_binding_name | see mcp_map.py --find | ? | no recipe |
-| get_binding_tags | see mcp_map.py --find | ? | no recipe |
-| get_bindings | see mcp_map.py --find | ? | no recipe |
-| get_bool | see mcp_map.py --find | ? | no recipe |
-| get_bound_objects | see mcp_map.py --find | ? | no recipe |
-| get_channel_names | see mcp_map.py --find | ? | no recipe |
-| get_child_possessables | see mcp_map.py --find | ? | no recipe |
-| get_clock_source | see mcp_map.py --find | ? | no recipe |
-| get_control_rigs | see mcp_map.py --find | ? | no recipe |
-| get_controls_info | see mcp_map.py --find | ? | no recipe |
-| get_controls_mask | see mcp_map.py --find | ? | no recipe |
-| get_current_sequence | see mcp_map.py --find | ? | no recipe |
-| get_curve_editor_selected_keys | see mcp_map.py --find | ? | no recipe |
-| get_custom_binding_objects | see mcp_map.py --find | ? | no recipe |
-| get_custom_binding_type | see mcp_map.py --find | ? | no recipe |
-| get_custom_bindings_of_type | see mcp_map.py --find | ? | no recipe |
-| get_deactivated_nodes | see mcp_map.py --find | ? | no recipe |
-| get_default_value | see mcp_map.py --find | ? | no recipe |
-| get_display_rate | see mcp_map.py --find | ? | no recipe |
-| get_euler_transform | see mcp_map.py --find | ? | no recipe |
-| get_evaluation_type | see mcp_map.py --find | ? | no recipe |
-| get_float | see mcp_map.py --find | ? | no recipe |
-| get_focused_sequence | see mcp_map.py --find | ? | no recipe |
-| get_folder_contents | see mcp_map.py --find | ? | no recipe |
-| get_int | see mcp_map.py --find | ? | no recipe |
-| get_keys | see mcp_map.py --find | ? | no recipe |
-| get_keys_by_index | see mcp_map.py --find | ? | no recipe |
-| get_linked_anim_sequences | see mcp_map.py --find | ? | no recipe |
-| get_linked_level_sequence | see mcp_map.py --find | ? | no recipe |
-| get_locked_nodes | see mcp_map.py --find | ? | no recipe |
-| get_loop_mode | see mcp_map.py --find | ? | no recipe |
-| get_marked_frames | see mcp_map.py --find | ? | no recipe |
-| get_muted_nodes | see mcp_map.py --find | ? | no recipe |
-| get_node_label | see mcp_map.py --find | ? | no recipe |
-| get_outliner_children | see mcp_map.py --find | ? | no recipe |
-| get_outliner_paths | see mcp_map.py --find | ? | no recipe |
-| get_outliner_selection | see mcp_map.py --find | ? | no recipe |
-| get_outliner_tree | see mcp_map.py --find | ? | no recipe |
-| get_pinned_nodes | see mcp_map.py --find | ? | no recipe |
-| get_playback_range | see mcp_map.py --find | ? | no recipe |
-| get_playback_speed | see mcp_map.py --find | ? | no recipe |
-| get_playhead_frame | see mcp_map.py --find | ? | no recipe |
-| get_position | see mcp_map.py --find | ? | no recipe |
-| get_priority_order | see mcp_map.py --find | ? | no recipe |
-| get_root_folders | see mcp_map.py --find | ? | no recipe |
-| get_rotator | see mcp_map.py --find | ? | no recipe |
-| get_scale | see mcp_map.py --find | ? | no recipe |
-| get_section_blend_type | see mcp_map.py --find | ? | no recipe |
-| get_section_completion_mode | see mcp_map.py --find | ? | no recipe |
-| get_section_condition | see mcp_map.py --find | ? | no recipe |
-| get_section_ease_in | see mcp_map.py --find | ? | no recipe |
-| get_section_ease_out | see mcp_map.py --find | ? | no recipe |
-| get_section_post_roll_frames | see mcp_map.py --find | ? | no recipe |
-| get_section_pre_roll_frames | see mcp_map.py --find | ? | no recipe |
-| get_section_properties | see mcp_map.py --find | ? | no recipe |
-| get_section_range | see mcp_map.py --find | ? | no recipe |
-| get_section_row_index | see mcp_map.py --find | ? | no recipe |
-| get_section_to_key | see mcp_map.py --find | ? | no recipe |
-| get_sections | see mcp_map.py --find | ? | no recipe |
-| get_sections_for_nodes | see mcp_map.py --find | ? | no recipe |
-| get_selected_bindings | see mcp_map.py --find | ? | no recipe |
-| get_selected_channels | see mcp_map.py --find | ? | no recipe |
-| get_selected_controls | see mcp_map.py --find | ? | no recipe |
-| get_selected_folders | see mcp_map.py --find | ? | no recipe |
-| get_selected_key_channels | see mcp_map.py --find | ? | no recipe |
-| get_selected_sections | see mcp_map.py --find | ? | no recipe |
-| get_selected_tracks | see mcp_map.py --find | ? | no recipe |
-| get_selection_range | see mcp_map.py --find | ? | no recipe |
-| get_sequence_lock_state | see mcp_map.py --find | ? | no recipe |
-| get_soloed_nodes | see mcp_map.py --find | ? | no recipe |
-| get_sub_sequence_hierarchy | see mcp_map.py --find | ? | no recipe |
-| get_tick_resolution | see mcp_map.py --find | ? | no recipe |
-| get_track_condition | see mcp_map.py --find | ? | no recipe |
-| get_track_display_name | see mcp_map.py --find | ? | no recipe |
-| get_track_filter_names | see mcp_map.py --find | ? | no recipe |
-| get_track_row_condition | see mcp_map.py --find | ? | no recipe |
-| get_tracks_on_binding | see mcp_map.py --find | ? | no recipe |
-| get_tracks_on_sequence | see mcp_map.py --find | ? | no recipe |
-| get_transform | see mcp_map.py --find | ? | no recipe |
-| get_vector2d | see mcp_map.py --find | ? | no recipe |
-| get_view_range | see mcp_map.py --find | ? | no recipe |
-| get_work_range | see mcp_map.py --find | ? | no recipe |
-| get_world_transform | see mcp_map.py --find | ? | no recipe |
-| has_section_end_frame | see mcp_map.py --find | ? | no recipe |
-| has_section_start_frame | see mcp_map.py --find | ? | no recipe |
-| hide_all_controls | see mcp_map.py --find | ? | no recipe |
-| import_fbx | see mcp_map.py --find | ? | no recipe |
-| import_fbx_to_rig | see mcp_map.py --find | ? | no recipe |
-| is_camera_cut_locked | see mcp_map.py --find | ? | no recipe |
-| is_curve_editor_open | see mcp_map.py --find | ? | no recipe |
-| is_curve_shown | see mcp_map.py --find | ? | no recipe |
-| is_fk_control_rig | see mcp_map.py --find | ? | no recipe |
-| is_layered_control_rig | see mcp_map.py --find | ? | no recipe |
-| is_node_expanded | see mcp_map.py --find | ? | no recipe |
-| is_node_expanded_by_path | see mcp_map.py --find | ? | no recipe |
-| is_playback_range_locked | see mcp_map.py --find | ? | no recipe |
-| is_playing | see mcp_map.py --find | ? | no recipe |
-| is_sequence_locked | see mcp_map.py --find | ? | no recipe |
-| is_track_filter_active | see mcp_map.py --find | ? | no recipe |
-| key_controls | see mcp_map.py --find | ? | no recipe |
-| key_controls_at_frames | see mcp_map.py --find | ? | no recipe |
-| link_anim_sequence | see mcp_map.py --find | ? | no recipe |
-| load_anim_into_rig | see mcp_map.py --find | ? | no recipe |
-| merge_anim_layers | see mcp_map.py --find | ? | no recipe |
-| mirror_selected_controls | see mcp_map.py --find | ? | no recipe |
-| move_space | see mcp_map.py --find | ? | no recipe |
-| open_curve_editor | see mcp_map.py --find | ? | no recipe |
-| open_sequence | see mcp_map.py --find | ? | no recipe |
-| paste_bindings | see mcp_map.py --find | ? | no recipe |
-| paste_folders | see mcp_map.py --find | ? | no recipe |
-| paste_sections | see mcp_map.py --find | ? | no recipe |
-| paste_tracks | see mcp_map.py --find | ? | no recipe |
-| pause | see mcp_map.py --find | ? | no recipe |
-| play | see mcp_map.py --find | ? | no recipe |
-| play_to | see mcp_map.py --find | ? | no recipe |
-| rebind_component | see mcp_map.py --find | ? | no recipe |
-| refresh_sequence | see mcp_map.py --find | ? | no recipe |
-| remove_actors_from_binding | see mcp_map.py --find | ? | no recipe |
-| remove_all_bindings | see mcp_map.py --find | ? | no recipe |
-| remove_binding | see mcp_map.py --find | ? | no recipe |
-| remove_binding_tag | see mcp_map.py --find | ? | no recipe |
-| remove_invalid_bindings | see mcp_map.py --find | ? | no recipe |
-| remove_key_at_frame | see mcp_map.py --find | ? | no recipe |
-| remove_root_folder | see mcp_map.py --find | ? | no recipe |
-| remove_section | see mcp_map.py --find | ? | no recipe |
-| remove_track | see mcp_map.py --find | ? | no recipe |
-| remove_track_from_sequence | see mcp_map.py --find | ? | no recipe |
-| reorder_anim_layers | see mcp_map.py --find | ? | no recipe |
-| replace_binding_with_actors | see mcp_map.py --find | ? | no recipe |
-| restore_pre_animated_state | see mcp_map.py --find | ? | no recipe |
-| save_default_spawnable_state | see mcp_map.py --find | ? | no recipe |
-| select_bindings | see mcp_map.py --find | ? | no recipe |
-| select_channels | see mcp_map.py --find | ? | no recipe |
-| select_control | see mcp_map.py --find | ? | no recipe |
-| select_folders | see mcp_map.py --find | ? | no recipe |
-| select_mirrored_controls | see mcp_map.py --find | ? | no recipe |
-| select_sections | see mcp_map.py --find | ? | no recipe |
-| select_tracks | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_gizmo_scale | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_hide_manips | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_hierarchy | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_local_spaces | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_nulls | see mcp_map.py --find | ? | no recipe |
-| set_anim_mode_only_rig_sel | see mcp_map.py --find | ? | no recipe |
-| set_binding_name | see mcp_map.py --find | ? | no recipe |
-| set_bool | see mcp_map.py --find | ? | no recipe |
-| set_byte_track_enum | see mcp_map.py --find | ? | no recipe |
-| set_camera_cut_binding | see mcp_map.py --find | ? | no recipe |
-| set_camera_lock | see mcp_map.py --find | ? | no recipe |
-| set_clock_source | see mcp_map.py --find | ? | no recipe |
-| set_controls_mask | see mcp_map.py --find | ? | no recipe |
-| set_default_value | see mcp_map.py --find | ? | no recipe |
-| set_display_rate | see mcp_map.py --find | ? | no recipe |
-| set_euler_transform | see mcp_map.py --find | ? | no recipe |
-| set_evaluation_type | see mcp_map.py --find | ? | no recipe |
-| set_float | see mcp_map.py --find | ? | no recipe |
-| set_int | see mcp_map.py --find | ? | no recipe |
-| set_layered_mode | see mcp_map.py --find | ? | no recipe |
-| set_loop_mode | see mcp_map.py --find | ? | no recipe |
-| set_node_deactivated | see mcp_map.py --find | ? | no recipe |
-| set_node_expanded | see mcp_map.py --find | ? | no recipe |
-| set_node_locked | see mcp_map.py --find | ? | no recipe |
-| set_node_muted | see mcp_map.py --find | ? | no recipe |
-| set_node_pinned | see mcp_map.py --find | ? | no recipe |
-| set_node_solo | see mcp_map.py --find | ? | no recipe |
-| set_nodes_expanded_by_path | see mcp_map.py --find | ? | no recipe |
-| set_outliner_selection | see mcp_map.py --find | ? | no recipe |
-| set_playback_range | see mcp_map.py --find | ? | no recipe |
-| set_playback_range_locked | see mcp_map.py --find | ? | no recipe |
-| set_playback_speed | see mcp_map.py --find | ? | no recipe |
-| set_playhead_frame | see mcp_map.py --find | ? | no recipe |
-| set_position | see mcp_map.py --find | ? | no recipe |
-| set_priority_order | see mcp_map.py --find | ? | no recipe |
-| set_property_name_and_path | see mcp_map.py --find | ? | no recipe |
-| set_rotator | see mcp_map.py --find | ? | no recipe |
-| set_scale | see mcp_map.py --find | ? | no recipe |
-| set_section_animation | see mcp_map.py --find | ? | no recipe |
-| set_section_blend_type | see mcp_map.py --find | ? | no recipe |
-| set_section_completion_mode | see mcp_map.py --find | ? | no recipe |
-| set_section_condition | see mcp_map.py --find | ? | no recipe |
-| set_section_ease_in | see mcp_map.py --find | ? | no recipe |
-| set_section_ease_out | see mcp_map.py --find | ? | no recipe |
-| set_section_end_bounded | see mcp_map.py --find | ? | no recipe |
-| set_section_post_roll_frames | see mcp_map.py --find | ? | no recipe |
-| set_section_pre_roll_frames | see mcp_map.py --find | ? | no recipe |
-| set_section_range | see mcp_map.py --find | ? | no recipe |
-| set_section_row_index | see mcp_map.py --find | ? | no recipe |
-| set_section_start_bounded | see mcp_map.py --find | ? | no recipe |
-| set_selection_range | see mcp_map.py --find | ? | no recipe |
-| set_sequence_locked | see mcp_map.py --find | ? | no recipe |
-| set_space | see mcp_map.py --find | ? | no recipe |
-| set_tick_resolution | see mcp_map.py --find | ? | no recipe |
-| set_track_condition | see mcp_map.py --find | ? | no recipe |
-| set_track_display_name | see mcp_map.py --find | ? | no recipe |
-| set_track_filter_active | see mcp_map.py --find | ? | no recipe |
-| set_track_row_condition | see mcp_map.py --find | ? | no recipe |
-| set_transform | see mcp_map.py --find | ? | no recipe |
-| set_vector2d | see mcp_map.py --find | ? | no recipe |
-| set_view_range | see mcp_map.py --find | ? | no recipe |
-| set_work_range | see mcp_map.py --find | ? | no recipe |
-| set_world_transform | see mcp_map.py --find | ? | no recipe |
-| show_all_controls | see mcp_map.py --find | ? | no recipe |
-| show_curve | see mcp_map.py --find | ? | no recipe |
-| snap_control_rig | see mcp_map.py --find | ? | no recipe |
-| tag_binding | see mcp_map.py --find | ? | no recipe |
-| tween_control_rig | see mcp_map.py --find | ? | no recipe |
-| untag_binding | see mcp_map.py --find | ? | no recipe |
-| zero_transforms | see mcp_map.py --find | ? | no recipe |
+| add_actors | 见 mcp_map.py --find | ? | 无配方 |
+| add_actors_by_name | 见 mcp_map.py --find | ? | 无配方 |
+| add_actors_to_binding | 见 mcp_map.py --find | ? | 无配方 |
+| add_binding_to_folder | 见 mcp_map.py --find | ? | 无配方 |
+| add_event_repeater_section | 见 mcp_map.py --find | ? | 无配方 |
+| add_event_trigger_section | 见 mcp_map.py --find | ? | 无配方 |
+| add_key_bool | 见 mcp_map.py --find | ? | 无配方 |
+| add_key_float | 见 mcp_map.py --find | ? | 无配方 |
+| add_key_integer | 见 mcp_map.py --find | ? | 无配方 |
+| add_key_string | 见 mcp_map.py --find | ? | 无配方 |
+| add_layer_from_selection | 见 mcp_map.py --find | ? | 无配方 |
+| add_marked_frame | 见 mcp_map.py --find | ? | 无配方 |
+| add_root_folder | 见 mcp_map.py --find | ? | 无配方 |
+| add_section | 见 mcp_map.py --find | ? | 无配方 |
+| add_spawnable_from_class | 见 mcp_map.py --find | ? | 无配方 |
+| add_spawnable_from_instance | 见 mcp_map.py --find | ? | 无配方 |
+| add_track_to_binding | 见 mcp_map.py --find | ? | 无配方 |
+| add_track_to_folder | 见 mcp_map.py --find | ? | 无配方 |
+| add_track_to_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| bake_channel_keys | 见 mcp_map.py --find | ? | 无配方 |
+| bake_space | 见 mcp_map.py --find | ? | 无配方 |
+| bake_to_control_rig | 见 mcp_map.py --find | ? | 无配方 |
+| bake_transform | 见 mcp_map.py --find | ? | 无配方 |
+| blend_values_on_selected | 见 mcp_map.py --find | ? | 无配方 |
+| clear_section_condition | 见 mcp_map.py --find | ? | 无配方 |
+| clear_selection | 见 mcp_map.py --find | ? | 无配方 |
+| clear_track_condition | 见 mcp_map.py --find | ? | 无配方 |
+| clear_track_row_condition | 见 mcp_map.py --find | ? | 无配方 |
+| close_curve_editor | 见 mcp_map.py --find | ? | 无配方 |
+| close_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| collapse_anim_layers | 见 mcp_map.py --find | ? | 无配方 |
+| convert_to_custom_binding | 见 mcp_map.py --find | ? | 无配方 |
+| convert_to_possessable | 见 mcp_map.py --find | ? | 无配方 |
+| convert_to_spawnable | 见 mcp_map.py --find | ? | 无配方 |
+| copy_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| copy_folders | 见 mcp_map.py --find | ? | 无配方 |
+| copy_sections | 见 mcp_map.py --find | ? | 无配方 |
+| copy_tracks | 见 mcp_map.py --find | ? | 无配方 |
+| create_camera | 见 mcp_map.py --find | ? | 无配方 |
+| create_level_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| curve_editor_empty_selection | 见 mcp_map.py --find | ? | 无配方 |
+| curve_editor_select_keys | 见 mcp_map.py --find | ? | 无配方 |
+| delete_all_marked_frames | 见 mcp_map.py --find | ? | 无配方 |
+| delete_anim_layer | 见 mcp_map.py --find | ? | 无配方 |
+| delete_marked_frame | 见 mcp_map.py --find | ? | 无配方 |
+| delete_space | 见 mcp_map.py --find | ? | 无配方 |
+| duplicate_anim_layer | 见 mcp_map.py --find | ? | 无配方 |
+| empty_selection | 见 mcp_map.py --find | ? | 无配方 |
+| expand_all_outliner_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| export_anim_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| find_binding_by_name | 见 mcp_map.py --find | ? | 无配方 |
+| find_binding_by_tag | 见 mcp_map.py --find | ? | 无配方 |
+| find_bindings_by_tag | 见 mcp_map.py --find | ? | 无配方 |
+| find_marked_frame_by_label | 见 mcp_map.py --find | ? | 无配方 |
+| find_or_create_track | 见 mcp_map.py --find | ? | 无配方 |
+| find_tracks_by_type | 见 mcp_map.py --find | ? | 无配方 |
+| fix_actor_references | 见 mcp_map.py --find | ? | 无配方 |
+| focus_parent_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| focus_sub_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| force_evaluate | 见 mcp_map.py --find | ? | 无配方 |
+| frame_selection | 见 mcp_map.py --find | ? | 无配方 |
+| get_actor_transform_at_frame | 见 mcp_map.py --find | ? | 无配方 |
+| get_all_binding_tags | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_layers | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_gizmo_scale | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_hide_manips | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_hierarchy | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_local_spaces | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_nulls | 见 mcp_map.py --find | ? | 无配方 |
+| get_anim_mode_only_rig_sel | 见 mcp_map.py --find | ? | 无配方 |
+| get_binding_id | 见 mcp_map.py --find | ? | 无配方 |
+| get_binding_name | 见 mcp_map.py --find | ? | 无配方 |
+| get_binding_tags | 见 mcp_map.py --find | ? | 无配方 |
+| get_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| get_bool | 见 mcp_map.py --find | ? | 无配方 |
+| get_bound_objects | 见 mcp_map.py --find | ? | 无配方 |
+| get_channel_names | 见 mcp_map.py --find | ? | 无配方 |
+| get_child_possessables | 见 mcp_map.py --find | ? | 无配方 |
+| get_clock_source | 见 mcp_map.py --find | ? | 无配方 |
+| get_control_rigs | 见 mcp_map.py --find | ? | 无配方 |
+| get_controls_info | 见 mcp_map.py --find | ? | 无配方 |
+| get_controls_mask | 见 mcp_map.py --find | ? | 无配方 |
+| get_current_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| get_curve_editor_selected_keys | 见 mcp_map.py --find | ? | 无配方 |
+| get_custom_binding_objects | 见 mcp_map.py --find | ? | 无配方 |
+| get_custom_binding_type | 见 mcp_map.py --find | ? | 无配方 |
+| get_custom_bindings_of_type | 见 mcp_map.py --find | ? | 无配方 |
+| get_deactivated_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_default_value | 见 mcp_map.py --find | ? | 无配方 |
+| get_display_rate | 见 mcp_map.py --find | ? | 无配方 |
+| get_euler_transform | 见 mcp_map.py --find | ? | 无配方 |
+| get_evaluation_type | 见 mcp_map.py --find | ? | 无配方 |
+| get_float | 见 mcp_map.py --find | ? | 无配方 |
+| get_focused_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| get_folder_contents | 见 mcp_map.py --find | ? | 无配方 |
+| get_int | 见 mcp_map.py --find | ? | 无配方 |
+| get_keys | 见 mcp_map.py --find | ? | 无配方 |
+| get_keys_by_index | 见 mcp_map.py --find | ? | 无配方 |
+| get_linked_anim_sequences | 见 mcp_map.py --find | ? | 无配方 |
+| get_linked_level_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| get_locked_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_loop_mode | 见 mcp_map.py --find | ? | 无配方 |
+| get_marked_frames | 见 mcp_map.py --find | ? | 无配方 |
+| get_muted_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_node_label | 见 mcp_map.py --find | ? | 无配方 |
+| get_outliner_children | 见 mcp_map.py --find | ? | 无配方 |
+| get_outliner_paths | 见 mcp_map.py --find | ? | 无配方 |
+| get_outliner_selection | 见 mcp_map.py --find | ? | 无配方 |
+| get_outliner_tree | 见 mcp_map.py --find | ? | 无配方 |
+| get_pinned_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_playback_range | 见 mcp_map.py --find | ? | 无配方 |
+| get_playback_speed | 见 mcp_map.py --find | ? | 无配方 |
+| get_playhead_frame | 见 mcp_map.py --find | ? | 无配方 |
+| get_position | 见 mcp_map.py --find | ? | 无配方 |
+| get_priority_order | 见 mcp_map.py --find | ? | 无配方 |
+| get_root_folders | 见 mcp_map.py --find | ? | 无配方 |
+| get_rotator | 见 mcp_map.py --find | ? | 无配方 |
+| get_scale | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_blend_type | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_completion_mode | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_condition | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_ease_in | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_ease_out | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_post_roll_frames | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_pre_roll_frames | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_properties | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_range | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_row_index | 见 mcp_map.py --find | ? | 无配方 |
+| get_section_to_key | 见 mcp_map.py --find | ? | 无配方 |
+| get_sections | 见 mcp_map.py --find | ? | 无配方 |
+| get_sections_for_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_channels | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_controls | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_folders | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_key_channels | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_sections | 见 mcp_map.py --find | ? | 无配方 |
+| get_selected_tracks | 见 mcp_map.py --find | ? | 无配方 |
+| get_selection_range | 见 mcp_map.py --find | ? | 无配方 |
+| get_sequence_lock_state | 见 mcp_map.py --find | ? | 无配方 |
+| get_soloed_nodes | 见 mcp_map.py --find | ? | 无配方 |
+| get_sub_sequence_hierarchy | 见 mcp_map.py --find | ? | 无配方 |
+| get_tick_resolution | 见 mcp_map.py --find | ? | 无配方 |
+| get_track_condition | 见 mcp_map.py --find | ? | 无配方 |
+| get_track_display_name | 见 mcp_map.py --find | ? | 无配方 |
+| get_track_filter_names | 见 mcp_map.py --find | ? | 无配方 |
+| get_track_row_condition | 见 mcp_map.py --find | ? | 无配方 |
+| get_tracks_on_binding | 见 mcp_map.py --find | ? | 无配方 |
+| get_tracks_on_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| get_transform | 见 mcp_map.py --find | ? | 无配方 |
+| get_vector2d | 见 mcp_map.py --find | ? | 无配方 |
+| get_view_range | 见 mcp_map.py --find | ? | 无配方 |
+| get_work_range | 见 mcp_map.py --find | ? | 无配方 |
+| get_world_transform | 见 mcp_map.py --find | ? | 无配方 |
+| has_section_end_frame | 见 mcp_map.py --find | ? | 无配方 |
+| has_section_start_frame | 见 mcp_map.py --find | ? | 无配方 |
+| hide_all_controls | 见 mcp_map.py --find | ? | 无配方 |
+| import_fbx | 见 mcp_map.py --find | ? | 无配方 |
+| import_fbx_to_rig | 见 mcp_map.py --find | ? | 无配方 |
+| is_camera_cut_locked | 见 mcp_map.py --find | ? | 无配方 |
+| is_curve_editor_open | 见 mcp_map.py --find | ? | 无配方 |
+| is_curve_shown | 见 mcp_map.py --find | ? | 无配方 |
+| is_fk_control_rig | 见 mcp_map.py --find | ? | 无配方 |
+| is_layered_control_rig | 见 mcp_map.py --find | ? | 无配方 |
+| is_node_expanded | 见 mcp_map.py --find | ? | 无配方 |
+| is_node_expanded_by_path | 见 mcp_map.py --find | ? | 无配方 |
+| is_playback_range_locked | 见 mcp_map.py --find | ? | 无配方 |
+| is_playing | 见 mcp_map.py --find | ? | 无配方 |
+| is_sequence_locked | 见 mcp_map.py --find | ? | 无配方 |
+| is_track_filter_active | 见 mcp_map.py --find | ? | 无配方 |
+| key_controls | 见 mcp_map.py --find | ? | 无配方 |
+| key_controls_at_frames | 见 mcp_map.py --find | ? | 无配方 |
+| link_anim_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| load_anim_into_rig | 见 mcp_map.py --find | ? | 无配方 |
+| merge_anim_layers | 见 mcp_map.py --find | ? | 无配方 |
+| mirror_selected_controls | 见 mcp_map.py --find | ? | 无配方 |
+| move_space | 见 mcp_map.py --find | ? | 无配方 |
+| open_curve_editor | 见 mcp_map.py --find | ? | 无配方 |
+| open_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| paste_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| paste_folders | 见 mcp_map.py --find | ? | 无配方 |
+| paste_sections | 见 mcp_map.py --find | ? | 无配方 |
+| paste_tracks | 见 mcp_map.py --find | ? | 无配方 |
+| pause | 见 mcp_map.py --find | ? | 无配方 |
+| play | 见 mcp_map.py --find | ? | 无配方 |
+| play_to | 见 mcp_map.py --find | ? | 无配方 |
+| rebind_component | 见 mcp_map.py --find | ? | 无配方 |
+| refresh_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| remove_actors_from_binding | 见 mcp_map.py --find | ? | 无配方 |
+| remove_all_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| remove_binding | 见 mcp_map.py --find | ? | 无配方 |
+| remove_binding_tag | 见 mcp_map.py --find | ? | 无配方 |
+| remove_invalid_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| remove_key_at_frame | 见 mcp_map.py --find | ? | 无配方 |
+| remove_root_folder | 见 mcp_map.py --find | ? | 无配方 |
+| remove_section | 见 mcp_map.py --find | ? | 无配方 |
+| remove_track | 见 mcp_map.py --find | ? | 无配方 |
+| remove_track_from_sequence | 见 mcp_map.py --find | ? | 无配方 |
+| reorder_anim_layers | 见 mcp_map.py --find | ? | 无配方 |
+| replace_binding_with_actors | 见 mcp_map.py --find | ? | 无配方 |
+| restore_pre_animated_state | 见 mcp_map.py --find | ? | 无配方 |
+| save_default_spawnable_state | 见 mcp_map.py --find | ? | 无配方 |
+| select_bindings | 见 mcp_map.py --find | ? | 无配方 |
+| select_channels | 见 mcp_map.py --find | ? | 无配方 |
+| select_control | 见 mcp_map.py --find | ? | 无配方 |
+| select_folders | 见 mcp_map.py --find | ? | 无配方 |
+| select_mirrored_controls | 见 mcp_map.py --find | ? | 无配方 |
+| select_sections | 见 mcp_map.py --find | ? | 无配方 |
+| select_tracks | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_gizmo_scale | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_hide_manips | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_hierarchy | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_local_spaces | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_nulls | 见 mcp_map.py --find | ? | 无配方 |
+| set_anim_mode_only_rig_sel | 见 mcp_map.py --find | ? | 无配方 |
+| set_binding_name | 见 mcp_map.py --find | ? | 无配方 |
+| set_bool | 见 mcp_map.py --find | ? | 无配方 |
+| set_byte_track_enum | 见 mcp_map.py --find | ? | 无配方 |
+| set_camera_cut_binding | 见 mcp_map.py --find | ? | 无配方 |
+| set_camera_lock | 见 mcp_map.py --find | ? | 无配方 |
+| set_clock_source | 见 mcp_map.py --find | ? | 无配方 |
+| set_controls_mask | 见 mcp_map.py --find | ? | 无配方 |
+| set_default_value | 见 mcp_map.py --find | ? | 无配方 |
+| set_display_rate | 见 mcp_map.py --find | ? | 无配方 |
+| set_euler_transform | 见 mcp_map.py --find | ? | 无配方 |
+| set_evaluation_type | 见 mcp_map.py --find | ? | 无配方 |
+| set_float | 见 mcp_map.py --find | ? | 无配方 |
+| set_int | 见 mcp_map.py --find | ? | 无配方 |
+| set_layered_mode | 见 mcp_map.py --find | ? | 无配方 |
+| set_loop_mode | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_deactivated | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_expanded | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_locked | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_muted | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_pinned | 见 mcp_map.py --find | ? | 无配方 |
+| set_node_solo | 见 mcp_map.py --find | ? | 无配方 |
+| set_nodes_expanded_by_path | 见 mcp_map.py --find | ? | 无配方 |
+| set_outliner_selection | 见 mcp_map.py --find | ? | 无配方 |
+| set_playback_range | 见 mcp_map.py --find | ? | 无配方 |
+| set_playback_range_locked | 见 mcp_map.py --find | ? | 无配方 |
+| set_playback_speed | 见 mcp_map.py --find | ? | 无配方 |
+| set_playhead_frame | 见 mcp_map.py --find | ? | 无配方 |
+| set_position | 见 mcp_map.py --find | ? | 无配方 |
+| set_priority_order | 见 mcp_map.py --find | ? | 无配方 |
+| set_property_name_and_path | 见 mcp_map.py --find | ? | 无配方 |
+| set_rotator | 见 mcp_map.py --find | ? | 无配方 |
+| set_scale | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_animation | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_blend_type | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_completion_mode | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_condition | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_ease_in | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_ease_out | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_end_bounded | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_post_roll_frames | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_pre_roll_frames | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_range | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_row_index | 见 mcp_map.py --find | ? | 无配方 |
+| set_section_start_bounded | 见 mcp_map.py --find | ? | 无配方 |
+| set_selection_range | 见 mcp_map.py --find | ? | 无配方 |
+| set_sequence_locked | 见 mcp_map.py --find | ? | 无配方 |
+| set_space | 见 mcp_map.py --find | ? | 无配方 |
+| set_tick_resolution | 见 mcp_map.py --find | ? | 无配方 |
+| set_track_condition | 见 mcp_map.py --find | ? | 无配方 |
+| set_track_display_name | 见 mcp_map.py --find | ? | 无配方 |
+| set_track_filter_active | 见 mcp_map.py --find | ? | 无配方 |
+| set_track_row_condition | 见 mcp_map.py --find | ? | 无配方 |
+| set_transform | 见 mcp_map.py --find | ? | 无配方 |
+| set_vector2d | 见 mcp_map.py --find | ? | 无配方 |
+| set_view_range | 见 mcp_map.py --find | ? | 无配方 |
+| set_work_range | 见 mcp_map.py --find | ? | 无配方 |
+| set_world_transform | 见 mcp_map.py --find | ? | 无配方 |
+| show_all_controls | 见 mcp_map.py --find | ? | 无配方 |
+| show_curve | 见 mcp_map.py --find | ? | 无配方 |
+| snap_control_rig | 见 mcp_map.py --find | ? | 无配方 |
+| tag_binding | 见 mcp_map.py --find | ? | 无配方 |
+| tween_control_rig | 见 mcp_map.py --find | ? | 无配方 |
+| untag_binding | 见 mcp_map.py --find | ? | 无配方 |
+| zero_transforms | 见 mcp_map.py --find | ? | 无配方 |
 
 ## editor_toolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| execute_python | see mcp_map.py --find | ? | no recipe |
-| execute_tool_script | see mcp_map.py --find | ? | no recipe |
-| get_execution_environment | see mcp_map.py --find | ? | no recipe |
-| get_symbol | see mcp_map.py --find | ? | no recipe |
-| grep_stubs | see mcp_map.py --find | ? | no recipe |
-| read_me | see mcp_map.py --find | ? | no recipe |
-| search_symbols | see mcp_map.py --find | ? | no recipe |
+| execute_python | 见 mcp_map.py --find | ? | 无配方 |
+| execute_tool_script | 见 mcp_map.py --find | ? | 无配方 |
+| get_execution_environment | 见 mcp_map.py --find | ? | 无配方 |
+| get_symbol | 见 mcp_map.py --find | ? | 无配方 |
+| grep_stubs | 见 mcp_map.py --find | ? | 无配方 |
+| read_me | 见 mcp_map.py --find | ? | 无配方 |
+| search_symbols | 见 mcp_map.py --find | ? | 无配方 |
 
 ## geometry_toolset
 
-| Tool | Parameters | Writes | Status |
+| 工具 | 参数 | 写入 | 状态 |
 |---|---|---|---|
-| append_box | see mcp_map.py --find | ? | no recipe |
-| append_cone | see mcp_map.py --find | ? | no recipe |
-| append_cylinder | see mcp_map.py --find | ? | no recipe |
-| append_disc | see mcp_map.py --find | ? | no recipe |
-| append_sphere | see mcp_map.py --find | ? | no recipe |
-| append_torus | see mcp_map.py --find | ? | no recipe |
+| append_box | 见 mcp_map.py --find | ? | 无配方 |
+| append_cone | 见 mcp_map.py --find | ? | 无配方 |
+| append_cylinder | 见 mcp_map.py --find | ? | 无配方 |
+| append_disc | 见 mcp_map.py --find | ? | 无配方 |
+| append_sphere | 见 mcp_map.py --find | ? | 无配方 |
+| append_torus | 见 mcp_map.py --find | ? | 无配方 |

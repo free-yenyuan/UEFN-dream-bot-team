@@ -1,9 +1,9 @@
 {
-  "title": "Dream Bot Team for UEFN: the manual",
-  "intro": "A team of AI agents for your UEFN maps, a console to watch them work, and a kit that learns from every map you build. Start with the 15-minute quick start, or jump to the chapter you need.",
+  "title": "Dream Bot Team for UEFN：使用手册",
+  "intro": "为你的 UEFN 地图服务的 AI 智能体团队，一个可以观察它们工作的控制台，以及一套会从每张地图中学习的工具包。先从 15 分钟快速开始，或直接跳到需要的章节。",
   "parts": [
     {
-      "title": "Part 1 · Start here",
+      "title": "第一部分 · 从这里开始",
       "chapters": [
         "welcome",
         "how-the-kit-thinks",
@@ -14,7 +14,7 @@
       ]
     },
     {
-      "title": "Part 2 · Use it every day",
+      "title": "第二部分 · 日常使用",
       "chapters": [
         "your-team",
         "daily-work",
@@ -31,14 +31,14 @@
       ]
     },
     {
-      "title": "Part 3 · When something is wrong",
+      "title": "第三部分 · 出问题时",
       "chapters": [
         "troubleshooting",
         "faq"
       ]
     },
     {
-      "title": "Part 4 · Reference",
+      "title": "第四部分 · 参考资料",
       "chapters": [
         "mcp-tool-reference",
         "glossary",
@@ -47,108 +47,126 @@
     }
   ],
   "summaries": {
-    "welcome": "What the kit is, what it does for you, what it does not do.",
-    "quick-start": "From zero to a first working session.",
-    "commands": "Every custom command of the kit, what it does and when to use it.",
-    "your-team": "The 35 agents, the model each one runs on, and when to call them.",
-    "the-console": "The pages of the local console, one by one (the Docs page has tabs).",
-    "skills-and-lessons": "How the kit learns from your maps and what you approve.",
-    "community": "Share a lesson, get everyone's: how it works and what stays private.",
-    "troubleshooting": "Updates, the doctor, and the most common problems.",
-    "install": "Everything the quick start leaves out: plugins, upgrades, updating a project safely.",
-    "daily-work": "Calling agents, the plan-first flow, the base rules and what runs after a playtest.",
-    "skill-catalog": "Every skill, what it does and when it is used.",
-    "faq": "Short answers to the questions people ask first.",
-    "glossary": "The words this manual uses.",
-    "about": "Who made the kit, how to follow along, the license.",
-    "mcp-engine": "Mapping everything UEFN's MCP offers, and noticing what Epic adds.",
-    "mcp-tool-reference": "Every tool the kit knows, by toolset, with its parameters and how far it is proven.",
-    "epic-ai-megajam": "How the kit helps in the 2026 Epic AI MegaJam and what we added for it.",
-    "uefn-map-project": "A map project: what the kit installs and the documents it produces.",
-    "fab-product-project": "A Fab product: why the kit installs nothing, and the planned documents.",
-    "from-idea-to-game": "The path of a new game: /spec, /game-plan, /task-list, /consistency, /environment, the Docs page tabs and the pilot demo.",
-    "the-second-brain": "One shared wiki that remembers for every project: what it holds, how to turn it on, how the helpers use it, the free checks."
+    "welcome": "这套工具包是什么、能为你做什么、不做什么。",
+    "how-the-kit-thinks": "工具包的设计原则：计划优先、双重评审、门禁与安全更新。",
+    "quick-start": "从零开始到第一次正常工作会话。",
+    "commands": "工具包的每一个自定义命令、作用和适用时机。",
+    "your-team": "35 个智能体、各自使用的模型以及何时调用。",
+    "the-console": "本地控制台逐页说明（文档页包含多个标签页）。",
+    "skills-and-lessons": "工具包如何从你的地图中学习，以及需要你批准什么。",
+    "community": "分享一条经验、获得大家的经验：如何工作，以及哪些内容保持私密。",
+    "troubleshooting": "更新、健康检查，以及最常见的问题。",
+    "install": "快速开始没有展开的全部内容：插件、升级、安全更新项目。",
+    "daily-work": "调用智能体、计划优先流程、基础规则以及试玩后自动运行的内容。",
+    "skill-catalog": "每一个技能的作用和适用场景。",
+    "faq": "大家最先问到的问题的简短回答。",
+    "glossary": "本手册使用的术语。",
+    "about": "工具包作者、如何关注进展和许可证。",
+    "mcp-engine": "映射 UEFN MCP 提供的一切，并发现 Epic 新增的内容。",
+    "spending-fewer-tokens-with-mcp": "安全集合、脚本库和过滤规则如何缩小 MCP 回复并节省 Token。",
+    "mcp-tool-reference": "工具包了解的全部工具，按工具集列出参数与验证进度。",
+    "epic-ai-megajam": "工具包在 2026 Epic AI MegaJam 中如何提供帮助，以及为此增加的内容。",
+    "uefn-map-project": "地图项目：工具包安装什么，以及会生成哪些文档。",
+    "fab-product-project": "Fab 产品：为什么工具包不安装任何东西，以及计划提供的文档。",
+    "from-idea-to-game": "新游戏从想法到成品的路径：/spec、/game-plan、/task-list、/consistency、/environment、文档页标签页与试点演示。",
+    "the-second-brain": "一个为所有项目共享记忆的 wiki：保存什么、如何开启、辅助脚本如何使用、免费检查。"
   },
   "seo": {
     "index": [
-      "Dream Bot Team for UEFN: AI agents and MCP tools for Fortnite maps",
-      "Free, open-source manual for Dream Bot Team: a OpenCode kit with AI agents, skills and proven UEFN MCP recipes to build, test and improve Fortnite maps."
+      "Dream Bot Team for UEFN：Fortnite 地图的 AI 智能体与 MCP 工具",
+      "Dream Bot Team 免费开源中文使用手册：一套 OpenCode 工具包，包含 AI 智能体、技能和经过验证的 UEFN MCP 配方，用于构建、测试和改进 Fortnite 地图。"
     ],
     "welcome": [
-      "What is Dream Bot Team? AI agents for UEFN maps",
-      "A team of AI agents for Unreal Editor for Fortnite (UEFN): safe Verse coding, plan-first workflow, two reviewers, and a kit that learns from your maps."
+      "Dream Bot Team 是什么？面向 UEFN 地图的 AI 智能体团队",
+      "面向 Unreal Editor for Fortnite（UEFN）的 AI 智能体团队：安全编写 Verse、计划优先流程、双重评审，以及会从你的地图中学习的工具包，帮助 35 个智能体协作。"
+    ],
+    "how-the-kit-thinks": [
+      "工具包如何思考：UEFN AI 工具包的设计原则",
+      "了解 Dream Bot Team 工具包的设计原则与工作原理：计划优先、双重评审、预算与约束、检查门禁、安全更新，以及为什么这样帮助你把 UEFN 地图做得更好。"
     ],
     "quick-start": [
-      "Quick start: UEFN AI agents with OpenCode in 15 minutes",
-      "Install OpenCode, add the Dream Bot Team kit and run your first working session on a UEFN project in about 15 minutes."
+      "快速开始：15 分钟用 OpenCode 搭建 UEFN AI 智能体",
+      "安装 OpenCode、添加 Dream Bot Team 工具包，并在 UEFN 项目中约 15 分钟内跑通第一次正常工作会话，包含 35 个智能体和 DeepSeek 配置。"
+    ],
+    "commands": [
+      "全部命令：Dream Bot Team 工具包自定义命令参考",
+      "Dream Bot Team 工具包的每一个自定义命令参考：按工作流程分组，说明每条命令做什么、什么时候使用，以及如何从想法一路构建并发布 UEFN 地图。"
+    ],
+    "from-idea-to-game": [
+      "从想法到可玩的游戏：UEFN 新项目完整路径",
+      "UEFN 新游戏在 Dream Bot Team 工具包中的完整路径：/spec、/game-plan、/task-list、/consistency、/environment、文档页标签页、试玩与试点演示逐步说明。"
+    ],
+    "the-second-brain": [
+      "第二大脑：所有项目共享的 UEFN 知识库",
+      "了解第二大脑共享 Obsidian wiki 的用途：它保存哪些可复用机制与经验、如何开启、辅助脚本怎样读写，以及不必消耗 Token 的免费检查。"
     ],
     "install": [
-      "Install the UEFN AI agent kit for OpenCode",
-      "Full installation guide for the Dream Bot Team kit: plugins, upgrades, and how to update a UEFN project safely."
+      "为 OpenCode 安装 UEFN AI 智能体工具包",
+      "Dream Bot Team 工具包完整安装指南：插件、升级，以及如何安全更新 UEFN 项目，包含配置合并、UEFN MCP 与 DeepSeek 设置。"
     ],
     "your-team": [
-      "The AI agents for UEFN and Verse: who does what",
-      "Meet the specialist AI agents for UEFN: which model each one runs on, what each one does, and when to call it."
+      "面向 UEFN 和 Verse 的 AI 智能体：谁负责什么",
+      "认识 35 个面向 UEFN 与 Verse 的专业 AI 智能体：了解每个智能体运行使用的模型、各自负责的范围和工作边界，以及什么时候该调用它们协作完成任务。"
     ],
     "daily-work": [
-      "A working day with AI agents in UEFN: plan, code, review",
-      "How to work with the agents day to day: calling them, the plan-first flow, base rules, and what runs after every playtest."
+      "在 UEFN 中与 AI 智能体一起工作：计划、编码、评审",
+      "日常如何与 AI 智能体协作：怎样用平实语言调用智能体、计划优先的任务流程与基础规则，以及每次试玩结束之后自动运行的检查和文档更新。"
     ],
     "the-console": [
-      "Agent Console: watch AI agents build your UEFN map",
-      "The local Agent Console shows each agent working, the pipeline, token use, MCP activity and the map blueprint, page by page."
+      "Agent Console：观看 AI 智能体构建你的 UEFN 地图",
+      "本地 Agent Console 逐页展示每个智能体的工作状态、流水线、Token 使用、MCP 活动和地图蓝图，全部界面均已中文化。"
     ],
     "skills-and-lessons": [
-      "UEFN skills and lessons: how the AI learns from your maps",
-      "The kit reads your Verse code, devices and documents, proposes lessons for your genre, and only saves what you approve."
+      "UEFN 技能与经验：AI 如何从你的地图中学习",
+      "工具包会读取你的 Verse 代码、关卡设备和项目文档，为你的游戏类型提出可复用经验与蓝图建议，并且只保存经过你明确批准的内容。"
     ],
     "mcp-engine": [
-      "UEFN MCP explained: tools, toolsets and how the kit uses them",
-      "How the kit maps every tool of the UEFN MCP, tests them on a lab island, proves recipes, and notices what Epic adds."
+      "UEFN MCP 详解：工具、工具集以及工具包如何使用",
+      "工具包如何映射 UEFN MCP 的每个工具与工具集，在实验室岛屿中测试并验证配方，以及如何自动发现 Epic 新增、改名或移除的工具。"
     ],
     "spending-fewer-tokens-with-mcp": [
-      "Spending fewer tokens with MCP: scripts, filters and what they saved",
-      "How the kit keeps UEFN MCP answers small with a safe set, scripts and filters, and the measured saving on a live editor in release R16."
+      "减少 MCP Token 消耗：脚本、过滤器与节省效果",
+      "工具包如何通过安全集合、脚本库和过滤规则缩小 UEFN MCP 响应体积，以及在真实编辑器 R16 版本中测得的 Token 节省效果与保留结论。"
     ],
     "mcp-tool-reference": [
-      "UEFN MCP tool reference: every tool and its parameters",
-      "Every UEFN MCP tool the kit knows, grouped by toolset, with its parameters, whether it writes, and how far its recipe is proven."
+      "UEFN MCP 工具参考：全部工具与参数",
+      "工具包了解的全部 UEFN MCP 工具，按工具集分组列出参数、是否需要写入以及配方验证程度，方便智能体安全选择和调用正确的工具。"
     ],
     "skill-catalog": [
-      "Catalog of UEFN AI skills: Verse, devices, UI, Niagara, materials",
-      "Every skill in the kit, what it does and when it is used: Verse, level devices, UI widgets, Niagara, materials, physics and growth."
+      "UEFN AI 技能目录：Verse、设备、UI、Niagara、材质",
+      "工具包中的每一个技能及其作用和使用时机：涵盖 Verse、关卡设备、UI 控件、Niagara、材质、物理、Blender 资产以及地图增长与发布。"
     ],
     "community": [
-      "Share UEFN lessons with the community, privately",
-      "How sharing lessons works, what stays private on your computer, and how you get everyone else's lessons in return."
+      "私密地与社区分享 UEFN 经验",
+      "了解 UEFN 经验分享如何工作、哪些数据始终留在你的电脑上、如何贡献或拒绝分享，以及你如何获得其他创作者分享的经验和配方。"
     ],
     "troubleshooting": [
-      "Troubleshooting the UEFN AI agent kit: updates and the doctor",
-      "Fix the most common problems with the Dream Bot Team kit: updates, the doctor check, OpenCode and UEFN MCP connection issues."
+      "UEFN AI 智能体工具包故障排查：更新与健康检查",
+      "解决 Dream Bot Team 工具包最常见的问题：更新、健康检查、OpenCode 和 UEFN MCP 连接故障，以及控制台和界面语言设置。"
     ],
     "faq": [
-      "FAQ: OpenCode, UEFN MCP and the Dream Bot Team",
-      "Short answers to the questions people ask first about using OpenCode and AI agents with UEFN."
+      "常见问题：OpenCode、UEFN MCP 与 Dream Bot Team",
+      "关于在 UEFN 中使用 OpenCode 和 AI 智能体时大家最先问到的问题的简短回答，包括安装、模型、权限和中文界面。"
     ],
     "glossary": [
-      "Glossary: UEFN, Verse, MCP, agents and skills",
-      "Plain-language definitions of the words used in the manual: UEFN, Verse, MCP, agent, skill, recipe, lesson."
+      "术语表：UEFN、Verse、MCP、智能体与技能",
+      "用平实语言解释本手册使用的核心术语与概念：UEFN、Verse、MCP、智能体、技能、配方、经验、蓝图、第二大脑以及工具包的工作流程和命令。"
     ],
     "about": [
-      "About Dream Bot Team: author, license and updates",
-      "Who made the Dream Bot Team kit for UEFN, how to follow updates, and the MIT license."
+      "关于 Dream Bot Team：作者、许可证与更新",
+      "了解 Dream Bot Team UEFN 工具包作者、如何关注后续更新与社区渠道、项目贡献方式，以及 MIT 许可证赋予你的自由使用和修改权利。"
     ],
     "epic-ai-megajam": [
-      "2026 Epic AI MegaJam: how the Dream Bot Team kit helps",
-      "How the UEFN AI agent kit helps in the 2026 Epic AI MegaJam: idea scoring, dev log, entry check and a countdown in your local time."
+      "2026 Epic AI MegaJam：Dream Bot Team 工具包如何提供帮助",
+      "UEFN AI 智能体工具包如何在 2026 Epic AI MegaJam 中帮助你：创意评分、开发日志、参赛检查以及本地时间倒计时。"
     ],
     "uefn-map-project": [
-      "UEFN map project: files and documents the AI kit creates",
-      "What the Dream Bot Team kit installs in a UEFN map project and the documents it produces: spec, status, roadmap, bugs, code map and logs."
+      "UEFN 地图项目：AI 工具包创建的文件与文档",
+      "Dream Bot Team 工具包在 UEFN 地图项目中安装什么，以及会生成哪些文档：规格、状态、路线图、缺陷、代码地图和日志。"
     ],
     "fab-product-project": [
-      "Fab product project for UEFN: what the AI kit does and does not do",
-      "Why the Dream Bot Team kit installs nothing in a Fab product, what Fab requires of a UEFN upload, and the planned documents for the listing."
+      "UEFN 的 Fab 产品项目：AI 工具包做什么与不做什么",
+      "为什么 Dream Bot Team 工具包不在 Fab 产品中安装任何东西、Fab 对 UEFN 上传的要求，以及为上架准备的计划文档。"
     ]
   }
 }

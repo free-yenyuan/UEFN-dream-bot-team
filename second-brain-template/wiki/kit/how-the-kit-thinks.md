@@ -6,194 +6,194 @@ sources: [docs/manual/how-the-kit-thinks.md]
 type: kit
 status: current
 ---
-# How the kit thinks
+# 工具包如何思考
 
-**Do not make the question better. Make the place around it better.**
+**不要只把问题问得更好。把问题周围的环境变得更好。**
 
-*Hacking*, in its first and best meaning, is making a system better, again and again, until it is quietly perfect. You find the small clever change that makes a whole family of problems disappear. Dream Bot Team is that, aimed at one question:
+*Hacking* 最初也是最好的含义，是不断改进一个系统，直到它安静地趋于完美。你找到一个小而巧妙的改动，让一整类问题消失。Dream Bot Team 就是这样，聚焦于一个问题：
 
-**How can an AI build a real Fortnite map, and be trusted with it?**
+**AI 怎样才能真正构建一张 Fortnite 地图，并让人放心地信任它？**
 
-This page is the whole answer. You can read it in five minutes.
+这一页就是完整答案。五分钟可以读完。
 
 ---
 
-## 1. Four steps, from a wish to a workshop that learns
+## 1. 四个步骤：从愿望到会学习的工坊
 
-Most "self-driving" AI setups hide a secret: **you are the loop.** It writes, you read. It says "done", you check. It breaks something, you explain. Then you type again.
+大多数“自动驾驶”式 AI 配置都藏着一个秘密：**循环就是你。** 它写，你读。它说“完成了”，你检查。它弄坏了东西，你解释。然后你再输入一次。
 
-The kit moves that work, step by step, from you to the system. There are four steps, and each one exists because the one before it breaks in a predictable way.
+工具包一步步把这些工作从你身上转移到系统里。有四个步骤，每一步都因为前一步会出现可预期的问题而存在。
 
-| Step | What it gives | What breaks, so you need the next step |
+| 步骤 | 带来什么 | 哪里会出问题，所以需要下一步 |
 |---|---|---|
-| 1. Prompt | One try: you ask, it answers. You are the whole program | You are the bottleneck: you read, you check, you explain |
-| 2. Loop | Try, check, retry. A test that can fail, written before the work; and feedback that says "I expected this, I saw that, this was already tried" | Every check is right, but the helper has nowhere safe to work and nothing to remember |
-| 3. Harness | The system around the helper. **Hands** (every editor tool), **memory** (plan, notes and decisions are files, plus a **second brain**: one wiki shared by every project, with what worked, the lessons and the kit's own knowledge), **walls** (limits that hold even when the helper is wrong), **shape** (the work as a path with pieces side by side) and **gates** (passed work is frozen; you step in only where undo is impossible) | The same mistake comes back next week |
-| 4. It learns | A mistake becomes a rule, on the right step. What worked is written once in the second brain. The same mistake never comes back | Nothing: this is the step that keeps the other three honest |
+| 1. 提示词 | 一次尝试：你问，它答。你就是整个程序 | 你是瓶颈：你读、你检查、你解释 |
+| 2. 循环 | 尝试、检查、重试。动手前先写一个会失败的测试；反馈会说明“我预期什么、我看到了什么、已经试过什么” | 每次检查都对，但助手没有安全的工作场所，也没有记忆 |
+| 3. 工坊 | 助手周围的系统：**手**（全部编辑器工具）、**记忆**（计划、笔记和决策都是文件，外加**第二大脑**：所有项目共享的一个 wiki，保存有效做法、经验和工具包自身知识）、**墙**（即使助手犯错也能守住的限制）、**形状**（把工作变成路径，各部分并行）和**门禁**（通过的工作会被冻结；只有不可撤销时才需要你介入） | 同样的错误下周又会出现 |
+| 4. 它会学习 | 错误在正确的步骤变成规则；有效做法写一次到第二大脑，同样的错误不再回来 | 没有下一步：这一步让前三个步骤保持诚实 |
 
-Underneath, a person quietly does three jobs that the system should do: *give it a place to work* (the harness), *tell it if it was right* (the loop) and *decide what happens next* (the graph). In the picture the third step holds the place to work and what comes next.
+在底层，一个人默默做着三件本应由系统完成的工作：*给它一个工作场所*（工坊）、*告诉它做得对不对*（循环）、*决定下一步做什么*（图）。在图里，第三步既包含工作场所，也包含下一步。
 
-A wish is "please do not touch that file". A **wall** is a permission the helper does not have. We build walls.
+愿望是“请不要碰那个文件”。**墙**是助手根本没有的权限。我们构建墙。
 
-The check is the strongest idea in the Loop step. Rank every proof by how hard it is to fake: a build that passes and a value read back from the editor are strong; "I am confident" is the weakest. And a check that already passes before the work proves nothing: you must see it fail once. If you cannot say what "green" means, writing that down *is* the spec.
+检查是循环步骤中最强的想法。按“造假难度”给每种证明排序：能通过的构建和从编辑器读回的值很强；“我很确定”最弱。而且在动手前就已经通过的检查什么也证明不了：你必须先看到它失败一次。如果你说不清什么叫“通过”，把它写下来*本身就是规格*。
 
-### Where Dream Bot Team stands, honestly
+### Dream Bot Team 现在处于哪里（诚实版）
 
-- **1. Prompt:** where every map starts, never where it stops. `/spec` turns a plain wish into a spec, and nothing after that depends on you typing again.
-- **2. Loop:** strong on checks (build, read-back from the editor, scans, two reviewers). Growing on feedback: a failure should say what was expected, what was seen and what was already tried, and the same failure twice means stop and ask you.
-- **3. Harness:** strong. Every editor tool is mapped; the plan, notes and decisions are files; nothing is ever deleted; a mailbox separates the planner from the worker; the path from idea to delivery is already a graph with one human gate. Next: more work side by side, and gates sized by the price of undo (see below).
-- **4. It learns:** lessons are proposed, approved by you and kept. Next: each lesson says which step it fixes.
+- **1. 提示词：** 每张地图从这里开始，但绝不在这里停下。`/spec` 把朴素的愿望变成规格，之后不再依赖你继续输入。
+- **2. 循环：** 检查很强（构建、从编辑器读回、扫描、两个评审）。反馈仍在成长：失败应说明预期、实际看到什么以及已经试过什么；同一个失败出现两次就停下来问你。
+- **3. 工坊：** 很强。每个编辑器工具都已映射；计划、笔记和决策都是文件；从不删除任何东西；邮箱把规划者和工作者分开；从创意到交付的路径已经是带一个人工门禁的图。下一步：更多并行工作，以及按撤销代价分级门禁（见下文）。
+- **4. 它会学习：** 经验由系统提出、经你批准后保存。下一步：每条经验说明它修复哪一步。
 
-**A new question changes one try. A better workshop changes every try.**
-
----
-
-## 2. Where it comes from: the Lean UX startup loop
-
-Startups have a problem we know well: nobody knows yet what people really want. Over the years four ideas were stacked on top of each other to deal with that. Each one answers one question, and together they form a loop.
-
-- **Understand (Design Thinking).** Start from a real person and a real pain, before any solution. Ask, watch, write down what hurts. *Who is it for? What bothers them?*
-- **Try small (Lean UX and Lean Startup).** Treat every idea as a guess. Build the smallest thing that can prove it right or wrong (the *minimum viable product*, the MVP), put it in front of real people and look at what they do, not at what they say. Eric Ries called it *build, measure, learn*; Jeff Gothelf and Josh Seiden call it *think, make, check*. If the answer is "no", change direction (a *pivot*) instead of defending the idea.
-- **Short steps (Agile).** Work in short rounds, so something usable always exists and each round is a little better than the last.
-- **Grow (Growth hacking).** When it works, watch how people find it, try it, come back, support it and tell their friends (the "pirate metrics", AARRR), and improve those numbers one at a time.
-
-That is the loop. It is not a straight line: it goes around again, every time with something learned.
-
-### What we did with it
-
-We did not copy a method. For four months we read, studied and compared other projects and methods, tried the ideas on real maps, measured what happened, threw away what did not work and adapted what did. Many pieces come from other people's good work; where we adapted something directly, the third-party notices say so. What is ours is the adaptation: the loop above, rebuilt for one very specific job, **building a Fortnite map with AI and being able to trust it**. Every step of the loop has a tool, a check and a place where you say yes. As far as we know, nothing else puts the whole loop in one place for UEFN maps.
+**一个新问题改变一次尝试。一个更好的工坊改变每次尝试。**
 
 ---
 
-## 3. What the kit gives you, from the idea to the MVP and beyond
+## 2. 它从哪里来：精益 UX 创业循环
 
-| Stage | What the kit does | What you do |
+创业者有一个我们很熟悉的问题：还没人知道用户真正想要什么。多年来，人们把四个想法叠在一起应对它。每个想法回答一个问题，合起来形成一个循环。
+
+- **理解（设计思维）。** 从真实的人和真实的痛点出发，先于任何方案。询问、观察、记录哪里疼。*它是给谁的？什么让他们困扰？*
+- **小步尝试（精益 UX 与精益创业）。** 把每个想法都当作猜测。构建最小的东西来证明对错（*最小可行产品*，MVP），放到真实用户面前，观察他们做什么，而不是听他们说什么。Eric Ries 称之为*构建、测量、学习*；Jeff Gothelf 和 Josh Seiden 称之为*思考、制作、检查*。如果答案是否定的，就改变方向（*转型*）而不是为想法辩护。
+- **短步迭代（敏捷）。** 用短周期工作，让始终有可用的东西存在，每一轮都比上一轮好一点。
+- **增长（增长黑客）。** 有效之后，观察用户如何发现、试用、回来、付费和推荐（“海盗指标”AARRR），然后逐项改善数字。
+
+这就是那个循环。它不是直线：每转一圈都会带着新学到的东西。
+
+### 我们用它做了什么
+
+我们没有照搬一种方法。四个月里，我们阅读、研究并比较了其他项目和方法，把想法放到真实地图上尝试，测量结果，扔掉无效部分，调整有效部分。很多内容来自他人的优秀工作；直接改编之处会在第三方声明中注明。属于我们的是适配：把上面的循环重做成一个非常具体的工作——**用 AI 构建 Fortnite 地图，并且能够信任它**。循环的每一步都有一个工具、一项检查、一个由你说“可以”的地方。据我们所知，还没有其他方案把完整循环集中在一个地方服务于 UEFN 地图。
+
+---
+
+## 3. 工具包为你提供什么：从想法到 MVP，再到更远
+
+| 阶段 | 工具包做什么 | 你做什么 |
 |---|---|---|
-| **1. Idea** (understand) | `/spec` proposes three ideas (or starts from yours), scores them, asks the minimum, writes the loop of the game in five lines and the measurable criteria. Genre lessons from earlier maps, and your second brain if you keep one, shape the questions. | Choose the idea, confirm the genre, one approval |
-| **2. Plan** (try small, on paper) | `/game-plan` writes the principles and the plan, `/task-list` cuts it into small tasks that each carry a check, `/consistency` finds contradictions before any code exists. | One approval |
-| **3. Build** (try small, for real) | One helper writes the code, two try to break it. Every editor tool is mapped and the recipes were proven on a live editor. `/environment` builds the scenery and lists what only a person can do. | Link the few things the tools cannot reach |
-| **4. Play: the MVP** (check) | `/demo` runs the whole path on a pilot game. The playtest checklist comes from your own spec, with a "Break the game" part (nobody in the round, a player who leaves, a tie, the last second). `/delivery` is the last gate. | Play one round, say what you saw, tick the gate yourself |
-| **5. Improve** (short steps, again and again) | `/audit` fixes small bugs alone and brings you the serious ones. The Score page compares the game with its own plan and ends in one honest number, Readiness. `/kit-doctor` checks the five needs of the project. Every mistake becomes a lesson you approve, and what worked goes into the second brain. | Decide on the serious findings, approve the lessons |
-| **6. Grow** | Skills for what comes after launch: analytics, retention and game design, competitors, titles and descriptions, thumbnails, update notes, trailers, a launch plan. The Stats page reads public data once the map is published. A Fab mode checks and documents products you sell. | Publish, and decide what to change next |
+| **1. 创意**（理解） | `/spec` 提出三个创意（或从你的想法开始），评分，只问最少的问题，用五行写出游戏核心循环和可衡量标准。以前地图的类型经验以及你的第二大脑会影响提问。 | 选择创意，确认类型，一次审批 |
+| **2. 计划**（小步尝试，先在纸面上） | `/game-plan` 写原则和计划，`/task-list` 拆成带检查的小任务，`/consistency` 在写代码前发现矛盾。 | 一次审批 |
+| **3. 构建**（小步尝试，真实动手） | 一个助手写代码，两个助手试图破坏它。每个编辑器工具都已映射，配方都在真实编辑器上验证过。`/environment` 构建场景，并列出只有人能做的事。 | 连接少数工具触及不到的东西 |
+| **4. 游玩：MVP**（检查） | `/demo` 在试点游戏上跑完整条路径。试玩清单来自你自己的规格，包含“破坏游戏”部分（回合里没人、玩家离开、平局、最后一秒）。`/delivery` 是最后一道门禁。 | 玩一局，说明你看到了什么，自己勾选门禁 |
+| **5. 改进**（短步迭代，反复进行） | `/audit` 自行修复小缺陷，把严重问题交给你。评分页把游戏和它自己的计划对比，最后给出一个诚实数字：准备度。`/kit-doctor` 检查项目的五个需求。每个错误都会变成由你批准的经验，有效做法进入第二大脑。 | 决定严重发现怎么处理，批准经验 |
+| **6. 增长** | 发布后的技能：分析、留存与游戏设计、竞争对手、标题与描述、缩略图、更新说明、预告片、发布计划。地图发布后，统计页读取公开数据。Fab 模式检查和记录你出售的产品。 | 发布，并决定下一步改什么 |
 
-Steps 1 to 4 are the way to the MVP. Steps 5 and 6 are the loop going around again, as many times as the game deserves.
+第 1 到第 4 步通向 MVP。第 5 和第 6 步是循环再次转动，转多少圈取决于游戏值得多少。
 
-> **This is the first milestone, not the end.** Today the kit takes an idea to a playable MVP and gives you what you need to keep improving it. We do not stop here: every map teaches the kit something, every release says what was really run on a live editor and what was only checked offline, and we keep improving it.
-
----
-
-## 4. The whole idea in one picture
-
-1. **You** bring the dream, the choices and what only a person can do.
-2. **The plan** says what "done" means, written first.
-3. **The team** of 32 helpers does the work, one job each.
-4. **The editor** is the place where every tool is known and every trick was tried for real.
-5. **Proof** comes from the editor: built, read back, checked, played.
-6. **Your yes**: only you tick the box.
-7. **Lessons** are kept for the next map, and the next plan starts from them.
-
-In one sentence: **you say what "done" means, the team builds, the editor proves it, you say yes, and the kit remembers.**
+> **这是第一个里程碑，不是终点。** 今天工具包能把一个想法带到可玩 MVP，并给你继续改进所需的工具。我们不会停在这里：每张地图都会教工具包一点东西，每次发布都会说明哪些真正在真实编辑器上运行过、哪些只是离线检查，我们持续改进它。
 
 ---
 
-## 5. The choices, and why each one is simple
+## 4. 一张图看懂整个理念
 
-Every choice below removes a problem. It does not just manage it.
+1. **你**带来梦想、选择和只有人能做的事。
+2. **计划**先写好，定义什么叫“完成”。
+3. **团队**由 35 个助手组成，各做一件事。
+4. **编辑器**是所有工具都被了解、所有技巧都被真实尝试过的地方。
+5. **证明**来自编辑器：构建、读回、检查、游玩。
+6. **你的同意**：只有你能勾选复选框。
+7. **经验**为下一张地图保留，下一个计划从它们开始。
 
-### "Done" has to be shown, not said
+一句话概括：**你说什么算“完成”，团队构建，编辑器证明，你说可以，工具包记住。**
 
-A helper can say "finished" and be wrong. So nothing counts as done until the editor itself shows it: the code builds, the value is read back, the check finds nothing wrong. The team proposes. The editor decides.
+---
 
-### Whoever builds never checks
+## 5. 这些选择，以及为什么每个都很简单
 
-The helper that writes the work never reviews it. Two others try to find what is wrong with it. Checking is an honest attempt to break the work, not a friendly second look.
+下面每个选择都在消除一个问题，而不只是管理问题。
 
-### You stay in charge, only where it matters
+### “完成”必须展示出来，而不是说出来
 
-The gate depends on **the price of undo**, not on how sure the helper feels. Reading is free. Changing is shown to you. Publishing needs your yes. Deleting never happens: things are parked in a safe folder, and you decide. The table is the rule:
+助手可以说“做完了”却做错。因此只有编辑器本身展示出来才算完成：代码能构建、值能读回、检查没有发现问题。团队提出，编辑器裁决。
 
-| Price of undo | Ship condition | Proof |
+### 构建者从不检查
+
+写工作的助手从不评审它。另外两个助手试图找出问题。检查是诚实地尝试破坏工作，而不是友好的二次确认。
+
+### 你只在真正重要的地方掌权
+
+门禁取决于**撤销的代价**，而不是助手有多自信。读取是免费的。修改会展示给你。发布需要你的同意。删除永不发生：东西会被停放到安全文件夹，由你决定。规则表如下：
+
+| 撤销代价 | 放行条件 | 证明 |
 |---|---|---|
-| One click | green checks are enough | acceptance PASS and read-back of the changed file |
-| Cleanup needed | green checks plus trace and a second opinion | expected / saw / dead ends, frozen artifact hash, independent reviewer PASS |
-| No undo (publish, delete, send, money) | owner decision only | explicit yes recorded in DECISIONS.md or the relay outbox |
+| 一键撤销 | 绿色检查即可 | 验收 PASS 并读回被修改的文件 |
+| 需要清理 | 绿色检查，加上追踪记录和第二意见 | 预期 / 实际 / 死路、冻结产物哈希、独立评审 PASS |
+| 不可撤销（发布、删除、发送、付费） | 仅由负责人决定 | 在 DECISIONS.md 或中继 outbox 中记录的明确同意 |
 
-You are the slowest and most valuable part of the system, so we put you only where a mistake cannot be taken back.
+你是系统中最慢也最有价值的部分，所以我们只把你放在错误无法收回的地方。
 
-### Everything is a file
+### 一切都是文件
 
-The plan, the notes, the checklist, the decisions are plain text files. You can open every one. There is no hidden memory and nothing important lives only in a chat. What the team knows, you can read. What you tick, the team reads.
+计划、笔记、清单、决策都是纯文本文件，你可以打开每一个。没有隐藏记忆，也没有重要内容只存在于聊天中。团队知道的你能读，你勾选的团队能读。
 
-### One mailbox between two places
+### 两个地点之间的一个邮箱
 
-The planner can sit far away. The worker sits next to the editor. Between them is a folder, like a mailbox: one side drops a letter, the other answers. It is the simplest thing that works across a network, a laptop and a phone.
+规划者可以远程工作，工作者在编辑器旁边工作。两者之间是一个文件夹，像邮箱：一边投递信件，另一边回复。这是跨网络、笔记本和手机工作的最简单方式。
 
-### The same mistake never twice
+### 同样的错误绝不出现两次
 
-When something goes wrong, the kit proposes a lesson. You approve it. It stays private by default. A corrected answer helps one run. A corrected system helps every run.
+出问题时，工具包提出一条经验，你批准后保存，默认私密。修正一个答案只能帮助一次运行；修正系统能帮助每次运行。
 
-### The second brain: where the kit keeps what it knows
+### 第二大脑：工具包把知识保存在哪里
 
-Every new chat starts blank. The kit's answer is a **second brain**: one folder of plain text files, outside any project, that the helpers read and also write. The next session, and the next map, start where the last one stopped.
+每个新对话都从空白开始。工具包的答案是**第二大脑**：项目之外的一个纯文本文件夹，助手既读也写。下一次会话、下一张地图都从上一次停下的地方继续。
 
-It holds what worked (a pickup, a round timer, a score panel in Verse), what did not (kept as counter-evidence), the lessons of every map and **the kit's own knowledge**, so the second brain OpenCode reads already knows how the kit works. A hook puts the short cache `wiki/hot.md` in front of the helpers at the start of a session, they read in a fixed order (hot, index, topic, page) and never for a plain coding question, and plain scripts that cost no tokens check every page: broken links, sources edited after they were ingested, and every quoted claim must exist word for word in its source. Those checks prove a page copies its source, not that the source is right, so disagreements are written down instead of smoothed over. It is off until you give it a folder, and the kit works without it. The full story, with the five steps to turn it on and the free checks, is in [[the-second-brain|The second brain]].
+它保存有效做法（Verse 中的拾取物、回合计时器、分数面板）、无效做法（作为反证保留）、每张地图的经验以及**工具包自己的知识**，所以 OpenCode 读取的第二大脑已经知道工具包如何工作。钩子会在会话开始时把短缓存 `wiki/hot.md` 放到助手面前；助手按固定顺序阅读（热缓存、索引、主题、页面），普通编码问题不会读取；不消耗 Token 的普通脚本检查每一页：坏链接、被修改的来源、以及每条引用是否逐字存在于来源中。这些检查证明页面复制了来源，而不是来源正确，因此分歧会被记录下来而不是抹平。没有给它文件夹时它是关闭的，工具包没有它也能工作。完整说明、五步开启方法和免费检查见[[the-second-brain|第二大脑]]。
 
-### The screen is alive
+### 屏幕是活的
 
-A still screen cannot tell you if the system is working or stuck. So the screens *pulse*. Each helper lights up while it works, the arrows breathe, a finished step turns green by itself. You trust what you can see living. The pulse is cheap and gentle: for anyone who asks for less motion, everything that moves stops and only the light stays, and a switch in the header brings the movement back.
-
----
-
-## 6. The way we work
-
-We do not write a giant plan and build for months. We work in short loops on a real map, and let the map teach the kit.
-
-1. **Run it on a real map.** The farm map is our experiment.
-2. **Watch where it hurts.** If the owner cannot tell how to play, the game has a flaw. If the owner reads a word he does not understand, the kit has a flaw.
-3. **Fix the workshop, not the symptom.** The fix becomes a rule, a check or a lesson, so it cannot come back.
-4. **Keep it small.** What no longer earns its place goes away. The best workshop is the smallest one that closes the gap between what you meant and what was proven.
-
-This is *lean*, one level higher. Lean Startup builds, measures and learns on the **product**. Here the same loop runs on the **factory that builds the product**: every map is an experiment on the workshop. From the Toyota line we keep the habit of stopping at the first defect and building quality in, instead of checking at the end. From the hacker world we keep the taste: a good fix is small, clear, and kills a whole family of problems.
-
-A demo is the smallest honest proof: one clean run through every phase, with nothing left for you to repair.
+静止的屏幕无法告诉你系统是在工作还是卡住。所以屏幕会*呼吸*。每个助手工作时点亮，箭头有呼吸感，完成的步骤自动变绿。你能信任自己看到的活系统。动画轻量而温和：想要更少动效的人可以让所有运动停止只保留灯光，顶部开关可以重新开启运动。
 
 ---
 
-### A check that could not look is not a pass
+## 6. 我们的工作方式
 
-Every gate, score and review of the kit has a third answer next to "pass" and "fail": **not assessed**. It means the check could not run (no scan, no input, nothing measures it), and it counts for more than a pass, because a part nobody looked at has not been shown to be good. A skipped step says so in the output, a missing value never becomes the comfortable one, and a claim the kit cannot source is written as a gap and not filled from memory. The same idea is behind "Done is not proof" and "built, not played".
+我们不会写一个巨大的计划然后开发几个月。我们在真实地图上短周期工作，让地图教工具包。
 
-## 7. What we are, and what we are not
+1. **在真实地图上运行它。** 农场地图是我们的实验。
+2. **观察哪里疼。** 如果负责人不知道该怎么玩，游戏有缺陷。如果负责人读到不理解的词，工具包有缺陷。
+3. **修工坊，而不是症状。** 修复会变成规则、检查或经验，确保不会复发。
+4. **保持精简。** 不再有价值的东西会被移除。最好的工坊是能最小化“本意”和“证明”之间差距的那个。
 
-Others took one slice of this idea and went deep: a layer that writes its own skills from real sessions, a method that measures before it simplifies a team of agents, a library of design taste turned into skills. Good work. We learned from all of it.
+这是高一个层级的*精益*。精益创业在**产品**上构建、测量、学习；这里同样的循环运行在**构建产品的工厂**上：每张地图都是对工坊的实验。从丰田生产线我们保留在第一个缺陷处停下的习惯，把质量做进去而不是最后检查。从黑客世界我们保留品味：好的修复小而清晰，能消灭一整类问题。
 
-Dream Bot Team is **the whole loop, in one place, with a person in the loop**: agree what done means, build, prove, ask you, learn. For Fortnite maps.
-
-We are also honest about the limits. It does not yet score itself on a fixed set of tests. Learning needs your approval. Some editor settings cannot be reached by the tools, so a person sets them by hand. Every release says what was really run on a live editor and what was only checked offline.
+演示是最小的诚实证明：每个阶段一次干净的完整运行，不留下需要你修补的东西。
 
 ---
 
-## 8. Where to go next
+### 没能查看的检查不算通过
 
-- **Read the story:** [the manifesto](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/MANIFESTO.md).
-- **Try it in ten minutes:** [[quick-start|quick start]].
-- **From idea to a playable game:** [[from-idea-to-game|the walk-through]].
-- **Watch it work:** [[the-console|the console]].
-- **How it learns:** [[skills-and-lessons|skills and lessons]].
-- **Why a rule exists:** [decision records](https://github.com/mimmo-the-root/UEFN-dream-bot-team/tree/main/docs/adr).
+工具包的每道门禁、评分和评审在“通过”和“失败”之外都有第三个答案：**未评估**。它表示检查没能运行（没有扫描、没有输入、没有东西测量它），而且它比通过更重要，因为没人看过的部分尚未被证明是好的。跳过的步骤会在输出中说明，缺失的值绝不会变成让人安心的那个值，工具包无法溯源的声明会写成一个缺口而不是凭记忆填充。同一个理念也体现在“完成不是证明”和“构建了不等于玩过”。
 
-**This is the first milestone, not the end.** The kit grows with every map, and so do we. We keep improving it.
+## 7. 我们是什么，不是什么
 
-The goal was never a system that does not need you. It is a system that needs you once, at the right place.
+其他人取了其中一个切片并深入：从真实会话中编写自身技能的一层、在简化智能体团队前先测量的方法、把设计品味转化为技能的库。都是好工作，我们从中学到了很多。
 
-*The model brings the intelligence. The workshop brings the structure. Together they build maps you can trust.*
+Dream Bot Team 是**完整闭环，集中在一处，并且有人参与**：约定完成标准、构建、证明、询问你、学习。面向 Fortnite 地图。
+
+我们也诚实面对限制：它还不能在固定测试集上自我评分；学习需要你的批准；有些编辑器设置工具触及不到，需要人工设置；每次发布都会说明哪些真正在真实编辑器上运行过、哪些只做了离线检查。
+
+---
+
+## 8. 接下来去哪里
+
+- **阅读故事：**[宣言](https://github.com/mimmo-the-root/UEFN-dream-bot-team/blob/main/docs/MANIFESTO.md)。
+- **十分钟试用：**[[quick-start|快速开始]]。
+- **从想法到可玩游戏：**[[from-idea-to-game|完整走查]]。
+- **看它工作：**[[the-console|控制台]]。
+- **它如何学习：**[[skills-and-lessons|技能与经验]]。
+- **为什么有某条规则：**[决策记录](https://github.com/mimmo-the-root/UEFN-dream-bot-team/tree/main/docs/adr)。
+
+**这是第一个里程碑，不是终点。** 工具包随着每张地图成长，我们也一样。我们会继续改进它。
+
+目标从来不是不需要你的系统，而是一个只在正确的地方需要你一次的系统。
+
+*模型带来智能，工坊带来结构。两者一起构建你可以信任的地图。*
 
 ## Related articles
-- [[the-second-brain|The second brain]]
-- [[quick-start|Quick start]]
-- [[from-idea-to-game|From an idea to a playable game]]
-- [[the-console|The console]]
-- [[skills-and-lessons|Skills and lessons]]
+- [[the-second-brain|第二大脑]]
+- [[quick-start|快速开始]]
+- [[from-idea-to-game|从想法到可玩的游戏]]
+- [[the-console|控制台]]
+- [[skills-and-lessons|技能与经验]]
 
 ## Sources
-- The kit manual, chapter "How the kit thinks" (docs/manual/how-the-kit-thinks.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "工具包如何思考" (docs/manual/how-the-kit-thinks.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
