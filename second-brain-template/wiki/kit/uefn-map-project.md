@@ -6,46 +6,49 @@ sources: [docs/manual/uefn-map-project.md]
 type: kit
 status: current
 ---
-# A UEFN map project
+# UEFN 地图项目
 
-What the kit puts in a project that is a **map** (an island you will play and publish), and which documents it produces.
+工具包会向一个作为**地图**（你会游玩并发布的岛屿）的项目中放入什么，以及会生成哪些文档。
 
-## Setting it up
+## 初始设置
 
-Open a session from the `Content` folder of the project. If the project has no kit yet, the kit asks whether it is a map or a Fab product. Answer **map** and it shows how many files it would copy, asks for your yes, copies the contents of `project-template/` into `Content/` (never overwriting a file that already exists) and runs the setup steps. The hooks start working from the next session. The manual way is in the *Quick start*.
+从项目的 `Content` 文件夹打开会话。如果项目还没有工具包，工具包会问它是地图还是 Fab 产品。回答**地图**，它会显示将复制多少文件、征求你的同意、把 `project-template/` 的内容复制到 `Content/`（绝不覆盖已存在文件）并运行设置步骤。钩子从下一次会话开始生效。手动方式见[[quick-start|快速开始]]。
 
-## Learning from the map
+## 从地图中学习
 
-The kit reads the Verse code, the documents and the devices at every session start. To do it right now press **Learn from this map** on the Knowledge page: the kit prepares the recipes of your devices and mechanics by itself, and the agent finishes the learning at the end of its next answer (blueprint and how-to lessons). You approve the result in the tab *To approve*.
+工具包在每次会话开始时读取 Verse 代码、文档和设备。如果想立即执行，在知识页按**从本地图学习**：工具包会自行准备设备与机制配方，智能体在下一条回答末尾完成学习（蓝图与操作经验）。你在“待批准”标签页批准结果。
 
-## What is in the project
+## 项目里有什么
 
-| Where | What |
+| 位置 | 内容 |
 |---|---|
-| `AGENTS.md` | The project's identity and the rules the agents follow. |
-| `.opencode/` | Commands (`/verse-check`, `/handoff`, `/devlog`, `/jam-check`, `/concept-card` and more) and the pre-approved safe commands. |
-| `Claude/hooks/` | The scripts and the console pages. Updated by the kit itself. |
-| `Claude/docs/` | The project's own documents, listed below. This is YOUR data: the kit never overwrites it. |
-| `Claude/logs/` | Logs: Verse changes, build errors, console events. |
+| `AGENTS.md` | 项目身份以及智能体遵循的规则。 |
+| `.opencode/` | 命令（`/verse-check`、`/handoff`、`/devlog`、`/jam-check`、`/concept-card` 等）和预先批准的安全命令。 |
+| `Claude/hooks/` | 脚本和控制台页面，由工具包自行更新。 |
+| `Claude/docs/` | 项目自己的文档，列在下方。这是**你的数据**：工具包绝不覆盖。 |
+| `Claude/logs/` | 日志：Verse 改动、构建错误、控制台事件。 |
 
-## The documents the kit produces
+## 工具包生成的文档
 
-- **`SPEC.md`**: what the map is and how it works.
-- **`ROADMAP.md`** and **`STATUS.md`**: the plan and where you are in it.
-- **`BUGS.md`**: known problems, with the resolved ones condensed.
-- **`RETENTION-NOTES.md`**, **`RELEASE-READINESS.md`**, **`TEST-PLAN.md`**, **`DESIGN-SYSTEM.md`**, **`DEPENDENCY-MAP.md`**: filled in as the work needs them.
-- **`map/`**: a map of your Verse code and devices that the agents read instead of the whole project.
-- **`HANDOFF.md`**: written by `/handoff` for the next session.
-- **`concept-card.md`** and **`devlog.md`**: written by `/concept-card` and `/devlog`, mostly useful for a jam.
-- **`archive/`**: old status entries and old header history moved out of the files agents read.
+- **`SPEC.md`**：地图是什么以及如何运作。
+- **`ROADMAP.md`** 和 **`STATUS.md`**：计划以及当前进度。
+- **`BUGS.md`**：已知问题，已解决项会压缩保留。
+- **`RETENTION-NOTES.md`**、**`RELEASE-READINESS.md`**、**`TEST-PLAN.md`**、**`DESIGN-SYSTEM.md`**、**`DEPENDENCY-MAP.md`**：按工作需要填写。
+- **`map/`**：Verse 代码与设备地图，智能体读取它而不是整个项目。
+- **`HANDOFF.md`**：由 `/handoff` 为下一次会话编写。
+- **`concept-card.md`** 和 **`devlog.md`**：由 `/concept-card` 和 `/devlog` 编写，主要用于 Game Jam。
+- **`archive/`**：从智能体读取的文件中移出的旧状态条目和旧头注释历史。
 
-## The Verse files
+## Verse 文件
 
-Every Verse file starts with its name, an English summary that is always up to date, and the real date and version. No change history lives in the file: each change is one line in `Claude/logs/verse-changes.jsonl`.
+每个 Verse 文件开头都有文件名、始终保持更新的英文摘要、真实日期和版本。文件里不保存修改历史：每次修改是一行记录，写入 `Claude/logs/verse-changes.jsonl`。
 
-## Why the kit lives inside the project
+## 为什么工具包放在项目里
 
-`Content` is the folder UEFN syncs, so documents and logs travel with the project when you change computer. A map is yours to publish, so having the kit's files in it is harmless. That is exactly what is NOT true for a Fab product: see the next chapter.
+`Content` 是 UEFN 同步的文件夹，所以更换电脑时文档和日志会随项目一起走。地图由你发布，把工具包文件放进去没有危害。Fab 产品恰好相反：见下一章。
+
+## Related articles
+- [[quick-start|快速开始]]
 
 ## Sources
-- The kit manual, chapter "A UEFN map project" (docs/manual/uefn-map-project.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "UEFN 地图项目" (docs/manual/uefn-map-project.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

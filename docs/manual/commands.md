@@ -1,74 +1,74 @@
-# All the commands
+# 全部命令
 
-Type a command in OpenCode's chat. A command never runs by itself: you type it, and every change still waits for your approval. This list is written from the command files, so it is always the real one.
+在 OpenCode 对话中输入命令。命令不会自行运行：需要你输入，而且每次改动仍会等待你批准。本列表由命令文件自动生成，因此始终与真实命令一致。
 
-## From idea to game, in order
+## 按顺序从想法到游戏
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/spec` | Start a game from an idea, or iterate its spec: genre, scored idea, 5-line loop, spec v0, technical risks, one approval | You have an idea, or none: start here. |
-| `/mechanic` | Look up a game mechanic (what it needs, its parameters, edge cases, bugs, how UEFN does it) or check a set of mechanics before you build them | You are choosing what the game does: look a mechanic up, or check a set before building. |
-| `/game-plan` | Turn the approved game spec into the principles (CONSTITUTION.md) and the technical plan (PLAN.md), with one approval | The spec is approved. |
-| `/task-list` | Break the approved plan into tasks (T-xxx) with verifiable criteria, stories, dependencies and parallel marks, ready for coder | The plan is approved. |
-| `/consistency` | Read-only coherence check of spec, plan and tasks with a severity per finding, before building or after a change | Before building: do spec, plan and tasks agree? |
-| `/environment` | Check the environment for the planned game (read only), fix safe things, list what only the owner can do, then the playtest checklist | Before building and before the playtest. |
-| `/audit` | Audit the finished game for bugs: fix the minor ones by itself within the limits, list the serious ones for the owner | A build is ready: check it against the rules, Fab and island compliance. |
-| `/delivery` | Before delivery: the list of what only the owner can do, the private release, the memory check with the owner's flags, then the playtest | Before the private release. |
+| `/spec` | 从想法开始做游戏，或迭代其规格：类型、评分后的创意、5 行核心循环、规格 v0、技术风险，一次审批 | 你有想法，或者还没有想法：从这里开始。 |
+| `/mechanic` | 查询游戏机制（所需内容、参数、边界情况、常见问题、UEFN 实现方式），或在构建前检查一组机制 | 正在决定游戏玩法：查一个机制，或在动手前检查一组机制。 |
+| `/game-plan` | 把已批准的游戏规格转化为原则（CONSTITUTION.md）和技术计划（PLAN.md），一次审批 | 规格已经获批。 |
+| `/task-list` | 把已批准的计划拆成带可验证标准、故事、依赖和并行标记的任务（T-xxx），供编码使用 | 计划已经获批。 |
+| `/consistency` | 对规格、计划和任务做只读一致性检查，为每个发现标注严重程度，在构建前或改动后运行 | 动手前：规格、计划和任务是否一致？ |
+| `/environment` | 检查计划游戏的运行环境（只读），修好安全项，列出只能由负责人完成的步骤，然后生成试玩清单 | 开始构建前以及试玩前。 |
+| `/audit` | 审计完成的游戏并找缺陷：在限制内自行修复小问题，列出严重问题交给负责人 | 构建完成：对照规则、Fab 与岛屿合规要求进行检查。 |
+| `/delivery` | 交付前：列出只能由负责人完成的步骤、私有发布、带负责人标记的内存检查，然后试玩 | 私有发布之前。 |
 
-## See the kit work
+## 看看工具包如何工作
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/demo` | The whole kit flow on a pilot game, from idea to playtest, timed: /demo with you, /demo --auto without a single question | You want to watch the whole flow on a pilot game, in a new empty test project. |
+| `/demo` | 在试点游戏上走完整个工具包流程，从想法到试玩并计时：/demo 由你确认，/demo --auto 全程自动确认 | 你想在全新的空测试项目中观看试点游戏的完整流程。 |
 
-## Fab and jam
+## Fab 与 Game Jam
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/fab-check` | Run all the Fab checks on this product, then propose a fix for every problem and apply the ones the owner picks |  |
-| `/concept-card` | Score a game idea on Epic's seven jam criteria plus feasibility and scope (out of 100) and write the concept card |  |
-| `/jam-check` | Check a jam entry before handing it in (Verse headers, asset names and path length, dev log, concept card) plus the manual list |  |
-| `/devlog` | Write the jam dev log (what was built, day by day, and how AI was used) from the kit's logs |  |
-| `/text-scan` | Scan publication texts for emoji, decorative Unicode and invisible characters |  |
-| `/ui-kit-check` | Check that Epic's Verse UI Kit and its AGENTS.md are installed, and whether Epic changed the guide |  |
+| `/fab-check` | 对此产品运行全部 Fab 检查，然后为每个问题提出修复方案并应用负责人选择的方案 |  |
+| `/concept-card` | 按 Epic 的七项 Game Jam 标准加可行性与范围给游戏创意评分（满分 100），并写出概念卡 |  |
+| `/jam-check` | 提交前检查 Game Jam 作品（Verse 头注释、资源命名与路径长度、开发日志、概念卡）及人工清单 |  |
+| `/devlog` | 根据工具包日志编写 Game Jam 开发日志（逐日构建内容以及如何使用 AI） |  |
+| `/text-scan` | 扫描发布文本中的表情符号、装饰性 Unicode 字符和不可见字符 |  |
+| `/ui-kit-check` | 检查 Epic 的 Verse UI Kit 及其 AGENTS.md 是否已安装，以及 Epic 是否更新了指南 |  |
 
-## Verse and the editor
+## Verse 与编辑器
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/verse-check` | Ask the open UEFN to build the Verse project and report clean / errors / not analyzed |  |
-| `/verse-map` | Build or refresh the Verse map (index, component cards, symbols, wiring) so nothing has to be re-read |  |
-| `/editor-changes` | What the agents changed in the open editor, session by session, and a plan to undo the newest session |  |
-| `/mcp-snapshot` | Map UEFN's MCP now (the kit also does it by itself) and show what is new |  |
-| `/learn-map` | Learn now from the Verse code, the project documents and the devices in the level, one slice at a time with a fresh agent per slice; queue skill proposals; report where documents disagree with code |  |
-| `/performance` | Measure the open map with the profiler during a play session and write Claude/docs/PERFORMANCE.md (metrics against budget, worst areas, fixes); never changes the map | The map lags or is heavy: measure it in a play session (new, not tried on a real map yet). |
+| `/verse-check` | 请求当前 UEFN 构建 Verse 项目，并报告结果为通过 / 有错误 / 未分析 |  |
+| `/verse-map` | 构建或刷新 Verse 地图（索引、组件卡、符号、连接关系），避免重复阅读 |  |
+| `/editor-changes` | 按会话列出智能体在当前编辑器中改了什么，并给出撤销最新会话的方案 |  |
+| `/mcp-snapshot` | 立即映射 UEFN 的 MCP 工具（工具包也会自动执行），并显示新增内容 |  |
+| `/learn-map` | 立即从 Verse 代码、项目文档和关卡设备中学习，每次一个切片、每个切片使用全新智能体；排队技能提案；报告文档与代码不一致之处 |  |
+| `/performance` | 在游玩会话中用性能分析器测量当前地图并写入 Claude/docs/PERFORMANCE.md（指标对比预算、最差区域、修复建议）；绝不改动地图 | 地图卡顿或过重：在游玩会话中测量（新功能，尚未在真实地图上验证）。 |
 
-## Safety and continuity
+## 安全与连续性
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/restore-point` | Restore points for Verse code and docs: create one, see what changed since, or undo |  |
-| `/handoff` | Write a short HANDOFF.md so a fresh session (or another model) can continue without re-reading everything |  |
+| `/restore-point` | 为 Verse 代码和文档创建还原点：创建一个、查看自那以后的变化，或执行撤销 |  |
+| `/handoff` | 写一份简短的 HANDOFF.md，让新会话（或另一个模型）无需重读全部内容即可继续 |  |
 
-## The kit itself
+## 工具包自身
 
-| Command | What it does | When |
+| 命令 | 作用 | 何时使用 |
 |---|---|---|
-| `/kit-update` | Update this project to the newest kit version now; with --fetch first download the latest release from GitHub |  |
-| `/kit-doctor` | Check this project's kit health and repair common problems (versions, hooks, .verse backups, second brain path) |  |
-| `/riavvia-server` | Restart the Agent Console server of this project (after a kit update, or when a page says the server has no route yet) |  |
+| `/kit-update` | 立即把本项目更新到最新工具包版本；带 --fetch 时先从 GitHub 下载最新发布 |  |
+| `/kit-doctor` | 检查本项目工具包健康状况并修复常见问题（版本、钩子、.verse 备份、第二大脑路径） |  |
+| `/riavvia-server` | 重启本项目的 Agent Console 服务（工具包更新后，或页面提示服务器还没有该路由时） |  |
 
-## Other
+## 其他
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `/learn-slice` | One slice of the learning (genre, one batch of code, one batch of documents, the devices, or the blueprint); run by /learn-map, one fresh agent per slice |
-| `/pieces` | Cut a big task into small pieces, each run in a fresh short session; failures are cut again or retried on other models, never a stop |
-| `/relay` | Be the worker of the mailbox: poll Claude/relay/inbox, run up to 5 commands in parallel (relay_plan.py), answer in outbox (or show the state with `status`) |
-| `/release-run` | Run a release end-to-end from ROADMAP rows: create relay packages, pm_routine/integrate/gate/task_status loop, stop with digest |
-| `/verse-test` | Verse in-game test workflow — write tests, run them in a session, read results |
+| `/learn-slice` | 学习的一个切片（类型、一批代码、一批文档、设备或蓝图）；由 /learn-map 启动，每个切片使用全新智能体 |
+| `/pieces` | 把大任务切成小块，每块在全新的短会话中运行；失败会再次切分或换模型重试，不会停下 |
+| `/relay` | 担任邮箱工作者：轮询 Claude/relay/inbox，并行运行最多 5 条命令（relay_plan.py），在 outbox 中回复（或用 `status` 查看状态） |
+| `/release-run` | 根据 ROADMAP 行端到端运行一次发布：创建中继包，循环执行 pm_routine/integrate/gate/task_status，结束时输出摘要 |
+| `/verse-test` | Verse 游戏内测试流程 — 编写测试、在会话中运行并读取结果 |
 
-## Two ways to see the flow work
+## 观看流程工作的两种方式
 
-- `/demo`: the whole round on a pilot game (idea, spec, plan, tasks, environment, build, audit, delivery), asking you at each approval.
-- `/demo --auto`: the same round, no questions: the AI approves for you and writes it down. The Docs page shows the clock.
+- `/demo`：在试点游戏上走完整轮流程（创意、规格、计划、任务、环境、构建、审计、交付），每次审批都会询问你。
+- `/demo --auto`：同样的流程，不再提问：AI 替你批准并记录下来。文档页会显示计时。

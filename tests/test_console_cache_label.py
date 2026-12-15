@@ -29,6 +29,7 @@ ok("cache_read: ($u.cache_read_input_tokens // 0)" in sh and ".totals.cache_read
 doc = open(os.path.join(ROOT, "docs", "manual", "the-console.md"), encoding="utf-8").read()
 html = open(os.path.join(H, "manual", "the-console.html"), encoding="utf-8-sig").read()
 wiki = open(os.path.join(ROOT, "second-brain-template", "wiki", "kit", "the-console.md"), encoding="utf-8").read()
-ok(LABEL in doc and LABEL in html and LABEL in wiki, "the data limit is documented in the manual source, its generated page and the kit wiki")
+ZH_LABEL = "提供方未报告"
+ok(ZH_LABEL in doc and ZH_LABEL in html and ZH_LABEL in wiki, "the data limit is documented in the manual source, its generated page and the kit wiki")
 
 sys.exit(1 if bad else 0)

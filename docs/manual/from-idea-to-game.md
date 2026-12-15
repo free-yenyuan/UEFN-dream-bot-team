@@ -1,89 +1,88 @@
-# From an idea to a playable game
+# 从想法到可玩的游戏
 
-The whole path of a new game in the kit, step by step: what you type, what Claude writes, what you decide, and what you see on the Docs page. It is the same path in a normal project and in a game jam.
+新游戏在工具包中的完整路径，逐步说明：你输入什么、Claude 写什么、你决定什么，以及文档页显示什么。普通项目和 Game Jam 中路径相同。
 
-## The path at a glance
+## 路径一览
 
-| Step | You type | Claude writes | You decide | The Docs page shows |
+| 步骤 | 你输入 | Claude 编写 | 你决定 | 文档页显示 |
 |---|---|---|---|---|
-| 1. Idea and genre | `/spec "a farm game: round up the chickens"` | the idea card, three variants with a score | the genre, the variant | tab **Idea**, with the score and the genre badge |
-| 2. Spec | (same command) | `GAME-SPEC.md`: loop in five lines, stories, success criteria, risks | one approval for spec and score together | tab **Spec**, with the stories and the risk levels |
-| 3. Principles and plan | `/game-plan` | `CONSTITUTION.md` and `PLAN.md` | one approval of the plan | tab **Plan**, one block per story |
-| 4. Tasks | `/task-list` | the Tasks table in `ROADMAP.md` | nothing, unless you want to reorder | tab **Roadmap**, the next task on top |
-| 5. Check | `/consistency` | a read-only report, CRITICAL to LOW | what to fix first | the next-action banner |
-| 6. Environment | `/environment` | a read-only readout, then the safe fixes | closing or reopening UEFN, the steps only you can do | tab **Status** |
-| 7. Build and playtest | `/environment --playtest`, then the coder | `PLAYTEST.md`, regression tasks | what is a bug, what is fine | tab **Bugs** and **Roadmap** |
-| 8. Audit | `/audit` | `AUDIT.md`: minor bugs fixed alone, the rest listed | each serious finding | tab **Bugs** |
-| 9. Delivery | `/delivery` | `DELIVERY-GATE.md` | you tick every box, write the memory %, publish privately | tab **Status** |
+| 1. 创意与类型 | `/spec "a farm game: round up the chickens"` | 创意卡、三个带评分的方案 | 类型、方案 | **创意**标签页，带评分和类型徽章 |
+| 2. 规格 | （同一命令） | `GAME-SPEC.md`：五行核心循环、故事、成功标准、风险 | 一次性批准规格和评分 | **规格**标签页，带故事和风险等级 |
+| 3. 原则与计划 | `/game-plan` | `CONSTITUTION.md` 与 `PLAN.md` | 批准计划一次 | **计划**标签页，每段故事一块 |
+| 4. 任务 | `/task-list` | `ROADMAP.md` 中的任务表 | 无需决定，除非想调整顺序 | **路线图**标签页，下一个任务置顶 |
+| 5. 检查 | `/consistency` | 从 CRITICAL 到 LOW 的只读报告 | 先修什么 | 下一步横幅 |
+| 6. 环境 | `/environment` | 只读检查结果，然后安全修复 | 是否关闭或重启 UEFN，只有你能做的步骤 | **状态**标签页 |
+| 7. 构建与试玩 | `/environment --playtest`，然后编码 | `PLAYTEST.md`、回归任务 | 什么是缺陷、什么可接受 | **缺陷**和**路线图**标签页 |
+| 8. 审计 | `/audit` | `AUDIT.md`：小缺陷自行修复，其余列出 | 每个严重发现 | **缺陷**标签页 |
+| 9. 交付 | `/delivery` | `DELIVERY-GATE.md` | 自己勾选每项、填写内存百分比、私有发布 | **状态**标签页 |
 
-You can stop after any step. Each file is plain text in `Claude/docs/`, so you can read or edit it with any editor.
+你可以在任何步骤停下。每个文件都是 `Claude/docs/` 中的纯文本，可用任意编辑器查看或修改。
 
-## Step 1 and 2: `/spec`
+## 第 1 和第 2 步：`/spec`
 
-`/spec` starts from an idea: yours, or three that Claude proposes from the genre skills and, in a jam, from the theme. **Before proposing anything it studies**: the second brain, the genre lessons the kit has learned, the retention and competitor skills, the feasibility skills (device gotchas, level devices, MCP contracts) and the proven recipes. What it found is written under *Sources consulted* in the spec; "none found" is an honest answer and the check warns when the section is empty.
+`/spec` 从创意出发：你的创意，或 Claude 根据类型技能（Game Jam 中根据主题）提出的三个创意。**在提出任何内容前它会先研究**：第二大脑、工具包学到的类型经验、留存与竞争对手技能、可行性技能（设备陷阱、关卡设备、MCP 契约）以及已验证配方。找到的内容写在规格的 *参考来源* 下；“未找到”也是诚实答案，该节为空时检查会警告。
 
-Then it asks the minimum (idea, **how many players**, round length, theme, days left), asks you to confirm the genre, scores three variants (the 70 judging points plus 30 buildable) and writes the loop: **Action, Rule, Reward, End, Replay**. The spec says what and why, never how. The quality list, `spec_check.py`, is its test: a first story that is the whole loop with a test you can do in play, measurable success criteria, a risk table, no open question. Below 60 points you may still go on: you force it, and it is written down.
+然后它只问最少的问题（创意、**玩家数量**、回合长度、主题、剩余天数），请你确认类型，给三个方案打分（70 个评审分加 30 个可构建分），并写出循环：**行动、规则、奖励、结束、重玩**。规格说明做什么和为什么，从不说怎么做。质量清单 `spec_check.py` 是它的测试：第一段故事就是完整循环并带可在游玩中执行的测试、可衡量成功标准、风险表、没有未决问题。低于 60 分你仍可继续：由你强制通过，并会记录下来。
 
 ![Idea tab](shot-docs-idea.png)
 
 ![Spec tab](shot-docs-spec.png)
 
-## Step 3: `/game-plan`
+## 第 3 步：`/game-plan`
 
-Only with an approved spec (`python spec_check.py --gate`). It writes the **constitution** (principles with their reason and source, forbidden words, names and budget, and the **Self-healing** block: which small bugs the kit may fix by itself, with 3 attempts per bug and 10 fixes per session) and the **plan**: per story the devices (a proven recipe, a documented skill, or "explore": try it first), the Verse files, the assets (present, import, create), the manual steps only you can do, the build order in two passes with one sample tried alone first, and the first task that reduces each risk. The study comes first here too.
+仅在规格获批后运行（`python spec_check.py --gate`）。它写出**章程**（带理由和来源的原则、禁用词、名称和预算，以及**自我修复**块：工具包可自行修复哪些小缺陷，每个缺陷最多 3 次尝试、每次会话最多 10 次修复）和**计划**：每段故事的设备（已验证配方、有文档的技能，或“探索”：先试验）、Verse 文件、资源（已有、需导入、需创建）、只有你能做的手动步骤、分两轮的构建顺序（先单独试一个样本），以及降低每个风险的首个任务。这里也同样先研究。
 
 ![Plan tab](shot-docs-plan.png)
 
-## Step 4 and 5: `/task-list` and `/consistency`
+## 第 4 和第 5 步：`/task-list` 与 `/consistency`
 
-`/task-list` turns the plan into tasks, each with a test you can do in play, the story it serves, what it waits for and what can run in parallel. The first three tasks cover the high risks. `/consistency` can be run at any time: it never changes a file, it lists what does not fit (a story without a task, a task without a test, a word the constitution forbids). A conflict with the constitution is always CRITICAL.
+`/task-list` 把计划转成任务，每个都带可在游玩中执行的测试、服务的故事、依赖项和可并行标记。前三个任务覆盖高风险。`/consistency` 可随时运行：它从不修改文件，只列出不匹配项（没有任务的故事、没有测试的任务、章程禁用的词）。与章程冲突永远是 CRITICAL。
 
 ![Roadmap tab](shot-docs-road.png)
 
-## Step 6 and 7: `/environment` and the playtest
+## 第 6 和第 7 步：`/environment` 与试玩
 
-`/environment` reads the plan and tells you, without touching anything, which assets are still to import or create and what only you can do (Beta Access, Python scripting, the MCP toolset). The scenery of the map (the `## Environment` table of the plan: ground, sky and light, props, sound, boundary) is part of the game: after the readout it is built in the map row by row and each row is marked `built` only after reading it back. A Lore checkpoint is saved before the first playtest. `/environment --playtest` writes `PLAYTEST.md` from the spec: per story what you expect and what you observe, per success criterion a box. A failed row becomes a regression task; a small bug follows the Self-healing block.
+`/environment` 读取计划，在不触碰任何东西的前提下告诉哪些资源仍需导入或创建，以及哪些只有你能做（Beta Access、Python 脚本、MCP 工具集）。地图场景（计划中的 `## Environment` 表：地面、天空与光照、道具、声音、边界）也是游戏的一部分：检查后会在地图中逐行构建，每行读回后才标记 `built`。第一次试玩前会保存核心检查点。`/environment --playtest` 根据规格写 `PLAYTEST.md`：每段故事的预期和观察，每项成功标准一个复选框。失败行变成回归任务；小缺陷按自我修复块处理。
 
-## Players and Island settings
+## 玩家与岛屿设置
 
-The number of players is asked in step 1 and written in the spec (`Players:`, `Teams:`): a multiplayer game cannot be fixed on later. `/game-plan` then writes an **Island settings** table (max players, min players to start, teams, round, respawn, join in progress). Most of them are set by hand in UEFN Island Settings: `/environment` reads them to you one by one, and the playtest checklist has the cases with 1 player and with all of them. The check blocks a plan whose max players is lower than the spec.
+玩家数量在第 1 步询问并写入规格（`Players:`、`Teams:`）：多人游戏不能以后再补。`/game-plan` 随后写出**岛屿设置**表（最大玩家数、开局最少玩家数、队伍、回合、重生、中途加入）。其中大部分需要在 UEFN 的 Island Settings 中手动设置：`/environment` 会逐条读给你，试玩清单包含 1 名玩家和满员玩家的用例。检查会阻止最大玩家数低于规格的计划。
 
-## Review after every step
+## 每一步之后的评审
 
-Each step is checked by its script and then read with fresh eyes by a second agent (`intent-reviewer`, `qa-regression`) before you decide. Anything that needs a decision comes to you as a question. If you change the spec, the plan and the tasks are listed as to be redone.
+每一步先由脚本检查，然后在决定前由第二个智能体（`intent-reviewer`、`qa-regression`）用全新视角阅读。需要决定的事项会以问题形式交给你。如果你修改规格，计划和任务会被列为需要重做。
 
-## Step 8 and 9: `/audit` and `/delivery`
+## 第 8 和第 9 步：`/audit` 与 `/delivery`
 
-When the build is finished, `/audit` looks for bugs. Small ones on the constitution's list are fixed by the kit (3 attempts per bug, 10 per audit, with a restore point); a bug that breaks a success criterion or touches the spec is **never** fixed alone: it comes to you with a recommendation. `/delivery` writes `DELIVERY-GATE.md`: what Claude cannot do (Beta Access, Python scripting, Island settings, the manual steps), the private release, and the memory you read from UEFN: `Memory used: NNN MB` (UEFN 43.00 checks it at every cook, limit 300 MB) or the older percentage. **Only you tick the boxes.** At the limit it blocks, at 85% of it it warns. The gate has a sixth section of ten plain accessibility checks (readable text, nothing by colour alone, no rapid flashing, no long-press-only action, enough time, a forgiving start, and so on). `/performance` measures the open map with the profiler first, and writes `PERFORMANCE.md`. After a good playtest the game is delivered and the cycle starts again: new ideas, `/spec`, `/game-plan`, `/task-list`.
+构建完成后，`/audit` 查找缺陷。章程清单中的小问题由工具包修复（每个缺陷 3 次尝试、每次审计 10 项，并创建还原点）；违反成功标准或触及规格的缺陷**绝不**单独修复：会带建议交给你。`/delivery` 写出 `DELIVERY-GATE.md`：Claude 做不到的事（Beta Access、Python 脚本、岛屿设置、手动步骤）、私有发布，以及你从 UEFN 读到的内存数据：`Memory used: NNN MB`（UEFN 43.00 每次 cook 都会检查，限制 300 MB）或旧版百分比。**只有你能勾选复选框。** 达到限制会阻塞，达到 85% 会警告。门禁还有第六节十项平实无障碍检查（文字可读、不只靠颜色、无快速闪烁、无仅长按操作、时间充足、开局宽容等）。`/performance` 先用性能分析器测量当前地图并写入 `PERFORMANCE.md`。一次良好的试玩后游戏即交付，循环重新开始：新创意、`/spec`、`/game-plan`、`/task-list`。
 
-## Reading the Docs page
+## 阅读文档页
 
-The page keeps its header and the three progress rings (Roadmap, Bug fixing, Release status). Under them:
+页面保留页头和三个进度环（路线图、缺陷修复、发布状态）。下面是：
 
-- **Next action**: the one thing to do now, in a fixed order (Found, Advice, Then, and last the Question for you), with a **Copy command** button (paste it in the chat). When everything Claude could build is built and only waits for your playtest, it says "Your turn".
-- **Tabs** Idea, Spec, Plan, then Roadmap, Bugs, Status, Documents. A dot says where each step is: grey = not started, amber = this one now, green = done. Old projects that already have tasks and no game spec do not see the first three tabs.
-- **Documents** has one card per file; the new files carry a NEW badge, and a file that does not exist yet says "not created yet".
-- The page follows the files and redraws within about five seconds.
+- **下一步**：现在要做的一件事，按固定顺序（发现、建议、然后、最后的待回答问题），带**复制命令**按钮（粘贴到对话中）。当 Claude 能构建的都构建完，只等你的试玩时，会显示“轮到你”。
+- **标签页**：创意、规格、计划，然后是路线图、缺陷、状态、文档。圆点表示每步状态：灰 = 未开始，琥珀 = 现在这一步，绿 = 完成。已有任务但没有游戏规格的旧项目看不到前三个标签页。
+- **文档**为每个文件一张卡；新文件带 NEW 徽章，尚不存在的文件显示“尚未创建”。
+- 页面跟随文件，约五秒内自动重绘。
 
 ![Documents tab with the pilot demo card](shot-docs-docs.png)
 
-## The pilot demo: Chicken Roundup
+## 试点演示：Chicken Roundup
 
-The demo is the whole kit at work, on a small game built from the Epic farm example. It does the **complete round**: idea, spec (with the number of players asked first), plan with the Island settings, tasks, the environment check, the map built in UEFN task by task, the audit with the Fab and island compliance scan, the delivery list and the playtest checklist. It stops before the private release and the publish, which are yours.
+演示是完整工具包在实际工作，基于 Epic 农场示例构建的小游戏。它执行**完整一轮**：创意、规格（先询问玩家数）、带岛屿设置的计划、任务、环境检查、在 UEFN 中逐任务构建地图、带 Fab 与岛屿合规扫描的审计、交付清单和试玩清单。它会在私有发布和 publish 之前停下，那些是你的工作。
 
-There are two ways to run it and the work is exactly the same: **`/demo`** asks you at every approval, **`/demo --auto`** never stops to ask (the AI approves every point on your behalf and writes it next to the approval). A stopwatch runs from the start to the moment everything is ready; the Docs page shows the total big and, smaller, the phase that is running with its own time. Handy for timing a promo video.
+有两种运行方式，工作完全相同：**`/demo`** 每次审批都询问你，**`/demo --auto`** 不提问（AI 替你批准每条并记录在批准旁边）。秒表从开始运行到全部就绪；文档页用大字显示总时间，并在下方用较小字显示当前阶段及其耗时。适合给宣传视频计时。
 
-**Do not run it in your real map.** The demo needs a test project:
+**不要在真实地图中运行它。** 演示需要测试项目：
 
-1. In UEFN make a **new empty project** just for tests (Fortnite > Create).
-2. Open OpenCode in its `Content` folder and install the kit (`/kit-update`).
-3. On the Docs page, **Documents** tab, press **Copy /demo** or **Copy /demo --auto** and paste it in the chat. That is all.
+1. 在 UEFN 中创建仅用于测试的**新空项目**（Fortnite > Create）。
+2. 在它的 `Content` 文件夹中打开 OpenCode 并安装工具包（`/kit-update`）。
+3. 在文档页的**文档**标签页，按**复制 /demo** 或**复制 /demo --auto** 并粘贴到对话中。就这样。
 
+如果项目已经有你自己的规格、计划或任务，演示会拒绝运行，并且绝不覆盖文件。要在同一个测试项目中再次运行，直接再运行即可：之前演示的文件会被移到 `_to_delete`。它绝不启动 UEFN，也不删除任何东西。
 
-The demo refuses when the project already has your own spec, a plan or tasks, and it never overwrites a file. To run it again in the same test project, just run it again: the files of the earlier demo are moved to `_to_delete`. It never launches UEFN and never deletes anything.
+## 遇到不清楚时
 
-## When something is not clear
-
-- The spec says "not ready": run `python spec_check.py` from `Claude/hooks` and read the BLOCK lines.
-- `/game-plan` stops at the gate: the spec has no approval, or has an open question. Fix it with `/spec`.
-- A tab is missing: the project has tasks and no `GAME-SPEC.md`; run `/spec` or the demo in a test project.
+- 规格显示“not ready”：在 `Claude/hooks` 运行 `python spec_check.py` 并阅读 BLOCK 行。
+- `/game-plan` 在门禁停下：规格没有批准，或有未决问题。用 `/spec` 修复。
+- 缺少标签页：项目有任务但没有 `GAME-SPEC.md`；运行 `/spec` 或在测试项目中运行演示。

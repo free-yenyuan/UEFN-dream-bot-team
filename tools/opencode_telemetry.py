@@ -44,6 +44,50 @@ def db_path(storage=None):
     return None
 
 
+def _collect_v2(connection, out):
+    """OpenCode V2 schema (session_v2): newest root session row already carries the cumulative token counters."""
+    try:
+        if not connection.execute("select 1 from sqlite_master where type='table' and name='session_v2'").fetchone():
+            return False
+        row = connection.execute(
+            "select id, agent, model, tokens_input, tokens_output, tokens_reasoning, tokens_cache_read, tokens_cache_write, time_updated "
+            "from session_v2 where parent_id is null or parent_id = '' order by time_updated desc limit 1").fetchone()
+        if not row:
+            row = connection.execute(
+                "select id, agent, model, tokens_input, tokens_output, tokens_reasoning, tokens_cache_read, tokens_cache_write, time_updated "
+                "from session_v2 order by time_updated desc limit 1").fetchone()
+        if not row:
+            return False
+        sid, agent, model, tin, tout, trea, tread, twrite, tupd = row
+        out["session"] = str(sid or "")
+        try:
+            md = json.loads(model) if isinstance(model, str) else (model or {})
+            if isinstance(md, dict):
+                out["provider"] = str(md.get("providerID") or md.get("provider") or "unknown")
+                out["model"] = str(md.get("id") or md.get("modelID") or "unknown")
+        except (TypeError, ValueError):
+            pass
+        out["tokens_in"] = _int(tin)
+        out["tokens_out"] = _int(tout)
+        out["tokens_reasoning"] = _int(trea)
+        out["tokens_cache_read"] = _int(tread)
+        out["tokens_cache_write"] = _int(twrite)
+        out["tokens_cache"] = out["tokens_cache_read"] + out["tokens_cache_write"]
+        try:
+            t = int(tupd or 0)
+            out["last_ts"] = int(t / 1000) if t > 10 ** 11 else t
+        except (TypeError, ValueError):
+            pass
+        try:
+            out["messages"] = int(connection.execute(
+                "select count(*) from session_message where session_id=? and type='assistant'", (sid,)).fetchone()[0] or 0)
+        except sqlite3.Error:
+            pass
+        return True
+    except sqlite3.Error:
+        return False
+
+
 def collect(storage=None):
     out = {"session": "", "provider": "unknown", "model": "unknown", "tokens_in": 0,
            "tokens_out": 0, "tokens_reasoning": 0, "tokens_cache_read": 0,
@@ -54,6 +98,8 @@ def collect(storage=None):
     connection = None
     try:
         connection = sqlite3.connect("file:%s?mode=ro" % path.replace("\\", "/"), uri=True)
+        if _collect_v2(connection, out):
+            return out
         rows = connection.execute("select session_id, data from message order by time_created desc").fetchall()
         try:   # newest message of ANY session: proof that OpenCode is doing something right now (ms or s epoch)
             t = connection.execute("select max(time_created) from message").fetchone()[0] or 0

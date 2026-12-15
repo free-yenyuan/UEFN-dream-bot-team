@@ -1,76 +1,76 @@
-# The second brain
+# 第二大脑
 
-One folder of plain text files that every project reads and the helpers keep up to date. The next session starts where the last one stopped.
+一个纯文本文件夹，每个项目都会读取，辅助脚本持续更新它。下一次会话从上一次停止的地方开始。
 
 ![The second brain](13-the-second-brain.png)
 
-Every new chat starts blank. Plans, decisions and what worked last week are gone unless they live somewhere the helpers can read. The second brain is that place. It sits **outside any project**, so what one map teaches, the next map starts from. It is off until you give it a folder, and the kit works without it. With it, each map starts from what the kit already knows.
+每个新对话都从空白开始。计划、决策以及上周有效做法，如果不放在辅助脚本能读取的地方就会消失。第二大脑就是那个地方。它位于**任何项目之外**，所以一张地图教的东西，下一张地图可以直接使用。没有给它文件夹时关闭，工具包没有它也能工作；启用后，每张地图都从工具包已知内容开始。
 
-## What it holds
+## 它保存什么
 
-| Part | What is in it | Who writes it |
+| 部分 | 内容 | 谁写入 |
 | --- | --- | --- |
-| `raw/` | Sources: a project's spec and bugs, a Verse snippet, notes. Read, never edited | You, or a finished project |
-| `wiki/` | Pages that link to each other: one page per mechanic, device, lesson, or chapter of the kit | One helper, the librarian (`second-brain-librarian`) |
-| `wiki/hot.md` | A dozen lines: what you are working on, what changed last, what is open | The librarian, after every compile |
-| `wiki/kit/` | This manual, written as wiki pages, so the kit can answer "how does the kit do this?" | Built by the kit on every release |
-| `output/` | Answers and drafts that can be thrown away | Any helper |
-| `AGENTS.md` | The rules of the vault: page format, the update-in-place rule, the workflows | You, once (the kit gives you the template) |
+| `raw/` | 来源：项目规格与缺陷、Verse 片段、笔记。只读，从不编辑 | 你，或已完成项目 |
+| `wiki/` | 相互链接的页面：每个机制、设备、经验或工具包章节一页 | 一个辅助，图书管理员（`second-brain-librarian`） |
+| `wiki/hot.md` | 十几行：正在做什么、最近变化、未完成事项 | 图书管理员，每次编译后 |
+| `wiki/kit/` | 本手册的 wiki 页面版本，让工具包能回答“工具包怎么做这件事？” | 工具包每次发布构建 |
+| `output/` | 可以丢弃的回答和草稿 | 任何辅助 |
+| `AGENTS.md` | 知识库规则：页面格式、原地更新规则、工作流 | 你，一次（工具包给模板） |
 
-The first things it holds are **mechanics** that worked (a pickup, a round timer, a score panel in Verse), what did **not** work (kept as counter-evidence), the **lessons** of every map, and the **kit's own knowledge**. A mechanic has one page, not one page per project: when something better is built, the old version moves to a dated history and a different but valid approach stays as a variant.
+最先保存的是有效**机制**（Verse 拾取、回合计时器、分数面板）、无效做法（作为反证保留）、每张地图的**经验**以及**工具包自身知识**。一个机制只有一页，而不是每个项目一页：更好的实现出现时，旧版本移到带日期的历史，不同但有效的做法保留为变体。
 
-## Turn it on
+## 开启它
 
-Five steps, once. They are also in [Install](ch:install).
+五步，只做一次。也见[安装](ch:install)。
 
-1. Create a folder anywhere outside your UEFN projects, for example `C:\UEFN_Progetti\second-brain`, with `raw`, `wiki` and `output` inside.
-2. Copy `second-brain-template/AGENTS.md` of the kit to the root of that folder. Check the real file name in a terminal (`dir CLAUDE*`): it must be exactly `AGENTS.md`.
-3. Copy `second-brain-template/wiki/kit/` into the vault's `wiki/` folder, and create `wiki/index.md` with a line for it.
-4. Run `update-my-profile.cmd` of the kit, then put the vault's full path in rule 11 ("Second brain path") of `~/.config/opencode/AGENTS.md`. The update also adds rule 15, the short rule that tells every session how to use it.
-5. Restart your Claude session, then run `/kit-doctor`. It says whether the vault is found and what is still missing (usually only `wiki/hot.md`, which the librarian writes after its first compile).
+1. 在 UEFN 项目外任意位置创建文件夹，例如 `C:\UEFN_Progetti\second-brain`，包含 `raw`、`wiki`、`output`。
+2. 把工具包的 `second-brain-template/AGENTS.md` 复制到该文件夹根目录。在终端检查真实文件名（`dir AGENTS*`）：必须正好是 `AGENTS.md`。
+3. 把 `second-brain-template/wiki/kit/` 复制到知识库 `wiki/` 文件夹，并创建 `wiki/index.md` 加一行。
+4. 运行工具包的 `update-my-profile.cmd`，然后把知识库完整路径填到 `~/.config/opencode/AGENTS.md` 规则 11（“Second brain path”）。更新还会添加规则 15，告诉每次会话如何使用它。
+5. 重启 Claude 会话，运行 `/kit-doctor`。它会说明是否找到知识库以及还缺什么（通常只有 `wiki/hot.md`，由图书管理员首次编译后写入）。
 
-> **Tip** You can ask OpenCode to do all of it: the relay command "turn the second brain on" does the five steps and proves each one with real output.
+> **提示** 你可以让 OpenCode 完成全部步骤：中继命令“turn the second brain on”会执行五步并用真实输出证明每一步。
 
-## What happens in a session
+## 会话中会发生什么
 
-- **At the start**, a hook prints `wiki/hot.md`, the read order and how many raw sources wait to be ingested. It costs no AI tokens.
-- **Before asking you a question**, a helper looks for the answer in the vault (and in the genre lessons). If it finds one, it proposes it and asks only for a yes.
-- **The read order is always** `hot.md`, then `wiki/index.md`, then the index of the topic, then the page. A helper never reads the vault for a general coding question, which keeps it cheap.
-- **When a helper builds something reusable**, it hands it to the librarian with a short brief. The librarian updates the one page for that mechanic and rewrites `hot.md`.
-- **After every page written under `wiki/`**, a hook runs the free checks below. If a link is broken or a quote is not in its source, the problem comes back in the same turn and the page is fixed before the work moves on.
+- **开始时**，钩子打印 `wiki/hot.md`、阅读顺序以及还有多少原始资料等待摄入。不消耗 AI Token。
+- **在询问你问题前**，辅助会先在知识库（和类型经验）中寻找答案。找到就提出答案，只问你同意与否。
+- **阅读顺序始终是** `hot.md`、`wiki/index.md`、主题索引、具体页面。普通编码问题不读取知识库，保持低成本。
+- **辅助构建了可复用内容时**，用简短说明交给图书管理员。图书管理员更新该机制的唯一页面并重写 `hot.md`。
+- **每次在 `wiki/` 下写入页面后**，钩子运行下方免费检查。链接断开或引用不在来源中，问题会在同一轮返回并先修好页面。
 
-## The free checks
+## 免费检查
 
-They are plain scripts (`vault_check.py` in the `second-brain-query` skill). No AI is involved, so they cost nothing and cannot be talked into agreeing with a mistake.
+它们是普通脚本（`second-brain-query` 技能中的 `vault_check.py`）。不涉及 AI，所以零成本，也不会被说服同意错误。
 
-| Command | What it tells you |
+| 命令 | 告诉你什么 |
 | --- | --- |
-| `status` | Which raw files are new, changed or deleted since the last ingest (by content, not by date), and which pages went stale. Example: `status: 2 pending (1 new, 1 changed, 0 deleted)` |
-| `done raw/<file> wiki/<page>...` | Records that a source was ingested into those pages |
-| `quotes` | Every quoted claim `> "exact text" - raw/<file>` must exist word for word in that raw file. Example: `quotes: 3 checked, 0 problem(s)` |
-| `links` | Broken links between pages. Example: `links: 22 article file(s), 0 broken link(s)` |
-| `stats`, `dups`, `names` | Missing fields or sections, possible duplicate pages, folder names (English and Italian vaults both work) |
-| `hot` | Prints `wiki/hot.md` |
+| `status` | 哪些原始文件自上次摄入后新增、变化或删除（按内容而非日期），以及哪些页面过期。例如：`status: 2 pending (1 new, 1 changed, 0 deleted)` |
+| `done raw/<file> wiki/<page>...` | 记录某份来源已摄入这些页面 |
+| `quotes` | 每条引用块 `> "exact text" - raw/<file>` 必须逐字存在于原文件中。例如：`quotes: 3 checked, 0 problem(s)` |
+| `links` | 页面间损坏链接。例如：`links: 22 article file(s), 0 broken link(s)` |
+| `stats`、`dups`、`names` | 缺少字段或章节、可能重复页面、文件夹名称（英文和意大利文知识库都支持） |
+| `hot` | 打印 `wiki/hot.md` |
 
-## Keeping it honest
+## 保持诚实
 
-The helper that writes a page must not be the only one that checks it: a model that reviews its own work tends to agree with itself. That is why the checks are scripts. A hard claim carries a quote line, and the script proves the quote is in the source. A source that was edited after it was ingested is flagged, with the pages that depend on it.
+写页面的辅助不能是唯一检查页面的人：模型评审自己的工作往往倾向于同意自己。因此检查由脚本完成。硬性声明带引用行，脚本证明引用存在于来源中。来源在摄入后被编辑会标出，并列出依赖它的页面。
 
-The checks prove that a page copies its source, not that the source is right. A wrong source makes a faithfully wrong page. So when sources disagree, the librarian writes both under *Counter-evidence* instead of smoothing it over, and the `audit` command looks for contradictions, orphans and stale pages when you ask.
+检查证明页面复制了来源，而不是来源正确。错误来源会产生忠实但错误的页面。因此来源有分歧时，图书管理员把双方都写进*反证*，而不是抹平；`audit` 命令在你要求时查找矛盾、孤立页面和过期页面。
 
-## Where it is weak
+## 它的弱点
 
-- **It is empty at first.** With fewer than about fifty pages it behaves like a good search. It pays back over many maps.
-- **Pages go stale.** Run the audit now and then. A wiki that only grows ends up contradicting itself.
-- **It is only as good as what you feed it.** Keep private files, island codes and keys out of `raw/`. What the helpers read is sent to the model.
-- **It is yours.** Plain files: open them in Obsidian, edit them, move them. Nothing is locked in.
+- **开始时是空的。** 少于约五十页时它像好的搜索。经过很多地图后才会回报。
+- **页面会过期。** 偶尔运行审计。只增不减的 wiki 最终会自相矛盾。
+- **它的质量取决于你喂什么。** 不要把私密文件、岛屿代码和密钥放进 `raw/`。辅助读取的内容会发送给模型。
+- **它属于你。** 纯文本文件：可在 Obsidian 打开、编辑、移动，不被锁定。
 
-## If something does not work
+## 如果无法工作
 
-| You see | What it means |
+| 你看到 | 含义 |
 | --- | --- |
-| `/kit-doctor`: "second brain: off (placeholder)" | Rule 11 still has `<SECOND_BRAIN_PATH>`. Set the path (step 4) |
-| "not a valid vault" | The folder needs `AGENTS.md` and `wiki/` at its root |
-| "the kit's own knowledge is not in the vault yet" | Copy `wiki/kit/` (step 3) |
-| Nothing is printed at the start of a session | The project has no `brain_brief.py` hook yet: run `/kit-update` and restart the session |
-| A page keeps failing `quotes` | The quote is not in the raw file word for word: copy it exactly, or remove the quote line |
+| `/kit-doctor`：`second brain: off (placeholder)` | 规则 11 仍有 `<SECOND_BRAIN_PATH>`。设置路径（第 4 步） |
+| "not a valid vault" | 文件夹根目录需要 `AGENTS.md` 和 `wiki/` |
+| "the kit's own knowledge is not in the vault yet" | 复制 `wiki/kit/`（第 3 步） |
+| 会话开始时没有打印任何内容 | 项目还没有 `brain_brief.py` 钩子：运行 `/kit-update` 并重启会话 |
+| 页面一直无法通过 `quotes` | 引用没有逐字出现在原始文件中：完全复制或删掉引用行 |

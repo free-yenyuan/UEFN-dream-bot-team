@@ -12,9 +12,81 @@ Any problem means "not available", never a guess.
 
 Usage: agent_cost.py [project-dir] [--days 30] [--budget 6]      (prints one JSON object)
 """
-import glob, json, os, re, sys, time
+import glob, json, os, re, sqlite3, sys, time
 
 CACHE_V = 1
+
+
+def _db_path():
+    base = os.environ.get("OPENCODE_DATA") or os.path.join(os.path.expanduser("~"), ".local", "share", "opencode")
+    p = os.path.join(base, "opencode.db")
+    if os.path.isfile(p):
+        return p
+    return None
+
+
+def summary_v2(project, days=30):
+    """OpenCode V2 (session_v2): one row per subagent session, with agent/model/token columns.
+    Returns None when the DB or the session_v2 table is not there (legacy transcripts path is used)."""
+    path = _db_path()
+    if not path:
+        return None
+    conn = None
+    try:
+        conn = sqlite3.connect("file:%s?mode=ro" % path.replace("\\", "/"), uri=True)
+        if not conn.execute("select 1 from sqlite_master where type='table' and name='session_v2'").fetchone():
+            return None
+        norm = os.path.abspath(project).replace("\\", "/").rstrip("/").lower()
+        cutoff = time.time() - days * 86400
+        rows = conn.execute(
+            "select id, agent, model, tokens_input, tokens_output, tokens_cache_read, tokens_cache_write, time_updated "
+            "from session_v2 where parent_id is not null and parent_id != '' "
+            "and lower(replace(coalesce(directory, ''), char(92), '/')) = ?", (norm,)).fetchall()
+        calls = {}
+        try:
+            for sid, n in conn.execute("select session_id, count(*) from session_message where type='assistant' group by session_id"):
+                calls[sid] = int(n or 0)
+        except sqlite3.Error:
+            pass
+    except (OSError, sqlite3.Error):
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+    agents = {}
+    seen_any = False
+    for sid, agent, model, tin, tout, tread, twrite, tupd in rows:
+        seen_any = True
+        try:
+            if tupd and int(tupd) / 1000.0 < cutoff:
+                continue
+        except (TypeError, ValueError):
+            pass
+        name = str(agent or "unknown")
+        a = agents.setdefault(name, {"agent": name, "runs": 0, "calls": 0, "input": 0, "output": 0,
+                                     "cache_read": 0, "cache_creation": 0, "models": []})
+        a["runs"] += 1
+        a["calls"] += calls.get(sid, 0)
+        a["input"] += int(tin or 0)
+        a["output"] += int(tout or 0)
+        a["cache_read"] += int(tread or 0)
+        a["cache_creation"] += int(twrite or 0)
+        mname = ""
+        try:
+            md = json.loads(model) if isinstance(model, str) else (model or {})
+            mname = str(md.get("id") or md.get("modelID") or "") if isinstance(md, dict) else ""
+        except (TypeError, ValueError):
+            mname = ""
+        if mname and mname not in a["models"]:
+            a["models"].append(mname)
+    if not seen_any:
+        # legacy directory may exist in mixed setups; let the caller decide (fall back to legacy files)
+        return None
+    out_rows = sorted(agents.values(), key=lambda a: -(a["input"] + a["output"] + a["cache_read"] + a["cache_creation"]))
+    for a in out_rows:
+        a["total"] = a["input"] + a["output"] + a["cache_read"] + a["cache_creation"]
+    return {"available": True, "days": days, "complete": True, "pending": 0, "agents": out_rows,
+            "total": sum(a["total"] for a in out_rows), "runs": sum(a["runs"] for a in out_rows)}
 
 
 def config_dir():
@@ -78,6 +150,9 @@ def load_cache(p):
 
 
 def summary(project, days=30, budget=6.0):
+    v2 = summary_v2(project, days)
+    if v2 is not None:
+        return v2
     tdir = transcripts_dir(project)
     if not os.path.isdir(tdir):
         return {"available": False, "reason": "no OpenCode transcripts found for this project on this computer"}

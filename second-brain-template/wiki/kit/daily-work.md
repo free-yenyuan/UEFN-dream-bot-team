@@ -6,126 +6,126 @@ sources: [docs/manual/daily-work.md]
 type: kit
 status: current
 ---
-# A working day
+# 日常工作
 
-How to talk to the team, how a task moves from idea to done, and what runs by itself after a playtest.
+如何与团队交流、一个任务如何从想法走到完成，以及试玩之后会自动运行什么。
 
-## Calling an agent
+## 调用智能体
 
-Inside a session opened in the project's `Content/` folder you can:
+在项目的 `Content/` 文件夹打开的会话中，你可以：
 
-- ask in plain words: *use the coder agent to implement the respawn checkpoint*;
-- name the agent to be certain it is the one that answers: `@"coder (agent)" implement the respawn checkpoint`;
-- or just describe the task and let Claude pick the agent from each agent's description.
+- 用平实语言请求：*用 coder 智能体实现重生检查点*；
+- 点名智能体以确保由它回答：`@"coder (agent)" implement the respawn checkpoint`；
+- 或直接描述任务，让 OpenCode 根据各智能体描述选择。
 
-## Starting a new game: from the idea
+## 开始新游戏：从想法出发
 
-Want to see the whole path first? Run `/demo` (with you) or `/demo --auto` (no questions) in a new empty test project (never in your real map): it builds a finished example, Chicken Roundup, and times it. The details are in *From an idea to a playable game*.
+想先看完整路径？在全新的空测试项目（绝不要在你的真实地图里）运行 `/demo`（由你确认）或 `/demo --auto`（不再提问）：它会构建一个完整示例 Chicken Roundup 并计时。详情见*从想法到可玩的游戏*。
 
-A new game starts from an idea, yours or Claude's. You do not need a design document: a few sentences are enough.
+新游戏从想法开始，可以是你的，也可以是 Claude 的。你不需要设计文档：几句话就够。
 
-1. **Make a new, empty UEFN project.** Open a session from its `Content` folder. The kit asks whether it is a map or a Fab product; answer **map**, give your yes, and wait for the setup to finish.
-2. **Give Claude the idea.** There are two ways, and you can mix them.
-   - *You have an idea.* Say it in plain words: what the player does, where, and why it is fun. For example: "a 4-player race through a collapsing temple, last one standing wins, rounds of three minutes".
-   - *You do not have one yet.* Ask for some: "give me 5 game ideas for UEFN that two people can finish in 4 days", and add what you care about (a genre, a theme, solo or team, mobile or not). Claude uses the genre skills and what the kit knows about retention and about what UEFN can really do. Do not take the first answer: ask for variations, for a smaller version, or for a mix of two.
-3. **Run `/spec`.** It starts from your idea (or proposes three), asks the minimum (idea, players, round length, theme, days left), and gives you the genre to confirm: the genre is your decision, and in a jam it is proposed from the theme. It then scores three variants out of 100 with the concept card (seven quality criteria, plus whether UEFN can do it and whether it fits the time you have). Below 60 it says how to raise the score; you may still go on, and that is your call.
-4. **Write the loop and approve the spec.** With the winner `/spec` writes the playable loop in five lines (action, rule, reward, end, why you play again), then `Claude/docs/GAME-SPEC.md`: a first story that is the whole loop, three to five measurable success criteria, every choice it made for you (assumptions), what is cut, and a table of technical risks (what the API cannot do, steps you must do by hand such as `@editable` references, assets, performance). `python Claude/hooks/spec_check.py` is the spec's test list: it must say *Spec is ready*. You approve once, spec and score together. A new mechanic later is a new story, and a change to an approved spec asks you again.
-5. **Run `/game-plan`.** Only with an approved spec. It writes `CONSTITUTION.md` (the rules that never change: names, budget, what is forbidden, which small bugs the kit may fix by itself) and `PLAN.md`: one section per story with the devices (a proven recipe, a documented skill, or something to try in a test project first), the assets that really exist, the steps only you can do, and the build order in two passes. You approve once.
-6. **Run `/task-list`.** It breaks the plan into tasks in `ROADMAP.md`, each with a test you can do in play, the story it belongs to, what it waits for, and what can run in parallel. The first three tasks reduce the riskiest parts. `/consistency` is the read-only check of spec, plan and tasks at any time; a task or plan that goes against the constitution is a CRITICAL finding and is never argued away.
-7. **Run `/environment` before building.** It reads the plan and tells you, without changing anything, which assets are still to import or create, which manual steps are yours, and what only you can do (Beta Access, Python scripting, the MCP toolset). Safe fixes are done at once; closing or reopening UEFN is asked first, and a Lore checkpoint is saved before the first playtest.
-8. **Build the first playable version, then playtest.** Ask the coder for the first task of the plan, and let the checks run (`/verse-check`). `/environment --playtest` writes `PLAYTEST.md` from the spec: per story what you expect and what you observe, per success criterion a box. A failed row becomes a regression task; minor bugs follow the Self-healing block of the constitution. Then the normal flow below takes over.
+1. **新建空的 UEFN 项目。** 从它的 `Content` 文件夹打开会话。工具包会问它是地图还是 Fab 产品；回答**地图**，确认，等待设置完成。
+2. **把想法告诉 Claude。** 有两种方式，可以混用。
+   - *你有想法。* 用平实语言说：玩家做什么、在哪里、为什么好玩。例如：“4 人在坍塌神庙中赛跑，最后站着的人获胜，每回合 3 分钟。”
+   - *你还没有想法。* 让它给你几个：“给我 5 个两个人 4 天内能完成的 UEFN 游戏创意”，并补充你在意的条件（类型、主题、单人还是团队、是否移动端）。Claude 会利用类型技能、工具包对留存的理解以及 UEFN 真正能做什么。不要直接接受第一个答案：要求变化、更小版本或两个创意的混合。
+3. **运行 `/spec`。** 它从你的想法开始（或提出三个），只问最少的问题（创意、玩家数、回合长度、主题、剩余天数），然后给出类型让你确认：类型由你决定，在 Game Jam 中会从主题推导建议。然后用概念卡给三个方案各打 100 分（七项质量评分，加上 UEFN 能否实现以及是否符合剩余时间）。低于 60 分时它会说明如何提高；你仍然可以继续，由你决定。
+4. **写出循环并批准规格。** 对获胜方案，`/spec` 用五行写出可玩循环（行动、规则、奖励、结束、为什么再玩），然后写 `Claude/docs/GAME-SPEC.md`：把完整循环作为第一段故事、三到五条可衡量成功标准、它替你做的每个假设、被砍掉的内容，以及技术风险表（API 做不到的事、必须手动完成的步骤，例如 `@editable` 引用、资源、性能）。`python Claude/hooks/spec_check.py` 是规格测试列表：必须显示 *Spec is ready*。你一次性批准规格和评分。之后新增机制就是新增故事，修改已批准规格会再次询问你。
+5. **运行 `/game-plan`。** 仅在规格获批后使用。它写 `CONSTITUTION.md`（永不变的规则：名称、预算、禁止事项、哪些小缺陷工具包可以自行修复）和 `PLAN.md`：每段故事一节，列出设备（经过验证的配方、有文档的技能，或需要先在测试项目中尝试的方案）、真实存在的资源、只有你能做的步骤，以及分两轮的构建顺序。你批准一次。
+6. **运行 `/task-list`。** 它把计划拆成 `ROADMAP.md` 中的任务，每项都带可在游玩中执行的测试、所属故事、依赖项和可并行标记。前三个任务先降低风险最高的部分。`/consistency` 可随时对规格、计划和任务做只读检查；违背章程的任务或计划属于 CRITICAL 发现，绝不允许被轻描淡写带过。
+7. **构建前运行 `/environment`。** 它读取计划，在不改动任何东西的前提下告诉你哪些资源还需要导入或创建、哪些手动步骤属于你、哪些只有你能做（Beta Access、Python 脚本、MCP 工具集）。安全修复会立即完成；关闭或重启 UEFN 会先询问；第一次试玩前会保存一个核心检查点。
+8. **构建第一个可玩版本，然后试玩。** 向编码智能体请求计划的第一个任务，让检查运行（`/verse-check`）。`/environment --playtest` 根据规格写 `PLAYTEST.md`：每段故事的预期和观察，每项成功标准一个复选框。失败行会变成回归任务；小缺陷按章程的自我修复规则处理。然后下面描述的常规流程接手。
 
-If you change your mind, say so in the chat and ask the planner to update `ROADMAP.md`: the plan follows you, not the other way round.
+如果你改变主意，在对话中说明并请规划者更新 `ROADMAP.md`：计划跟随你，而不是反过来。
 
-## The first session on a project
+## 项目上的第一次会话
 
-Ask for **project-bootstrap**. With code already there it writes, in a few minutes, a map of the project (`SPEC.md`), a list of bugs with a fixing order (`BUGS.md`) and retention ideas (`RETENTION-NOTES.md`). With an empty project it asks you questions and writes the answers into `ROADMAP.md` and `STATUS.md`. It never invents what you did not say. Use it once; later sessions use the normal flow below.
+请求 **project-bootstrap**。已有代码时，它会在几分钟内写出项目地图（`SPEC.md`）、带修复顺序的缺陷列表（`BUGS.md`）和留存建议（`RETENTION-NOTES.md`）。空项目时，它会向你提问并把回答写入 `ROADMAP.md` 和 `STATUS.md`。它不会编造你没有说过的内容。只用一次；之后会话走下面的常规流程。
 
-## The normal flow
+## 常规流程
 
-1. Open the project in UEFN, then start `claude` in its `Content/` folder.
-2. Ask the **coder** for what you need.
-3. Let **qa-regression** check the logs, or let it run by itself after a playtest.
-4. Before you close, ask **planner-docs** to update `STATUS.md`.
-5. Next time, say *read the project status* and Claude knows where you left off.
+1. 在 UEFN 中打开项目，然后在它的 `Content/` 文件夹中启动 `opencode`。
+2. 向 **coder** 请求你需要的内容。
+3. 让 **qa-regression** 检查日志，或让它在试玩后自动运行。
+4. 结束前，让 **planner-docs** 更新 `STATUS.md`。
+5. 下次说*读取项目状态*，Claude 就知道你上次停在哪里。
 
-## Plan first: ROADMAP and STATUS
+## 计划优先：ROADMAP 与 STATUS
 
-The whole team follows one order: **request, task opened, code, review, task closed.** Nobody writes code before there is a task.
+整个团队遵循一个顺序：**请求、开启任务、写代码、评审、关闭任务。** 没有任务之前没人写代码。
 
-The `Tasks` table in `ROADMAP.md` is the single source of truth.
+`ROADMAP.md` 中的 `Tasks` 表是唯一真实来源。
 
-| ID | Feature | Status | Acceptance criteria | Priority |
+| ID | 功能 | 状态 | 验收标准 | 优先级 |
 |---|---|---|---|---|
-| T-014 | Double-jump | Done | Player can jump a second time mid-air, once per fall | MVP |
-| T-015 | Storm shrink phase 2 | In progress | Storm radius is 50% at the 3-minute mark | MVP |
-| T-016 | Leaderboard UI | To do | Top 5 players shown at round end | Later |
+| T-014 | 二段跳 | Done | 玩家可在空中再跳一次，每次下落一次 | MVP |
+| T-015 | 风暴缩小阶段 2 | In progress | 3 分钟时风暴半径为 50% | MVP |
+| T-016 | 排行榜 UI | To do | 回合结束时显示前 5 名玩家 | Later |
 
-Only **planner-docs** adds a row, edits it or marks it **Done**, and only after the coder has two PASS verdicts. The coder may move a row between To do, In progress and Blocked, nothing more.
+只有 **planner-docs** 能添加行、编辑行或标记 **Done**，而且必须在编码智能体拿到两个 PASS 结论之后。编码智能体只能在 To do、In progress 和 Blocked 之间移动行，不能做别的。
 
-A feature request, step by step:
+一个功能请求的步骤：
 
-1. You say *add a double jump*. No task matches yet.
-2. The coder stops and asks for one line of acceptance criteria instead of guessing.
-3. The planner opens task T-014.
-4. The coder marks it In progress and asks **intent-gate** whether the criteria are concrete enough. If not, the question comes to you, not to the coder's best guess.
-5. The coder writes the code and compiles it.
-6. **intent-reviewer** checks that the result matches the criteria, then **compliance-reviewer** checks the kit's mechanical rules. Either can send the work back.
-7. The planner marks the task Done and updates `STATUS.md`. Before a release, **release-gate** checks that every MVP task is Done.
+1. 你说*加一个二段跳*。还没有匹配任务。
+2. 编码智能体停下，要求一行验收标准，而不是猜测。
+3. 规划者创建任务 T-014。
+4. 编码智能体标记 In progress，并询问 **intent-gate** 标准是否足够具体。如果不够，问题会交给你，而不是编码智能体的最佳猜测。
+5. 编码智能体编写代码并编译。
+6. **intent-reviewer** 检查结果是否符合标准，然后 **compliance-reviewer** 检查工具包的机械规则。两者都可以退回工作。
+7. 规划者把任务标记 Done 并更新 `STATUS.md`。发布前，**release-gate** 检查每个 MVP 任务是否都 Done。
 
-> **Note** `growth-manager`, `second-brain-librarian` and small fixes that live in `BUGS.md` do not need a task. Rule 13 in `~/.config/opencode/AGENTS.md` draws the exact line.
+> **注意** `growth-manager`、`second-brain-librarian` 以及记录在 `BUGS.md` 中的小修复不需要任务。`~/.config/opencode/AGENTS.md` 中的规则 13 规定了确切边界。
 
-## The base rules
+## 基础规则
 
-A few rules live in `~/.config/opencode/AGENTS.md` and apply to every project without being repeated in each one:
+少量规则位于 `~/.config/opencode/AGENTS.md`，适用于每个项目而无需在每个项目重复：
 
-- **Naming:** new content in `custom_*` folders, Outliner folders named for the areas of the map, devices named `<DeviceType>_<Function>`.
-- **One logger:** a single `DebugLoggingEnabled` pattern. When logs are not enough, the first move is to add logging, not to guess.
-- **Always multiplayer:** the coder and the QA agent reason about authority and several players, not just solo preview.
-- **Performance:** the bootstrap flags per-tick work, unbounded loops and deprecated API calls; QA flags frame drops at playtest.
-- **State machines** for phase-based logic.
-- **A header comment** in every Verse file with an up-to-date description in English, the real date and the version. It holds no change history: every change is written as one line in `Claude/logs/verse-changes.jsonl` (what changed, why, the outcome), next to `verse-errors.jsonl`. On the first session after the update the kit moves any old history lines out of existing headers into `Claude/docs/archive/`; the code is never touched.
-- **A DemoDisplay stand** for each custom Verse device, with its devices placed on it. Devices whose position matters for gameplay stay where they are.
-- **A file that cannot be deleted is parked, not forced:** when a file has to go (replaced in an update, obsolete, a test leftover) and the team is not allowed to delete it, it moves to a `_to_delete` folder at the project root, in a dated subfolder, and tells you. You empty that folder when you are sure. The same holds for the kit when it updates.
-- **Support devices outside the play area,** grouped on their stand, so players never see or reach them.
+- **命名：**新内容放在 `custom_*` 文件夹，大纲文件夹按地图区域命名，设备命名为 `<DeviceType>_<Function>`。
+- **统一日志：**使用单一 `DebugLoggingEnabled` 模式。日志不够时，第一步是加日志而不是猜测。
+- **始终多人：**编码和 QA 智能体会考虑权威和多个玩家，而不只是单人预览。
+- **性能：**项目初始化会标记逐帧工作、无界循环和已废弃 API；QA 在试玩时标记掉帧。
+- **状态机：**用于多阶段逻辑。
+- **头注释：**每个 Verse 文件开头都有保持更新的英文摘要、真实日期和版本。文件不保存修改历史：每次修改写入 `Claude/logs/verse-changes.jsonl` 一行（改了什么、为什么、结果），旁边是 `verse-errors.jsonl`。更新后的第一次会话，工具包会把旧头注释里的历史行移到 `Claude/docs/archive/`；不会改动代码。
+- **DemoDisplay 展台：**每个自定义 Verse 设备都要有展台，并把它使用的设备摆在上面。位置影响玩法的设备保持在原地。
+- **不能删除的文件会被停放而不是强制删除：**需要移除文件（更新被替换、过期、测试残留）且团队不允许删除时，它会被移到项目根目录的 `_to_delete` 带日期子文件夹中并告诉你。确认没问题后由你清空。工具包更新时也一样。
+- **支持设备放在游玩区域外，**分组放在展台上，确保玩家不会看到或触碰到。
 
-## After every playtest
+## 每次试玩之后
 
-OpenCode has hooks: commands that run when an event happens. The kit uses one that fires after a playtest ends. The MCP server exposes a single generic tool, so the hook cannot tell a stop from any other call by its name. A small script reads the call and acts only when it is really a game stop. Then, by itself:
+OpenCode 有钩子：在事件发生时运行的命令。工具包使用一个在试玩结束后触发的钩子。MCP 服务器暴露的是单个通用工具，因此钩子无法只凭名称区分停止和其他调用。一个小脚本读取调用，只有确实是停止游戏时才执行动作。之后会自动：
 
-1. **qa-regression** reads the logs and adds any problem to `BUGS.md`, under "Newly reported";
-2. **planner-docs** updates `STATUS.md` and sorts the new bugs;
-3. everything is also written to `Claude/logs/`.
+1. **qa-regression** 读取日志并把问题加入 `BUGS.md` 的“新报告”下；
+2. **planner-docs** 更新 `STATUS.md` 并对新缺陷分类；
+3. 所有内容也会写入 `Claude/logs/`。
 
-Any other MCP call exits at once and costs nothing.
+其他任何 MCP 调用会立即返回，不消耗 Token。
 
-> **Tip** Once per project, run a playtest and check that a log appears in `Claude/logs/` only when you **stop** it. For the first weeks, read `BUGS.md` and the logs now and then, so you can correct a report that was wrong.
+> **提示** 每个项目做一次试玩测试，确认只有在你**停止**游戏时才会在 `Claude/logs/` 出现日志。前几周偶尔查看 `BUGS.md` 和日志，以便纠正错误报告。
 
-## Long sessions and handing over
+## 长会话与交接
 
-A long session slows down and gets expensive because the conversation fills up. Three habits keep it healthy:
+长会话会变慢变贵，因为对话越来越满。三个习惯可以保持健康：
 
-- **`/handoff`** writes a short note, `Claude/docs/HANDOFF.md` (goal, what is done and verified, files touched, what failed, next steps). Then run `/clear` (or switch model with `/model`) and start the new session with "read Claude/docs/HANDOFF.md and continue". The new session reads a page, not the whole old conversation.
-- **`/compact` with instructions**, for example `/compact keep the plan, the failing builds and the files we changed; drop the exploration`. Without instructions the summary keeps whatever it guesses matters.
-- **`/rewind`** (or press Esc twice) goes back to an earlier point, in the code, the conversation or both. It only undoes edits Claude made with its own file tools: changes made through shell commands, by helper agents, or by you outside OpenCode are not undone. Your project's restore points (`/restore-point`) and Git cover those.
+- **`/handoff`** 会写一份简短笔记 `Claude/docs/HANDOFF.md`（目标、已完成并验证的内容、触碰的文件、失败项、下一步）。然后运行 `/clear`（或用 `/model` 切换模型），用“读取 Claude/docs/HANDOFF.md 并继续”开始新会话。新会话只读一页，而不是读完整旧对话。
+- **带指令的 `/compact`**，例如 `/compact keep the plan, the failing builds and the files we changed; drop the exploration`。没有指令时，摘要会保留它认为重要的内容。
+- **`/rewind`**（或按两次 Esc）回到更早的点，可撤销代码、对话或两者。它只撤销 Claude 用自身文件工具做的编辑：通过 shell 命令、辅助智能体或在 OpenCode 外由你做的修改不会撤销。项目的还原点（`/restore-point`）和 Git 可以覆盖那些部分。
 
-If you leave a session running overnight with UEFN open, OpenCode can wait out "overloaded" errors instead of stopping. Set `CLAUDE_CODE_RETRY_WATCHDOG=1` (needs a recent OpenCode, 2.1.186 or later) and, to cap the wait, `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS=1800000` (30 minutes; 2.1.295 or later). The computer and UEFN must stay awake and open, and an error about a spending limit still stops the run.
+如果你让会话在 UEFN 打开时整夜运行，OpenCode 可以等待“过载”错误而不是停止。设置 `CLAUDE_CODE_RETRY_WATCHDOG=1`（需要较新的 OpenCode，2.1.186 或更高版本），并用 `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS=1800000` 限制等待时间（30 分钟；2.1.295 或更高版本）。电脑和 UEFN 必须保持唤醒并打开，关于费用限额的错误仍会停止运行。
 
-## Looking a mechanic up before you build it
+## 构建前查询机制
 
-Before the coder writes a mechanic, `/mechanic find WORDS` and `/mechanic show ID` print its card: what it needs, the usual parameter ranges, the edge cases, the bugs people hit, balance and accessibility notes, and the line about how UEFN does it (a device, Verse, or no direct way; each line says whether it was checked in the editor). `/mechanic check ID ID ...` takes the set you chose and lists what you forgot (a mechanic that needs another), what clashes, the systems you build once for several mechanics, a rough cost, and the first slice to build. The catalog has 223 mechanics from an open dataset (public domain) and a UEFN column that grows as devices are checked.
+在编码智能体编写机制前，`/mechanic find WORDS` 和 `/mechanic show ID` 会打印其卡片：需要什么、常见参数范围、边界情况、常见缺陷、平衡与无障碍说明，以及 UEFN 实现方式（设备、Verse 或没有直接方式；每行都说明是否在编辑器中检查过）。`/mechanic check ID ID ...` 接收你选择的机制集合，列出遗漏项（某个机制需要另一个）、冲突、多个机制共用一次构建的系统、粗略成本和建议先构建的切片。目录包含来自开放数据集（公有领域）的 223 个机制，以及随着设备验证而增长的 UEFN 列。
 
-## When Epic ships a new UEFN
+## Epic 发布新 UEFN 时
 
-About every 15 days. The skill `uefn-version-upgrade` is the routine: save the Verse digests before updating, diff them after (`digest_diff.py`), read what the tools learned by themselves (Knowledge, *Editor tools*: new, renamed, reworded and removed tools, also from silent updates), keep from the release notes only what touches the kit, and write a short file per release. A project made on an older version is built first, and the first error is read, not the last.
+大约每 15 天一次。技能 `uefn-version-upgrade` 是固定流程：更新前保存 Verse 摘要，更新后对比（`digest_diff.py`），读取工具自行学到的变化（知识页 *编辑器工具*：新增、改名、改写和移除的工具，也涵盖静默更新），只保留发布说明中影响工具包的内容，并为每次发布写一个简短文件。旧版本项目先构建，并且先读第一个错误而不是最后一个。
 
-## Commands that run without asking
+## 无需询问即可运行的命令
 
-New projects come with a short list of pre-approved commands in `opencode.json`: the kit's read-only checks (`verse_check`, `verse_map`, `text_scan`, `agent_cost`, and `ui_kit_check` with `--check` or `--diff`, run with `py -3`, `python` or `python3`) and the read-only Git commands `git status`, `git diff` and `git log`. Everything that writes, deletes or publishes still asks you. Projects made before 1.105.0 keep their own settings untouched: to get the same convenience, copy the `allow` list from the kit's `project-template/opencode.json` into your project's file, or add the rules one by one with `/permissions`.
+新项目在 `opencode.json` 中带有一小串预先批准的命令：工具包的只读检查（`verse_check`、`verse_map`、`text_scan`、`agent_cost`，以及带 `--check` 或 `--diff` 的 `ui_kit_check`，可用 `py -3`、`python` 或 `python3` 运行）和只读 Git 命令 `git status`、`git diff`、`git log`。所有写入、删除或发布操作仍会询问你。1.105.0 之前创建的项目保持自己的设置不变：要获得同样的便利，可从工具的 `project-template/opencode.json` 复制 `allow` 列表到项目文件，或用 `/permissions` 逐条添加规则。
 
-## Many projects at once
+## 同时处理多个项目
 
-Every project's `STATUS.md` has the same format, so a short script can scan all your project folders and build one table with the last update, the next step and the open issues. The kit does not ship it because it depends on how you lay out your disk.
+每个项目的 `STATUS.md` 格式相同，因此一个短脚本可以扫描所有项目文件夹并生成一张表，包含最后更新时间、下一步和未解决问题。工具包不自带该脚本，因为它取决于你的磁盘布局。
 
 ## Sources
-- The kit manual, chapter "A working day" (docs/manual/daily-work.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "日常工作" (docs/manual/daily-work.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

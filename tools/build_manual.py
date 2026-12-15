@@ -68,7 +68,13 @@ def inline(t, chapters):
     return "".join(out)
 
 
-CALLOUT = {"note": "Note", "tip": "Tip", "warning": "Warning", "checkpoint": "You should see"}
+CALLOUT = {"note": "注意", "tip": "提示", "warning": "警告", "checkpoint": "检查点"}
+CALLOUT_ALIASES = {
+    "note": "note", "注意": "note",
+    "tip": "tip", "提示": "tip",
+    "warning": "warning", "警告": "warning",
+    "checkpoint": "checkpoint", "检查点": "checkpoint", "you should see": "checkpoint",
+}
 
 
 def convert(md, chapters):
@@ -92,10 +98,14 @@ def convert(md, chapters):
         m = re.match(r"(#{1,3}) (.+)", ln)
         if m:
             lvl, text = len(m.group(1)), m.group(2).strip()
+            explicit = None
+            am = re.search(r"\s*\{#([a-z0-9-]+)\}\s*$", text)
+            if am:
+                explicit, text = am.group(1), text[:am.start()].strip()
             if lvl == 1 and not title:
                 title = text
             else:
-                hid = slugify(text); k = 2
+                hid = explicit or slugify(text); k = 2
                 while hid in used:
                     hid = "%s-%d" % (slugify(text), k); k += 1
                 used.add(hid)
@@ -108,8 +118,8 @@ def convert(md, chapters):
             while i < n and lines[i].startswith(">"):
                 q.append(lines[i][1:].strip()); i += 1
             text = " ".join(x for x in q if x)
-            mm = re.match(r"\*\*([A-Za-z ]+)\*\*:?\s*(.*)", text)
-            kind = mm.group(1).strip().lower() if mm else ""
+            mm = re.match(r"\*\*([^*]+)\*\*:?\s*(.*)", text)
+            kind = CALLOUT_ALIASES.get(mm.group(1).strip().lower(), "") if mm else ""
             if kind in CALLOUT:
                 blocks.append('<div class="callout %s"><div class="callout-label">%s</div><p>%s</p></div>' % (kind, CALLOUT[kind], inline(mm.group(2), chapters)))
             else:
@@ -179,7 +189,7 @@ def version():
 
 def rail(cfg, titles, current, ver):
     def links(cls):
-        out = ['<a class="rail-home%s" href="index.html">Manual home</a>' % (" on" if current == "index" else "")]
+        out = ['<a class="rail-home%s" href="index.html">手册首页</a>' % (" on" if current == "index" else "")]
         num = 0
         for part in cfg["parts"]:
             out.append('<div class="rail-part">%s</div>' % esc(part["title"]))
@@ -188,15 +198,15 @@ def rail(cfg, titles, current, ver):
                 out.append('<a class="rail-link%s" href="%s.html"><span class="rail-n">%02d</span>%s</a>' % (" on" if slug == current else "", slug, num, esc(titles[slug])))
         return "\n".join(out)
     icon = icon_b64()
-    brand = '<div class="rail-brand"><img src="data:image/png;base64,%s" alt="" width="26" height="26">Dream Bot Team<small>Manual &middot; kit v%s</small></div>' % (icon, esc(ver))
-    return ('<nav class="rail rail-w" aria-label="Chapters">%s%s</nav>' % (brand, links("w")) +
-            '<details class="rail rail-m"><summary>Chapters</summary>%s</details>' % links("m"))
+    brand = '<div class="rail-brand"><img src="data:image/png;base64,%s" alt="" width="26" height="26">Dream Bot Team<small>使用手册 &middot; 工具包 v%s</small></div>' % (icon, esc(ver))
+    return ('<nav class="rail rail-w" aria-label="章节目录">%s%s</nav>' % (brand, links("w")) +
+            '<details class="rail rail-m"><summary>章节目录</summary>%s</details>' % links("m"))
 
 
-FOOT = ('<footer class="foot">Dream Bot Team for UEFN &middot; <a href="%s" target="_blank" rel="noopener">GitHub repo</a> &middot; '
-        '<a href="%s/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> (free to use, copy and change, no warranty) &middot; '
-        'by <a href="%s" target="_blank" rel="noopener">@mimmo_the_root</a> on X<br>Not affiliated with Epic Games. Fortnite and UEFN are trademarks of Epic Games. '
-        '<a href="../agent-console.html">Back to the console</a></footer>') % (REPO, REPO, X_URL)
+FOOT = ('<footer class="foot">Dream Bot Team for UEFN &middot; <a href="%s" target="_blank" rel="noopener">GitHub 仓库</a> &middot; '
+        '<a href="%s/blob/main/LICENSE" target="_blank" rel="noopener">MIT 许可证</a>（免费使用、复制和修改，不提供担保） &middot; '
+        '作者 <a href="%s" target="_blank" rel="noopener">@mimmo_the_root</a>（X）<br>与 Epic Games 无关联。Fortnite 和 UEFN 是 Epic Games 的商标。 '
+        '<a href="../agent-console.html">返回控制台</a></footer>') % (REPO, REPO, X_URL)
 
 
 def icon_b64():
@@ -228,14 +238,14 @@ def seo_head(cfg, current, ver, inner_title):
         ld = dict(home, **{"@context": "https://schema.org"})
     else:
         ld = {"@context": "https://schema.org", "@graph": [
-            {"@type": "TechArticle", "headline": title, "description": desc, "url": url, "image": img, "inLanguage": "en",
+            {"@type": "TechArticle", "headline": title, "description": desc, "url": url, "image": img, "inLanguage": "zh-CN",
              "author": {"@type": "Person", "name": "mimmo_the_root", "url": X_URL},
-             "isPartOf": {"@type": "WebSite", "name": "Dream Bot Team Manual", "url": SITE}},
+             "isPartOf": {"@type": "WebSite", "name": "Dream Bot Team 使用手册", "url": SITE}},
             {"@type": "BreadcrumbList", "itemListElement": [
-                {"@type": "ListItem", "position": 1, "name": "Manual", "item": SITE},
+                {"@type": "ListItem", "position": 1, "name": "使用手册", "item": SITE},
                 {"@type": "ListItem", "position": 2, "name": inner_title, "item": url}]}]}
     meta = ('<meta name="description" content="%s"><link rel="canonical" href="%s">'
-            '<meta property="og:type" content="website"><meta property="og:site_name" content="Dream Bot Team Manual">'
+            '<meta property="og:type" content="website"><meta property="og:site_name" content="Dream Bot Team 使用手册">'
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">'
             '<meta property="og:image" content="%s"><meta name="twitter:card" content="summary_large_image">'
             '<meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">'
@@ -285,7 +295,7 @@ def sitemap(order):
 
 def page(cfg, titles, current, ver, inner_title, inner):
     title, meta = seo_head(cfg, current, ver, inner_title)
-    return ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return ('<!doctype html>\n<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>%s</title>%s<link rel="icon" href="data:image/png;base64,%s"><link rel="stylesheet" href="manual.css"></head><body>'
             '<div class="shell">%s<main class="page">%s%s</main></div>%s</body></html>\n') % (esc(title), meta, icon_b64(), rail(cfg, titles, current, ver), inner, FOOT, LIFE)
 
@@ -310,7 +320,7 @@ def build(out_dir):
         if f.endswith((".html", ".css", ".png", ".xml")) and f not in keep:
             os.remove(os.path.join(out_dir, f))
     # home
-    home = ['<img class="hero" src="logo.png" alt="Dream Bot Team: build, innovate, inspire" width="720" height="483"><div class="crumb">Manual</div><h1>%s</h1><p class="lede">%s</p>' % (esc(cfg.get("title", "Manual")), esc(cfg.get("intro", "")))]
+    home = ['<img class="hero" src="logo.png" alt="Dream Bot Team：构建、创新、启发" width="720" height="483"><div class="crumb">使用手册</div><h1>%s</h1><p class="lede">%s</p>' % (esc(cfg.get("title", "使用手册")), esc(cfg.get("intro", "")))]
     num = 0
     for part in cfg["parts"]:
         home.append('<h2>%s</h2><div class="toc">' % esc(part["title"]))
@@ -319,15 +329,15 @@ def build(out_dir):
             home.append('<a class="toc-card" href="%s.html"><span class="toc-n">%02d</span><span class="toc-t">%s</span><span class="toc-s">%s</span></a>' % (slug, num, esc(titles[slug]), esc(cfg.get("summaries", {}).get(slug, ""))))
         home.append("</div>")
     with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page(cfg, titles, "index", ver, "Home", "\n".join(home)))
+        f.write(page(cfg, titles, "index", ver, "首页", "\n".join(home)))
     for idx, slug in enumerate(order):
         t, lede, body, heads = conv[slug]
         prev_ = order[idx - 1] if idx else None
         next_ = order[idx + 1] if idx + 1 < len(order) else None
         nav = '<nav class="pn">%s%s</nav>' % (
-            ('<a class="pn-prev" href="%s.html"><small>Previous</small>%s</a>' % (prev_, esc(titles[prev_]))) if prev_ else "<span></span>",
-            ('<a class="pn-next" href="%s.html"><small>Next</small>%s</a>' % (next_, esc(titles[next_]))) if next_ else "<span></span>")
-        inner = '<div class="crumb"><a href="index.html">Manual</a> / Chapter %02d</div><div class="chapter-num">%02d</div><h1>%s</h1>%s\n%s\n%s' % (idx + 1, idx + 1, inline(t, set(order)), lede, body, nav)
+            ('<a class="pn-prev" href="%s.html"><small>上一章</small>%s</a>' % (prev_, esc(titles[prev_]))) if prev_ else "<span></span>",
+            ('<a class="pn-next" href="%s.html"><small>下一章</small>%s</a>' % (next_, esc(titles[next_]))) if next_ else "<span></span>")
+        inner = '<div class="crumb"><a href="index.html">使用手册</a> / 第 %02d 章</div><div class="chapter-num">%02d</div><h1>%s</h1>%s\n%s\n%s' % (idx + 1, idx + 1, inline(t, set(order)), lede, body, nav)
         with open(os.path.join(out_dir, slug + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page(cfg, titles, slug, ver, t, inner))
     with open(os.path.join(out_dir, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:

@@ -1,43 +1,43 @@
-# Community
+# 社区
 
-Share what your maps taught you, and receive what everyone's maps taught. Voluntary, on by default (nothing is sent until you press a button), lessons only.
+分享你的地图教给你的经验，也获得大家的地图教会的经验。自愿参与，默认开启（按下按钮前不会发送任何东西），只分享经验。
 
-## What is shared, and what never is
+## 分享什么，绝不分享什么
 
-Shared, one lesson at a time and only after you press **Contribute**: the genre, the map type, the section, and the three lines of the lesson (statement, condition, action). Your GitHub name appears on the pull request.
+逐条分享，只有在你按下**贡献**后才会发送：类型、地图变体、章节，以及经验的三行内容（声明、条件、行动）。你的 GitHub 用户名会显示在 Pull Request 上。
 
-Never shared: map names, Verse code, devices, blueprints, island codes, notes, evidence and task ids. They stay on your computer. The kit sends nothing by itself.
+绝不分享：地图名称、Verse 代码、设备、蓝图、岛屿代码、笔记、证据和任务 ID。它们留在你的电脑上。工具包不会自行发送任何内容。
 
-## Only lessons from a published map
+## 只分享来自已发布地图的经验
 
-A lesson can be shared only if it was learned on a **published** map. The kit checks that the project has an island code and that Epic has public data for it. A lesson from a map that is not published stays on your computer, and the Contribute button says why. When the map is published the lessons become shareable. The check is cached for a day and runs at the start of a session; the Knowledge page and the What's new page show the answer and the reason.
+只有从**已发布**地图学到的东西才能分享。工具包检查项目是否有岛屿代码，以及 Epic 是否有它的公开数据。未发布地图的经验留在电脑上，“贡献”按钮会说明原因。地图发布后经验即可分享。检查结果缓存一天，在会话开始时运行；知识页和更新页会显示答案及原因。
 
-## How to contribute
+## 如何贡献
 
-1. On the Knowledge page, tab **Community**, check that *Contribute to the community* is on and save your GitHub name once (it goes into the file name, so you never rename anything).
-2. Open the tab **To share** and press **Contribute** next to a lesson or a recipe that is *Ready*. You see the exact JSON that would leave your computer, and GitHub opens with the file name, the title and the description already filled in: you only click. Every item goes through the same states: *Collected* (waiting, the reason is shown) → *Ready* → *Shared*; **Keep private** takes it out at any time before it is shared (**Make shareable** brings it back).
-3. Press **Open GitHub**. The new-file page opens with the lesson filled in. Rename the file to your GitHub handle (for example `ada.json`) and press *Propose new file*. GitHub opens a pull request from your own account.
+1. 在知识页的**社区**标签页，确认*为社区做贡献*已开启，并保存一次 GitHub 用户名（会写入文件名，不需要你重命名）。
+2. 打开**待分享**标签页，在*就绪*的经验或配方旁按**贡献**。你会看到将离开电脑的确切 JSON，GitHub 会打开并预填文件名、标题和描述：只需点击。每个条目经过相同状态：*已收集*（等待中并显示原因）→ *就绪* → *已分享*；**保持私密**可在分享前随时移除（**设为可分享**可恢复）。
+3. 按**打开 GitHub**。新文件页面打开并填入经验。把文件改名为你的 GitHub 用户名（例如 `ada.json`），然后按 *Propose new file*。GitHub 会从你的账号创建 Pull Request。
 
-> **Note** By proposing the file you agree that the anonymized lesson becomes part of the kit under the repository license, and that your handle is credited.
+> **注意** 提交文件即表示你同意匿名化经验按仓库许可证成为工具包的一部分，并署名你的用户名。
 
-## What happens next
+## 接下来发生什么
 
-An automatic check reads the pull request: only your lesson file, a valid format, and a screening against anything that tries to instruct an assistant. Nothing is deleted. A lesson moves through four levels: screened, hypothesis, confirmed, archived. A single lesson is published as a hypothesis, marked "to verify". Two different creators sending the same lesson, or the maintainer's decision, makes it confirmed. A curator agent prepares a weekly proposal, and the maintainer validates it before a release.
+自动检查读取 Pull Request：只包含你的经验文件、格式有效，并筛查是否包含试图指挥助手的内容。不会删除任何东西。经验经过四个级别：已筛查、假设、已确认、已归档。单条经验作为假设发布，标记为“待验证”。两位不同创作者发送相同经验，或维护者决定，则变为已确认。策展智能体每周准备提案，维护者在发布前验证。
 
-You receive community lessons and recipes with the kit updates. They wait in the tab **To approve** of your Knowledge page, like your own: nothing is used until you approve it, and an approved item leaves the list. A recipe contains Verse code written by other people, so read it before you approve it.
+社区经验和配方随工具包更新到达。它们像你自己的内容一样等待在知识页**待批准**标签页中：批准前不会使用，批准后离开列表。配方包含其他人写的 Verse 代码，批准前请阅读。
 
-## Recipes
+## 配方
 
-A **recipe** is how to rebuild something (a device, a mechanic, a map template, a material), step by step, with its Verse code. The kit prepares your recipes by itself from the Verse code of your maps and Fab products. A recipe goes into the kit by itself (public, with its code, under the repository license) unless you press **Keep private** in **To share**. A recipe you shared can be sent to the community the same way as a lesson, and one that arrives from the community is screened for links, secrets and anything that instructs an assistant.
+**配方**是如何逐步重建某物（设备、机制、地图模板、材质）的方法，带 Verse 代码。工具包会自行从你的地图和 Fab 产品的 Verse 代码中准备配方。除非你在**待分享**中按**保持私密**，否则配方会自动收入工具包（公开，包含代码，采用仓库许可证）。你分享的配方可以像经验一样发送到社区，从社区到达的配方会检查链接、密钥以及是否包含指挥助手的内容。
 
-## For the maintainer
+## 给维护者
 
-The maintainer does not send his own lessons and recipes through GitHub. `publish.ps1` takes them straight from his profile: the recipes he did not keep private join the official recipes, and the lessons he did not keep private become community packs of the repo (`genre/<skill>/community/`). Both are privacy checked, and a file with findings is skipped and reported. A skill of yours that is not in the kit yet goes in whole at the release (the Knowledge tab marks it *new*); one that is already there gets only its lessons. After the release, users receive them in **To approve**. On the Lessons tab the *In the kit* column and the *Not in the kit yet* filter show what has already gone out.
+维护者不把自己的经验和配方通过 GitHub 发送。`publish.ps1` 直接从其 profile 取用：未设为私密的配方加入官方配方，未设为私密经验成为仓库的社区包（`genre/<skill>/community/`）。两者都经过隐私检查，有发现问题的文件会跳过并报告。尚未在工具包中的技能会随发布整体加入（知识页标记为 *new*）；已在其中的技能只接收其经验。发布后，用户在**待批准**中收到。经验标签页的 *在工具包中* 列和 *尚未在工具包中* 过滤器显示已经发布的内容。
 
-## Reputation
+## 声誉
 
-Your handle is shown on your lessons. The score grows when your lessons are confirmed (3 points, and 1 more for each other creator who sent the same lesson) and drops when one is revoked (5 points). New handles start at zero and get the stricter checks. There are no levels or badges, only the score.
+你的用户名显示在经验上。经验被确认时分数增加（3 分，每位发送相同经验的其他创作者再加 1 分），被撤销时减少（5 分）。新用户名从零开始并接受更严格检查。没有等级或徽章，只有分数。
 
-## Reporting a wrong lesson
+## 报告错误经验
 
-Use **Submit an issue** on the What's new page, or the *Wrong community lesson* form on GitHub. A lesson that is wrong or unsafe is revoked and leaves everyone's skills at the next update.
+使用更新页的**提交 Issue**，或在 GitHub 使用 *Wrong community lesson* 表单。错误或不安全的经验会被撤销，并在下次更新时从所有人的技能中移除。

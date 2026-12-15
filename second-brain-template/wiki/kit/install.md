@@ -6,105 +6,105 @@ sources: [docs/manual/install.md]
 type: kit
 status: current
 ---
-# Full installation
+# 完整安装
 
-The [[quick-start|quick start]] is the short path. This chapter adds everything it leaves out: DeepSeek setup, upgrading an old install, the optional extras, what the first session does, and how to update a project without losing anything.
+[[quick-start|快速开始]] 是简短路径。本章补充它没有展开的全部内容：DeepSeek 配置、从旧版升级、可选附加项、第一次会话做什么，以及如何在不丢失任何内容的情况下更新项目。
 
-## Two phases, two folders
+## 两个阶段，两个文件夹
 
-Mixing the phases up is the most common source of confusion, so keep this table in mind.
+混淆阶段是最常见的困惑来源，记住这张表：
 
-| | Phase 1: environment | Phase 2: project |
+| | 阶段 1：环境 | 阶段 2：项目 |
 |---|---|---|
-| How often | Once per computer | Once per UEFN project |
-| You run the installer from | The kit folder | (nothing to run by hand: copy the template) |
-| You start `opencode` from | Anywhere (to configure the computer) | The project's own `Content/` folder |
-| What it does | Installs agents, commands, skills, rules and plugins into `~/.config/opencode/`, gets the UEFN MCP server running and registers it with OpenCode | Installs the project scaffold and connects it to that project |
+| 频率 | 每台电脑一次 | 每个 UEFN 项目一次 |
+| 从哪里运行安装 | 工具包文件夹 | （无需手动运行：复制模板） |
+| 从哪里启动 `opencode` | 任意位置（配置电脑） | 项目自己的 `Content/` 文件夹 |
+| 做什么 | 把智能体、命令、技能、规则和插件安装到 `~/.config/opencode/`，启动 UEFN MCP 服务器并在 OpenCode 中注册 | 安装项目脚手架并连接到该项目 |
 
-## Phase 1 in detail
+## 阶段 1 详解
 
-The steps of the [[quick-start|quick start]] (the `.mcp.json` file, *Auto Start Server*, copying agents and skills, registering the server) are Phase 1. These are the parts it does not repeat.
+[[quick-start|快速开始]] 的步骤（`.mcp.json`、*Auto Start Server*、复制智能体和技能、注册服务器）都是阶段 1。这里补充它没有重复的部分。
 
-### Check that the server listens
+### 检查服务器是否监听
 
-The default port is 8000. On Windows run `netstat -ano | findstr :8000`; on macOS or Linux run `lsof -i :8000`. A line that names the port as listening means it worked. No output at all means it did not: check that `.mcp.json` is in the right folder, that UEFN was restarted **after** the file was created, and that *Auto Start Server* is really on.
+默认端口是 8000。Windows 运行 `netstat -ano | findstr :8000`；macOS 或 Linux 运行 `lsof -i :8000`。出现该端口监听的行说明成功。完全没有输出表示没成功：检查 `.mcp.json` 是否在正确文件夹、UEFN 是否在创建文件**之后**重启、以及 *Auto Start Server* 是否真的开启。
 
-### Upgrading from an older kit: delete the retired agents
+### 从旧版工具包升级：删除已退役的智能体
 
-Copying `user-level-agents/` into `~/.config/opencode/agents/` only adds or replaces files. An agent the kit has since renamed or retired stays on disk and can still be called by habit. In the console it shows up as an agent that is not in the roster. Before you copy a new version, compare the file list with what is in `~/.config/opencode/agents/` and delete everything that is not one of the 17 agents listed in [[your-team|Your team]].
+把 `user-level-agents/` 复制到 `~/.config/opencode/agents/` 只会新增或替换文件。工具包后来改名或退役的智能体仍留在磁盘上，可能被习惯性调用。它们会在控制台中显示为不在花名册里的智能体。复制新版本前，先比较文件列表与 `~/.config/opencode/agents/` 中的内容，删除不属于[[your-team|你的团队]]所列智能体的文件。
 
-### DeepSeek and OpenCode
+### DeepSeek 与 OpenCode
 
-The kit uses OpenCode's built-in DeepSeek provider. Get an API key at https://platform.deepseek.com/api_keys, then either set the `DEEPSEEK_API_KEY` environment variable before starting OpenCode, or run `/connect` inside OpenCode and choose DeepSeek. The default model in `opencode.json` is `deepseek/deepseek-chat` (tool calling supported). Run `opencode models deepseek` to see the model IDs your account can use, and change the `model` line in `opencode.json` or an agent file if you prefer another.
+工具包使用 OpenCode 内置的 DeepSeek 提供方。在 https://platform.deepseek.com/api_keys 获取 API Key，然后在启动 OpenCode 前设置 `DEEPSEEK_API_KEY` 环境变量，或在 OpenCode 内运行 `/connect` 并选择 DeepSeek。`opencode.json` 中的默认模型是 `deepseek/deepseek-chat`（支持工具调用）。运行 `opencode models deepseek` 查看你账号可用的模型 ID；如果想用其他模型，修改 `opencode.json` 或智能体文件中的 `model` 行。
 
-### Optional: a second brain in Obsidian
+### 可选：Obsidian 中的第二大脑
 
-A separate wiki, outside any project, kept by the `second-brain-librarian` agent. Reusable mechanics, lessons and the kit's own knowledge are written there once and found again in every project. It is off until you give it a folder: skip this step and the kit works, but each map starts from zero. [[how-the-kit-thinks|How the kit thinks]] explains what it holds and how the helpers use it.
+一个独立于项目的 wiki，由 `second-brain-librarian` 智能体维护。可复用机制、经验和工具包自身知识只写一次，就能在每个项目中找到。没有给它文件夹时它是关闭的：跳过这一步工具包仍可工作，但每张地图都从零开始。[[how-the-kit-thinks|工具包如何思考]]介绍了它保存什么以及助手如何使用。
 
-1. Create a vault anywhere on your computer (not inside a UEFN project) with the `raw/`, `wiki/` and `output/` folders, and copy `second-brain-template/AGENTS.md` to the vault's root.
-2. Check the file name from a terminal (`dir AGENTS*` on Windows, `ls AGENTS*` elsewhere). It must be exactly `AGENTS.md`.
-3. Copy `second-brain-template/wiki/kit/` into the vault's `wiki/` folder and add a line for it to `wiki/index.md`. It holds the kit manual as wiki pages, so the helpers can answer "how does the kit do this?" from the second brain.
-4. Open `~/.config/opencode/AGENTS.md` and set the vault's full path as the "Second brain path" in rule 11. From the next session a hook prints `wiki/hot.md` and the number of raw sources still to ingest, and another runs the free checks (broken links, quotes not found in `raw/`) after each page the librarian writes.
+1. 在电脑任意位置创建知识库（不要放在 UEFN 项目内），包含 `raw/`、`wiki/` 和 `output/` 文件夹，并把 `second-brain-template/AGENTS.md` 复制到知识库根目录。
+2. 在终端检查文件名（Windows：`dir AGENTS*`；其他系统：`ls AGENTS*`）。必须正好是 `AGENTS.md`。
+3. 把 `second-brain-template/wiki/kit/` 复制到知识库 `wiki/` 文件夹，并在 `wiki/index.md` 中为它加一行。它把工具包手册保存为 wiki 页面，方便助手从第二大脑回答“工具包怎么做这件事？”。
+4. 打开 `~/.config/opencode/AGENTS.md`，在规则 11 中把知识库完整路径设为“Second brain path”。从下一次会话起，一个钩子会打印 `wiki/hot.md` 和尚未摄入的原始资料数量；另一个会在图书管理员写入每个页面后运行免费检查（坏链接、在 `raw/` 中找不到的引用）。
 
-> **Warning** File Explorer hides known extensions, so a file can be saved as `AGENTS.MD.md` and look identical to the right name. Only the terminal tells you the truth.
+> **警告** Windows 资源管理器会隐藏已知扩展名，文件可能被保存为 `AGENTS.MD.md` 却看起来和正确名称一样。只有终端能告诉你真相。
 
-### Optional: shorter replies
+### 可选：更简短的回答
 
-The kit's own cost rules (small/medium/large task sizing, token discipline) do most of the saving. OpenCode also lets you pick a cheaper DeepSeek model for the light agents if one is available in `opencode models deepseek`.
+工具包自己的成本规则（小/中/大任务分级、Token 纪律）已经节省了大部分。如果 `opencode models deepseek` 中有更便宜的 DeepSeek 模型，OpenCode 也允许你为轻量智能体选择它。
 
-## Phase 2 in detail
+## 阶段 2 详解
 
-Before the first session, in UEFN, open **Project Settings** for this project and enable *Python Editor Scripting* and *UEFN MCP Toolsets*. This is per project and cannot be skipped.
+第一次会话前，在 UEFN 中打开该项目的 **Project Settings**，启用 *Python Editor Scripting* 和 *UEFN MCP Toolsets*。这是按项目设置的，不能跳过。
 
-Copy the **contents** of `project-template/` into the project's `Content/` folder, open a terminal there, start `opencode` and say: *Read Claude/SETUP-INSTRUCTIONS.md and set up this project.* The agent then:
+把 `project-template/` 的**内容**复制到项目的 `Content/` 文件夹，在终端进入那里，启动 `opencode` 并说：*Read Claude/SETUP-INSTRUCTIONS.md and set up this project.* 然后智能体会：
 
-1. reads the real project name from the folder above `Content/` and writes it into `AGENTS.md`;
-2. checks that the MCP connection really answers from this folder;
-3. asks you what the project is, its type and any conventions;
-4. lists the available MCP tools and sets up the post-playtest hook;
-5. checks that the project open in UEFN is the right one;
-6. only then runs `project-bootstrap` for the first analysis.
+1. 从 `Content/` 上一级文件夹读取真实项目名称并写入 `AGENTS.md`；
+2. 检查 MCP 连接是否真的能从此文件夹响应；
+3. 询问项目是什么、项目类型以及约定；
+4. 列出可用 MCP 工具并设置试玩后钩子；
+5. 检查 UEFN 中打开的项目是否正确；
+6. 只有确认后才运行 `project-bootstrap` 做首次分析。
 
-You can leave `SETUP-INSTRUCTIONS.md` in place afterwards; it does no harm.
+之后可以把 `SETUP-INSTRUCTIONS.md` 留在原处，它没有坏处。
 
-> **Note** The MCP server always serves the project that is **open in UEFN**, not the folder where you started OpenCode. Open the project in UEFN first, then start the session. Every agent that uses the server checks this before it touches anything.
+> **注意** MCP 服务器始终服务 **UEFN 中打开的项目**，而不是启动 OpenCode 的文件夹。请先在 UEFN 中打开项目，再开始会话。每个使用服务器的智能体在动手前都会检查这一点。
 
-## Updating a project
+## 更新项目
 
-> **Note** If you installed the kit **before v1.108.3**, update it by hand once: run `/kit-update --fetch` in a session (or `update-my-profile.cmd` from the repo folder), then open a new session. Older kits never look at GitHub, so they cannot find the new version alone. From v1.108.3 on, a background check at session start (at most every 6 hours) downloads new releases by itself, and every project follows at its next session. To switch it off, create an empty file `~/.config/opencode/kit-auto-update.off`.
+> **注意** 如果工具包是在 **v1.108.3 之前** 安装的，需要手动更新一次：在会话中运行 `/kit-update --fetch`（或在仓库文件夹运行 `update-my-profile.cmd`），然后打开新会话。旧版工具包从不访问 GitHub，无法自行发现新版。从 v1.108.3 起，会话开始时的后台检查（最多每 6 小时一次）会自动下载新版，每个项目在下次会话时跟进。要关闭它，创建空文件 `~/.config/opencode/kit-auto-update.off`。
 
-The easy way is described in [[troubleshooting|Troubleshooting]]: with `~/.config/opencode/kit-template/` in place, each session updates the kit files of the project you open. If you prefer to do it by hand, this is the rule.
+更简单的方法见[[troubleshooting|故障排查]]：有了 `~/.config/opencode/kit-template/`，每次会话都会更新你打开的项目的工具包文件。如果希望手动更新，规则如下。
 
-**Safe to overwrite at any time:** `Claude/hooks/` (the console, its server and every hook), `Claude/reference/`, `Claude/community/`, `Claude/SETUP-INSTRUCTIONS.md`, and `opencode.json` (diff it first if you edited a hook matcher).
+**随时可以安全覆盖：** `Claude/hooks/`（控制台、服务器和所有钩子）、`Claude/reference/`、`Claude/community/`、`Claude/SETUP-INSTRUCTIONS.md` 和 `opencode.json`（如果你改过钩子匹配器，请先对比差异）。
 
-**Never copy over:** `Claude/docs/` (SPEC, STATUS, ROADMAP, BUGS: the project's whole history), your `AGENTS.md`, and `Claude/logs/`. They are the project's own data. The agents' per-project memory lives outside the folder entirely and is not touched either way.
+**绝不要覆盖：** `Claude/docs/`（SPEC、STATUS、ROADMAP、BUGS：项目全部历史）、你自己的 `AGENTS.md` 和 `Claude/logs/`。它们是项目自己的数据。智能体的按项目记忆完全存放在文件夹外，也不会被触碰。
 
-After an update, hard-refresh the console tab. The old page may still be in the browser.
+更新后，请强制刷新控制台标签页。旧页面可能还留在浏览器里。
 
-## A project on a second computer
+## 在第二台电脑上使用项目
 
-Registration of the MCP server is stored per computer, so a project you set up on computer A shows no MCP tools the first time you open it on computer B. That does not mean it needs a new setup. Do Phase 1 on computer B once; the agents register the server themselves when they notice it is missing.
+MCP 服务器注册信息按电脑保存，因此在电脑 A 上设置好的项目，第一次在电脑 B 打开时不会显示 MCP 工具。这并不表示需要重新设置。在电脑 B 上做一次阶段 1 即可；智能体发现服务器缺失时会自行注册。
 
-## Two configuration files called opencode.json
+## 两个都叫 opencode.json 的配置文件 {#two-configuration-files-called-opencode-json}
 
-Your computer has two `opencode.json` files, and they are never merged by hand.
+你的电脑有两个 `opencode.json` 文件，永远不要手动合并它们。
 
 | | `~/.config/opencode/opencode.json` | `<project>/opencode.json` |
 |---|---|---|
-| Where | In your user folder, one per computer | In every project, one per project |
-| Created by | OpenCode / the kit installer | The kit, copied from `project-template/` |
-| Contains | Your default model, providers and the global plugin registration | That project's permissions, MCP server and default DeepSeek model |
-| What to do | Let `update-my-profile.cmd` merge the kit entries (it keeps your settings) | Copy it with the rest of `project-template/` |
+| 位置 | 用户文件夹中，每台电脑一个 | 每个项目中一个 |
+| 创建者 | OpenCode / 工具包安装器 | 工具包，从 `project-template/` 复制 |
+| 包含 | 默认模型、提供方和全局插件注册 | 该项目权限、MCP 服务器和默认 DeepSeek 模型 |
+| 怎么做 | 让 `update-my-profile.cmd` 合并工具包条目（保留你的设置） | 随 `project-template/` 其余内容一起复制 |
 
-OpenCode reads both and layers the project's on top of yours. The kit's automation hooks live in `.opencode/plugins/dream-team/`, not in either JSON file.
+OpenCode 会读取两者并把项目配置叠加在全局配置之上。工具包的自动化钩子位于 `.opencode/plugins/dream-team/`，不在任何一个 JSON 文件中。
 
-> **Upgrading an old Claude Code project**: from the kit folder run `python tools/migrate-project-to-opencode.py <project>/Content`. It renames `CLAUDE.md` to `AGENTS.md` (converting old paths), moves `.claude/commands/` to `.opencode/commands/`, backs up and removes `.claude/settings.json`, and installs `opencode.json` and `.opencode/plugins/dream-team/`. The script never touches `Claude/docs/` or `Claude/logs/`.
+> **升级旧 Claude Code 项目**：在工具包文件夹运行 `python tools/migrate-project-to-opencode.py <project>/Content`。它会把 `CLAUDE.md` 改名为 `AGENTS.md`（转换旧路径）、把 `.claude/commands/` 移到 `.opencode/commands/`、备份并删除 `.claude/settings.json`，并安装 `opencode.json` 和 `.opencode/plugins/dream-team/`。脚本绝不触碰 `Claude/docs/` 或 `Claude/logs/`。
 
 ## Related articles
-- [[quick-start|Quick start]]
-- [[your-team|Your team]]
-- [[how-the-kit-thinks|How the kit thinks]]
-- [[troubleshooting|Troubleshooting]]
+- [[quick-start|快速开始]]
+- [[your-team|你的团队]]
+- [[how-the-kit-thinks|工具包如何思考]]
+- [[troubleshooting|故障排查]]
 
 ## Sources
-- The kit manual, chapter "Full installation" (docs/manual/install.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.
+- The kit manual, chapter "完整安装" (docs/manual/install.md), kit v1.124.70. Rebuilt on every kit release: do not edit this page, edit the manual.

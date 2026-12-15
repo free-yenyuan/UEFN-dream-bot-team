@@ -1,30 +1,30 @@
-# What this kit is
+# 这套工具包是什么
 
-A team of 35 AI agents for your UEFN maps, a console to watch them work, and a kit that learns from every map you build.
+为你的 UEFN 地图服务的 35 个 AI 智能体团队，一个可以观看它们工作的控制台，以及一套会从你构建的每张地图中学习的工具包。
 
-Dream Bot Team is a setup for [OpenCode](https://opencode.ai/docs/) with DeepSeek made for UEFN (Unreal Editor for Fortnite). Instead of one assistant doing everything, you get specialists with one narrow job each: one writes the Verse code, others check it, one keeps your plan and documents honest, one gives a go or no-go before a release. It was built by a creator juggling about 50 islands, to keep them from getting mixed up.
+Dream Bot Team 是一套面向 UEFN（Unreal Editor for Fortnite）的 [OpenCode](https://opencode.ai/docs/) + DeepSeek 配置。不是一个助手包揽一切，而是由各司其职的专家组成团队：有人写 Verse 代码，有人检查代码，有人维护计划和文档，有人在发布前给出通过或不通过的判断。它由一位同时管理约 50 个岛屿的创作者制作，用来避免把这些岛屿搞混。
 
-## What it does for you
+## 它能为你做什么
 
-- **Writes and fixes Verse code in a safe loop.** The coder agent follows a compile-and-fix cycle, and two independent reviewers check every task before it counts as done.
-- **Keeps a plan.** Every change starts from a task in `Claude/docs/ROADMAP.md`. The agent that writes code never opens or closes tasks on its own say-so.
-- **Finds regressions after every playtest,** automatically, and updates your documents.
-- **Learns from your maps.** It reads your Verse code, your documents and your devices, and proposes lessons for your genre. You approve them. See [Skills and lessons](ch:skills-and-lessons).
-- **Shows you what is happening.** A local console lights up each agent while it works. See [The console](ch:the-console).
-- **Helps the map get found,** with eight growth skills for titles, thumbnails, trailers, launch plans and patch notes.
+- **在安全闭环中编写和修复 Verse 代码。** 编码智能体遵循“编译—修复”循环，两个独立评审在任务算完成前检查每一项工作。
+- **维护计划。** 每个改动都从 `Claude/docs/ROADMAP.md` 中的任务开始。写代码的智能体不能自行开启或关闭任务。
+- **每次试玩后自动发现回归问题，** 并更新你的文档。
+- **从你的地图中学习。** 它读取你的 Verse 代码、文档和设备，为你的游戏类型提出经验建议，由你批准。参见[技能与经验](ch:skills-and-lessons)。
+- **让你看到正在发生什么。** 本地控制台会在每个智能体工作时点亮它。参见[控制台](ch:the-console)。
+- **帮助地图被更多人发现，** 提供八个增长技能，覆盖标题、缩略图、预告片、发布计划和更新公告。
 
-## What it does not do
+## 它不做什么
 
-- It does not replace UEFN or OpenCode. It runs inside OpenCode, in a terminal opened in your project's `Content/` folder.
-- It does not send anything to anyone by itself. Sharing lessons with the community is on by default but nothing leaves until you press a button, lessons only, and only after you press a button. See [Community](ch:community).
-- Every real change still goes through you. The console says it plainly: *every real change still waits on you*.
+- 它不替代 UEFN 或 OpenCode。它运行在 OpenCode 中，在项目 `Content/` 文件夹打开的终端里使用。
+- 它不会自行把任何内容发送给任何人。社区经验分享默认开启，但只有在你按下按钮后才会发送，而且只发送经验。参见[社区](ch:community)。
+- 每个实际改动仍需要你确认。控制台会直白说明：*每次实际改动仍需你确认*。
 
-> **Note** The kit is free and open source under the MIT License. It is not affiliated with Epic Games.
+> **注意** 本工具包采用 MIT 许可证，免费开源，与 Epic Games 无关联。
 
-## What you need
+## 你需要什么
 
-- UEFN installed, with the project you want to work on.
-- OpenCode, signed in.
-- Python 3, used by the console server and the learning scripts. Windows is the main platform; `.sh` versions of the hooks exist for macOS and Linux.
+- 已安装 UEFN，并准备好要处理的项目。
+- 已登录的 OpenCode。
+- Python 3，控制台服务器和学习脚本会用到。主要平台是 Windows；macOS 和 Linux 也提供 `.sh` 版本的钩子。
 
-Ready? Go to the [quick start](ch:quick-start).
+准备好了吗？前往[快速开始](ch:quick-start)。

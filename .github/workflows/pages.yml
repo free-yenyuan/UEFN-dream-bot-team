@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir _site
           cp project-template/Claude/hooks/manual/* _site/
-          sed -i 's# *<a href="../agent-console.html">Back to the console</a>##' _site/*.html
+          sed -i 's# *<a href="../agent-console.html">返回控制台</a>##' _site/*.html
           if grep -l "agent-console.html" _site/*.html; then echo "a local-console link is left in the public copy"; exit 1; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
