@@ -155,12 +155,23 @@ export default Plugin.define({
     void (async () => {
       try {
         for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
-          const type = String((event as { type?: string }).type || "")
-          const props = (event as { properties?: Record<string, unknown> }).properties || {}
-          const info = (props.info || props.session || props) as Record<string, unknown>
-          const sid = String(info.id || props.sessionID || "")
-          const parent = String(info.parentID || "")
-          if (type.startsWith("session.") && (type.includes("idle") || type.includes("stopped") || type.includes("completed"))) {
+          const ev = event as { type?: string; properties?: Record<string, unknown>; data?: Record<string, unknown> }
+          const type = String(ev.type || "")
+          const props = ev.properties || {}
+          const data = (ev.data || {}) as Record<string, unknown>
+          const info = (props.info || props.session || data.info || data.session || data || props) as Record<string, unknown>
+          const sid = String(info.id || props.sessionID || data.sessionID || "")
+          let parent = String(info.parentID || props.parentID || data.parentID || "")
+          const isExecEnd = type === "session.execution.succeeded" || type === "session.execution.failed" || type === "session.execution.interrupted"
+          const isLegacyEnd = type.includes("idle") || type.includes("stopped") || type.includes("completed")
+          if (type.startsWith("session.") && (isExecEnd || isLegacyEnd)) {
+            if (isExecEnd && sid && !parent) {
+              try {
+                const look = await (ctx as unknown as { session?: { get?: (arg: { sessionID: string }) => Promise<unknown> } }).session?.get?.({ sessionID: sid })
+                const row = ((look as { info?: Record<string, unknown> })?.info || look || {}) as Record<string, unknown>
+                parent = String(row.parentID || row.parent_id || "")
+              } catch {}
+            }
             await runBridge(parent ? "global.subagent.stop" : "global.session.stop", { ...base, sessionID: sid }, 10000)
           }
         }
