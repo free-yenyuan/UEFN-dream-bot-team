@@ -388,7 +388,7 @@ def ev_subagent_start(p):
 
 def ev_subagent_stop(p):
     payload = claude_payload("SubagentStop", p)
-    payload["agent_type"] = "general-purpose"
+    payload["agent_type"] = str(p.get("agent") or "").strip() or "general-purpose"
     return merge([run_wrapper("agent-console-stop", payload, timeout=10),
                   run_py("task_gate_auto.py", [], payload, timeout=40),
                   run_py("cod_activity.py", [], payload, timeout=5)])

@@ -202,32 +202,64 @@ export default Plugin.define({
     void (async () => {
       try {
         for await (const event of ctx.event.subscribe({ signal: controller.signal })) {
-          const type = String((event as { type?: string }).type || "")
+          const ev = event as { type?: string; properties?: Record<string, unknown>; data?: Record<string, unknown> }
+          const type = String(ev.type || "")
           if (!type) continue
-          const props = (event as { properties?: Record<string, unknown> }).properties || (event as unknown as Record<string, unknown>)
+          const props = ev.properties || (event as unknown as Record<string, unknown>)
           if (type.startsWith("session.")) {
-            const info = (props.info || props.session || props) as Record<string, unknown>
-            const sessionID = String(info.id || props.sessionID || props.session_id || "")
-            const parentID = String(info.parentID || props.parentID || "")
+            const data = (ev.data || {}) as Record<string, unknown>
+            const info = (props.info || props.session || data.info || data.session || data || props) as Record<string, unknown>
+            const sessionID = String(info.id || props.sessionID || props.session_id || data.sessionID || "")
+            let parentID = String(info.parentID || props.parentID || data.parentID || "")
+            let agentName = String(info.agent || data.agent || "")
+            // OpenCode V2 events carry { type: "session.execution.*", data: { sessionID } }; parent/agent live on the session row.
+            const isExecEvent =
+              type === "session.execution.started" ||
+              type === "session.execution.succeeded" ||
+              type === "session.execution.failed" ||
+              type === "session.execution.interrupted"
+            if (isExecEvent && sessionID) {
+              try {
+                const look = await (ctx as unknown as { session?: { get?: (arg: { sessionID: string }) => Promise<unknown> } }).session?.get?.({ sessionID })
+                const row = ((look as { info?: Record<string, unknown> })?.info || look || {}) as Record<string, unknown>
+                if (!parentID) parentID = String(row.parentID || row.parent_id || "")
+                if (!agentName) agentName = String(row.agent || "")
+              } catch {
+                // lookup is best effort; the event still updates the session state
+              }
+            }
             const mapped =
-              type.includes("idle") || type.includes("stopped") || type.includes("completed")
+              type === "session.execution.succeeded" ||
+              type === "session.execution.failed" ||
+              type === "session.execution.interrupted"
                 ? parentID
                   ? "subagent.stop"
-                  : "session.stop"
-                : type.includes("error") || type.includes("failed")
-                  ? "session.error"
-                  : type.includes("created")
+                  : type === "session.execution.failed"
+                    ? "session.error"
+                    : "session.stop"
+                : type === "session.execution.started"
+                  ? parentID
+                    ? "subagent.start"
+                    : "session.created"
+                  : type.includes("idle") || type.includes("stopped") || type.includes("completed")
                     ? parentID
-                      ? "subagent.start"
-                      : "session.created"
-                    : ""
+                      ? "subagent.stop"
+                      : "session.stop"
+                    : type.includes("error") || type.includes("failed")
+                      ? "session.error"
+                      : type.includes("created")
+                        ? parentID
+                          ? "subagent.start"
+                          : "session.created"
+                        : ""
             if (mapped) {
               await runBridge(mapped, {
                 ...base,
                 sessionID,
                 parentID,
+                agent: agentName,
                 eventType: type,
-                error: props.error || info.error || "",
+                error: props.error || info.error || data.error || "",
               }, 30000)
             }
           } else if (type.startsWith("permission.")) {
